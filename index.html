@@ -100,9 +100,9 @@ pic('ph-nyc','I live in New York.','Coming up on six years.',14,i=>on(i>10?cyc(W
  const by=H*(m()?.62:.7),g=m()?W*.034:W*.024;for(let a=0;a<c;a++){const q=Math.floor(a/5),r=a%5,row=m()&&q>2?1:0,X=W*.08+(q-(row?3:0))*g*7,Y=by+row*H*.13,h=H*.085;r<4?ln([[X+r*g,Y],[X+r*g+3,Y+h]],1.1):ln([[X-g*.6,Y+h*.85],[X+g*3.7,Y+h*.1]],1.1)}
  if(i<23)man(Q.fly,W*(-.1+i*.055),H*(m()?.52:.57)+Math.sin(i/2)*H*.02,S*.7);else on(cyc(RUN,i,1),W*(.4+(i-23)*.05),S*.7)}},
 pic('ph-par','I could live in Paris.','A coffee, a pastry and a book, every morning.',12,i=>{const q=at(.65,.55,715,800),p=Q.chair.slice();p[3]+=(i%4)*9;p[5]+=(i%4)*9;man(p,q[0],q[1],S*.72)}),
-pic('ph-tw','I could live in Taiwan.','Soy milk and Chinese donuts for breakfast.',12,i=>{const q=at(.385,.495,715,800);man(lerp(Q.bath,Q.hit,(i%4)/8),q[0],q[1]+(i%4)*3,S*.62,{half:1})}),
+pic('breakfast','I could live in Taiwan.','Soy milk and Chinese donuts for breakfast.',12,i=>{const q=at(.498,.44,1148,727);if(m())x.strokeStyle=x.fillStyle=INK;man(lerp(Q.bath,Q.hit,(i%4)/8),q[0],q[1]+(i%4)*3,S*.62,{half:1})}),
 pic('yukata','I keep going back to Japan.',"I'm obsessed with the onsens...",13,i=>on(cyc(WAVE,i,2),W*(m()?.84:.78),S*(m()?.5:.75)),{py:()=>hold(.345,.44,719,957)}),
-pic('ramen','I keep going back to Japan.',"...and the food.",14,i=>{const q=at(.62,.60,720,860,hold(.6,.46,720,860));man(lerp(Q.bath,Q.hit,(i%4)/9),q[0],q[1]+(i%4)*3,S*.62,{half:1})},{py:()=>hold(.6,.46,720,860)}),
+pic('sashimi','I keep going back to Japan.',"...and the food.",14,i=>{const q=at(.5,.35,718,894,hold(.36,.44,718,894));man(lerp(Q.bath,Q.hit,(i%4)/9),q[0],q[1]+(i%4)*3,S*.6,{half:1})},{py:()=>hold(.36,.44,718,894)}),
 pic('alps-fr','I could live in the Alps.','The French side...',11,i=>ski(i,.06)),
 pic('alps','I could live in the Alps.','...or the Italian side.',10,i=>ski(i,.12)),
 {n:14,stops:[11],tx:'<h2>I love a good adventure.</h2><p>When in doubt, full send.</p>',draw:i=>{if(i<4){ground();on(lerp(Q.tuck,Q.ski,i/3),W*.55,S*1.2,{skis:1})}},cut:[[4,99,'cut-ski',m=>m?'height:72vh;left:50%;translate:-50% 0;bottom:7vh':'height:min(86vh,50vw);left:66%;translate:-50% 0;bottom:2vh','Mike on skis with an arm in the air']]},
