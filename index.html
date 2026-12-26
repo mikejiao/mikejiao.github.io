@@ -85,7 +85,7 @@ const stack=(list,i,you)=>{const g=floor(),bh=H*(m()?.085:.12),bw=m()?W*.84:Math
  read(bx+bw*(you?-.3:.16),{});if(you)read(bx+bw*.12,{you:1})};
 const pic=(name,title,sub,n,draw,o={})=>({n,stops:[o.stop??n-3],ph:name,cls:'w',tx:`<h2>${title}</h2>${sub?`<p>${sub}</p>`:''}`,w:1,draw,...o});
 const SC=[
-{id:'cover',n:12,stops:[0],cover:1,cls:'cover',tx:'<h1>Mike Jiao</h1>',draw:i=>{x.strokeStyle=x.fillStyle='#fff';const s=S*(m()?1.05:1.2);man(cyc(WAVE,i+Math.floor(idle/2),2),W*(m()?.5:.42)+(i>3?(i-3)*W*.02:0),H*(m()?.8:.95)-LEG*s,s)}},
+{id:'cover',n:12,stops:[0],cover:1,cls:'cover',tx:'<h1>Mike Jiao</h1>',draw:i=>{x.strokeStyle=x.fillStyle='#fff';const s=S*(m()?1.05:1.2);man(cyc(WAVE,i+Math.floor(idle/2),2),(m()?W*.5:Math.min(W*.42,W-236-7.6*Math.max(28,Math.min(44,W*.03))-s*.17))+(i>3?(i-3)*W*.02:0),H*(m()?.8:.95)-LEG*s,s)}},
 {n:14,stops:[10],tx:"<h2>Welcome to my corner of the internet.</h2><p>Here are a few pages from my life.</p>",draw:i=>{ground();const s=S*(m()?.85:.95),k=Math.min(1,i/6),out=Math.max(0,i-10);on(i<6||out?cyc(RUN,i,1):cyc(WAVE,i,2),W*(k*(m()?.6:.68))+out*W*.08,s)}},
 {tab:'work',cls:'job',n:44,stops:()=>m()?[9,19,29,41]:[41],tx:'<h2>I make things people come back to.</h2><p>Consumer and AI product manager</p>',draw:i=>{const k=Math.min(3.62,i/10),x0=m()?W*.03:W*.06,sw=(m()?W*.94:W-x0-150)/4,y0=H*(m()?.70:.765),sh=H*(m()?.07:.095),p=[[0,y0]];
  for(let s=0;s<4;s++){const y=y0-(s+1)*sh;p.push([x0+s*sw,s?y+sh:y0],[x0+s*sw,y],[x0+(s+1)*sw,y])}for(let s=1;s<p.length;s++)ln([p[s-1],p[s]]);
