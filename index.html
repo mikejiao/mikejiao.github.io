@@ -96,9 +96,9 @@ const SC=[
 {tab:'home',n:16,stops:[12],tx:"<h2>I was born in Guangzhou.</h2><p>That's me in the red.</p>",draw:i=>{ground();const s=S*(m()?.5:.62),e=(m()?W*.95-Math.min(H*.56,W)*.71:W*.9-Math.min(H*.8,W*.54)*.71)-s*.3,k=Math.min(1,i/8);on(k<1?cyc(RUN,i,1):lerp(Q.hold,Q.hold2,(i%4)/3),e*k,s)},cut:[[0,99,'baby',m=>m?'height:min(56vh,100vw);right:5vw;bottom:14vh;rotate:3deg':'height:min(80vh,54vw);right:10vw;bottom:8vh;rotate:3deg','Mike as a baby in a red outfit, hugging a palm tree in Guangzhou']]},
 pic('ph-tor','I grew up in Toronto.','',13,i=>on(cyc(RUN,i,1),W*(.12+i*.055),S*.62)),
 pic('ph-nyc','I live in New York.','Coming up on six years.',14,i=>on(i>10?cyc(WAVE,i,2):cyc(RUN,i,1),W*(m()?.14+Math.min(i,10)*.04:.2+Math.min(i,10)*.045),S*1)),
-{tab:'trips',n:32,stops:[29],tx:"<h2>I've been to 20-something countries so far.</h2><p id='ctry'></p>",draw:i=>{const c=Math.min(21,i+1);$('#ctry').textContent=i<21?countries[i]:'These are the ones I dream of living in.';$('#ctry').className=i<21?'huge':'';
+{tab:'trips',n:53,stops:[50],tx:"<h2>I've been to 20-something countries so far.</h2><p id='ctry'></p>",draw:i=>{const k=i>>1,c=Math.min(21,k+1);$('#ctry').textContent=k<21?countries[k]:'These are the ones I dream of living in.';$('#ctry').className=k<21?'huge':'';
  const by=H*(m()?.62:.7),g=m()?W*.034:W*.024;for(let a=0;a<c;a++){const q=Math.floor(a/5),r=a%5,row=m()&&q>2?1:0,X=W*.08+(q-(row?3:0))*g*7,Y=by+row*H*.13,h=H*.085;r<4?ln([[X+r*g,Y],[X+r*g+3,Y+h]],1.1):ln([[X-g*.6,Y+h*.85],[X+g*3.7,Y+h*.1]],1.1)}
- if(i<23)man(Q.fly,W*(-.1+i*.055),H*(m()?.52:.57)+Math.sin(i/2)*H*.02,S*.7);else on(cyc(RUN,i,1),W*(.4+(i-23)*.05),S*.7)}},
+ if(i<44)man(Q.fly,W*(-.1+i*.0275),H*(m()?.52:.89)+Math.sin(i/2)*H*.02,S*.7);else on(cyc(RUN,i,1),W*(.4+(i-44)*.05),S*.7)}},
 pic('ph-par','I could live in Paris.','A coffee, a pastry and a book, every morning.',12,i=>{const q=at(.65,.55,715,800),p=Q.chair.slice();p[3]+=(i%4)*9;p[5]+=(i%4)*9;man(p,q[0],q[1],S*.72)}),
 pic('breakfast','I could live in Taiwan.','Soy milk and Chinese donuts for breakfast.',12,i=>{const q=at(.498,.44,1148,727);if(m())x.strokeStyle=x.fillStyle=INK;man(lerp(Q.bath,Q.hit,(i%4)/8),q[0],q[1]+(i%4)*3,S*.62,{half:1})}),
 pic('yukata','I keep going back to Japan.',"I'm obsessed with the onsens...",13,i=>on(cyc(WAVE,i,2),W*(m()?.84:.78),S*(m()?.5:.75)),{py:()=>hold(.345,.44,719,957)}),
@@ -139,7 +139,7 @@ function render(){const s=SC.find(s=>f>=s.a&&f<s.a+s.n),i=f-s.a;
 function size(){const d=Math.min(2,devicePixelRatio||1),old=f;W=innerWidth;H=innerHeight;S=Math.min(H*.5,W*.62);cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);lay();SC.forEach(s=>{if(s.py)s.E.firstChild.style.objectPosition='50% '+s.py()*100+'%'});$('#len').style.height=U[tot]*PX+H+'px';SC.forEach(s=>(s.cut||[]).forEach(c=>c.e.style.cssText=c[3](m())));if(old>=0){jump(old);render()}}
 // ---------- flipping: one click, tap or nudge of scroll always runs on to the next resting page
 let auto=0,rest=0,dir=1,ly=0;const stop=()=>{clearInterval(auto);auto=0},next=d=>d>0?ST.find(q=>q>f)??tot-1:[...ST].reverse().find(q=>q<f)??0;
-function play(d=1){clearTimeout(rest);stop();if(d>0&&f>=tot-1)return jump(0);const to=next(d);if(red)return jump(to);auto=setInterval(()=>{jump(f+d);if(f==to||f==0||f>=tot-1)stop()},72)}
+function play(d=1){clearTimeout(rest);stop();if(d>0&&f>=tot-1)return jump(0);const to=next(d);if(red)return jump(to);auto=setInterval(()=>{jump(f+d);if((d>0?f>=to:f<=to)||f==0||f>=tot-1)stop()},72)}
 const click=()=>{if(auto){const to=next(1);stop();jump(to)}else play(1)};
 function tick(){const u=scrollY/PX;let n=Math.max(0,f);if(U[n]>u)while(n>0&&U[n]>u)n--;else while(n<tot-1&&U[n+1]<=u)n++;if(n!=f){dir=n>f?1:-1;flap=f>=0&&!red&&n%2;f=n;render()}
  if(!auto&&!red){clearTimeout(rest);rest=setTimeout(()=>{if(!ST.includes(f)&&f<tot-1&&f>0)play(dir)},170)}}
