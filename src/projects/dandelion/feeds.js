@@ -14,11 +14,12 @@ export async function positions(rest, now, key) {
   for (const f of FEEDS) {
     if (now < (rest[f.name] || 0)) continue;
     try {
-      const headers = f.name === 'adsb.lol' && key ? { 'x-api-key': key } : {};
+      const headers = { 'User-Agent': 'dandelion-clocks/1.0', Accept: 'application/json', ...(f.name === 'adsb.lol' && key ? { 'x-api-key': key } : {}) };
       const r = await fetch(f.url, { headers, signal: AbortSignal.timeout(12000) });
       if (!r.ok) {
         rest[f.name] = now + Math.min(3600, Math.max(120, +r.headers.get('retry-after') || 0));
-        throw new Error(`status ${r.status}`);
+        const why = (await r.text()).replace(/<(style|script)[\s\S]*?<\/\1>|<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200);
+        throw new Error(`status ${r.status}, retry after ${r.headers.get('retry-after')}, ${why}`);
       }
       const j = await r.json();
       if (!Array.isArray(j.ac)) throw new Error('no aircraft list');
