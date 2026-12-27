@@ -16,8 +16,7 @@
   "durable_objects": {
     "bindings": [{ "name": "DANDELION_SKY", "class_name": "DandelionSky" }]
   },
-  "migrations": [{ "tag": "dandelion-v1", "new_sqlite_classes": ["DandelionSky"] }],
-  "triggers": { "crons": ["*/5 * * * *"] }
+  "migrations": [{ "tag": "dandelion-v1", "new_sqlite_classes": ["DandelionSky"] }]
   // Added at the switch, once mikejiao.com is active in Cloudflare:
   // "routes": [
   //   { "pattern": "www.mikejiao.com/*", "zone_name": "mikejiao.com" },
