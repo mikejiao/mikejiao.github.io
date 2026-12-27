@@ -14,7 +14,8 @@ One Cloudflare Worker serves the flip book and every project. Pushing to `main` 
 2. If it needs a backend, add `src/projects/<project>/index.js` with `export default { async fetch(request, env, ctx) {} }`, list it in `src/projects/index.js`, and call it from the page as `api/...`.
 3. For stored data or real-time multiplayer, use a SQLite-backed Durable Object: export its class from `src/index.js` and add its binding and migration to `wrangler.jsonc`.
 4. For scheduled work, add `triggers.crons` to `wrangler.jsonc` and a `scheduled` handler in `src/index.js`.
-5. Run `npm run dev` and check the page before pushing.
+5. List it in the playground at `/play/`: add a block to `public/play/projects.js` and a poster in the project's own style to `public/play/posters/`. Put `<script src="/play/home.js" defer></script>` at the end of the project's page for the little man who links back (options are at the top of that file).
+6. Run `npm run dev` and check the page before pushing.
 
 ## Rules
 
