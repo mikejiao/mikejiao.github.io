@@ -185,7 +185,8 @@ function about(){const p=$('about');
  if(!live){p.textContent='Looking for planes over New York.';return}
  if(now()-live.updated>600){p.textContent=`The live feed has gone quiet. This is the sky as of ${clock(live.updated)}.`;return}
  p.textContent=`Flights into New York, live. Each seed is a plane that landed in the past day. It points to the city it came from, and longer means farther. Loose seeds are planes on their way out. ${touch?'Tap':'Point at'} any seed for its story.`+(live.since>T-DAY+900?` Watching since ${clock(live.since)}${day0(live.since)===day0(now())?'':' yesterday'}, so there is more to grow.`:'')+' Flight data from ';
- const a=document.createElement('a');a.href='https://'+live.source;a.target='_blank';a.rel='noopener';a.textContent=live.source;p.append(a,'.')}
+ const a=document.createElement('a');a.href='https://'+live.source;a.target='_blank';a.rel='noopener';a.textContent=live.source;p.append(a);
+ if(live.source==='adsb.lol'){const l=document.createElement('a');l.href='https://opendatacommons.org/licenses/odbl/1-0/';l.target='_blank';l.rel='noopener';l.textContent='ODbL';p.append(' (',l,')')}p.append('.')}
 function ui(){about();const c=$('ctl');c.textContent='';if(!document.fullscreenEnabled)return;
  const b=document.createElement('button');b.textContent=document.fullscreenElement?'Exit full screen':'Full screen';b.onclick=()=>{(document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen()).catch(()=>{})};c.append(b)}
 document.addEventListener('fullscreenchange',ui);
