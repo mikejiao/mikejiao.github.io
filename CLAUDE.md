@@ -6,7 +6,7 @@ One Cloudflare Worker serves the flip book and every project. Pushing to `main` 
 
 - `public/` is served as is. `public/index.html` is the flip book. `public/<project>/index.html` is a project at `/<project>/`.
 - `src/projects/<project>/index.js` is that project's backend, only if it needs one. It answers `/<project>/api/*` and must be listed in `src/projects/index.js`.
-- `wrangler.jsonc` holds all settings. Databases, schedules and similar go there, not in the Cloudflare dashboard.
+- `wrangler.jsonc` holds all settings. Its `name` must stay `mikejiao-github-io`, the name of the Cloudflare project. Databases, schedules and similar go there, not in the Cloudflare dashboard.
 
 ## Add a project
 
