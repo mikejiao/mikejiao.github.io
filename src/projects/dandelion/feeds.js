@@ -23,7 +23,7 @@ export async function positions(rest, now, key) {
       const j = await r.json();
       if (!Array.isArray(j.ac)) throw new Error('no aircraft list');
       if (f.every) rest[f.name] = now + (key ? f.every / 2 : f.every);
-      return { source: f.name, aircraft: j.ac };
+      return { source: f.name, aircraft: j.ac, errors };
     } catch (e) { errors.push(`${f.name}: ${e.message}`) }
   }
   return { errors };
