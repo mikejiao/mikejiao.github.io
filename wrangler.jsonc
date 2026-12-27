@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mikejiao-website",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Everything is served as a plain file except /<project>/api/*, which runs code.
+    "run_worker_first": ["/*/api/*"]
+  }
+  // Added at the switch, once mikejiao.com is active in Cloudflare:
+  // "routes": [
+  //   { "pattern": "www.mikejiao.com/*", "zone_name": "mikejiao.com" },
+  //   { "pattern": "mikejiao.com/*", "zone_name": "mikejiao.com" }
+  // ]
+}
