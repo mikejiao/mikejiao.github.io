@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dandelion clocks, New York</title>
+<meta name="claude:search" content="A generative wall piece where Kennedy, LaGuardia and Newark airports are three dandelion clocks swaying in the wind. Live: each seed is a flight that landed in the past day, and a cloud above each one names the latest flight to land or take off, with its airline and distance. Similar to a living painting, a screensaver or a flight board.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- where the live flights come from -->
+<meta name="flights" content="api/flights">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#1d3f3c;color:#f6f1e2;font:17px/1.4 Newsreader,Georgia,serif}
+main{position:fixed;inset:0;background:#1d3f3c}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#ui{position:absolute;left:0;right:0;bottom:0;padding:44px clamp(16px,3vw,48px) 12px;background:linear-gradient(transparent,rgba(8,26,22,.86) 45%);display:flex;flex-wrap:wrap;gap:2px 28px;align-items:center;transition:opacity .8s}
+#ui p{flex:1 1 380px;max-width:66ch;text-wrap:pretty}#ui{pointer-events:none}#ui a,#ui button{pointer-events:auto}#ui a{color:inherit;text-underline-offset:3px}
+#ctl{display:flex;flex-wrap:wrap;gap:0 22px}
+#card{position:absolute;left:0;top:0;max-width:min(340px,calc(100vw - 24px));padding:14px 18px 15px;background:#f7f2e3;color:#17393a;border-radius:3px;box-shadow:0 6px 28px rgba(5,28,28,.34);pointer-events:none;opacity:0;transition:opacity .18s;font-size:17px;line-height:1.38}
+#card.on{opacity:1}#card b{display:block;font-weight:500;font-size:23px;line-height:1.2;margin-bottom:5px;text-wrap:balance}#card span{display:block}
+@media(max-width:600px){html,body{font-size:15px}#ctl button{font-size:15px}}
+.idle #ui{opacity:0}.idle,.idle canvas{cursor:none!important}.idle #card{opacity:0}#ui:focus-within{opacity:1}
+button{font:inherit;font-size:18px;color:inherit;background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-decoration:underline transparent;text-underline-offset:5px}
+button:hover,button[aria-pressed=true]{text-decoration-color:currentColor}button:focus-visible{outline:2px solid;outline-offset:4px}
+</style>
+</head>
+<body>
+<main id="stage"><canvas id="c" role="img" aria-label="Three dandelion clocks, one for each New York airport, swaying in the wind"></canvas>
+<div id="card" role="status"></div><div id="ui"><p id="about"></p><div id="ctl"></div></div></main>
+<script>
+{
+const $=i=>document.getElementById(i),c=$('c'),g=c.getContext('2d'),stage=$('stage'),TAU=Math.PI*2,DAY=86400,IDS=['EWR','LGA','JFK'],FAR=9600;
+const NAME={JFK:'Kennedy',LGA:'LaGuardia',EWR:'Newark'},still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FEED=document.querySelector('meta[name=flights]').content;let skew=0;const now=()=>Date.now()/1000+skew;   // seconds, on the server's clock
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=k=>k*k*(3-2*k),mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),rgb=(a,o=1)=>`rgba(${a.map(Math.round)},${o})`;
+const hash=s=>{let h=2166136261;for(const q of s)h=Math.imul(h^q.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);h^=h>>>13;return(h>>>0)/4294967296};
+const reach=m=>Math.sqrt(m/FAR),font=(s,w=400)=>`${w} ${s}px Newsreader,Georgia,serif`;
+let W,H,D,U,L,F=[],T=now(),live=null,heads={},slots=[],wall=0,lastSwap=-99,gap=0,day=1,grass=null,flying=[],builtAt=0;
+
+// ---------- who is flying: the first three letters of a callsign name the airline
+const LINES=Object.fromEntries("AALAmerican|AARAsiana Airlines|AAYAllegiant|ABXABX Air|ACAAir Canada|AEAAir Europa|AEEAegean Airlines|AFRAir France|AICAir India|AIHAirZeta|AIZArkia Israel Airlines|AMXAeroméxico|ANAANA|APZAir Premia|ARGAerolíneas Argentinas|ASAAlaska|ASHMesa Airlines|ASLAir Serbia|ATNAir Transport International|AUAAustrian Airlines|AVAAvianca|AWIAir Wisconsin|AZGSilk Way West Airlines|BAWBritish Airways|BCSDHL|BELBrussels Airlines|BWACaribbean Airlines|CALChina Airlines|CAOAir China Cargo|CCAAir China|CESChina Eastern Airlines|CFGCondor|CHHHainan Airlines|CJTCargojet Airways|CKSKalitta Air|CLXCargolux|CMPCopa Airlines|CNSPlaneSense|CPACathay Pacific|CSGChina Southern Cargo|CSNChina Southern Airlines|CSSSF Airlines|CXAXiamen Airlines|DALDelta|DHKDHL|DJTLa Compagnie|DLHLufthansa|DWIArajet|EDVEndeavor Air|EINAer Lingus|EJANetJets|EJMExecutive Jet Management|ELYEl Al|ENYEnvoy Air|ETDEtihad Airways|ETHEthiopian Airlines|EVAEVA Air|FBUFrench bee|FDXFedEx|FFTFrontier|FINFinnair|GECLufthansa Cargo|GFAGulf Air|GJSGoJet Airlines|GLGAvianca|GTIAtlas Air|GTRGalistair|GXAGlobalX|HALHawaiian|HRTChartright Air|HVNVietnam Airlines|HYSHiSky|IBEIberia|ICEIcelandair|ICLChallenge Airlines|ISRIsrair|ITYITA Airways|JALJapan Airlines|JBUJetBlue|JIAPSA Airlines|JREflyExclusive|JSXJSX|JTLJet Linx Aviation|JZAJazz Aviation|KACKuwait Airways|KALKorean Air|KAPCape Air|KIIKalitta Charters II|KLMKLM|KQAKenya Airways|KZRAir Astana|LANLATAM|LNELATAM|LOTLOT Polish Airlines|LPELATAM|LRCAvianca|LVLLevel|LXJFlexjet|MASMalaysia Airlines|MPHMartinair|MSREgyptAir|MTNMountain Air Cargo|MXYBreeze|NBTNorse Atlantic|NCANippon Cargo Airlines|NOSNeos|PACPolar Air Cargo|PALPhilippine Airlines|PDTPiedmont Airlines|PIAPakistan International Airlines|POEPorter|QFAQantas|QTRQatar Airways|RAMRoyal Air Maroc|RJARoyal Jordanian|ROUAir Canada|RPARepublic Airways|RZOAzores Airlines|SASSAS|SCXSun Country|SIASingapore Airlines|SKWSkyWest Airlines|SLIAeroméxico|SVASaudia|SWASouthwest|SWRSwiss|TAIAvianca|TAMLATAM|TAPTAP Air Portugal|TAYASL Airlines Belgium|THAThai Airways International|THYTurkish Airlines|TSCAir Transat|TWYSolairus Aviation|UAEEmirates|UALUnited|UBTNorse Atlantic|UPSUPS|UZBUzbekistan Airways|VIRVirgin Atlantic|VIVViva|VJTVistaJet|VOIVolaris|WGNWestern Global Airlines|WJAWestJet|XOJXO".split('|').map(s=>[s.slice(0,3),s.slice(3)]));
+// Regional airlines fly under the name on the ticket. Republic flies for three, told apart by flight number.
+const FOR={EDV:'Delta',GJS:'United',ASH:'United',JZA:'Air Canada',ENY:'American',PDT:'American',JIA:'American'};
+const TYPES={"E75L":"Embraer 175","E75S":"Embraer 175","E170":"Embraer 170","E190":"Embraer 190","E295":"Embraer 195-E2","CRJ9":"Bombardier CRJ900","CRJ7":"Bombardier CRJ700","CRJ2":"Bombardier CRJ200","A319":"Airbus A319","A320":"Airbus A320","A321":"Airbus A321","A20N":"Airbus A320neo","A21N":"Airbus A321neo","BCS1":"Airbus A220-100","BCS3":"Airbus A220-300","A332":"Airbus A330-200","A333":"Airbus A330-300","A339":"Airbus A330-900","A359":"Airbus A350-900","A35K":"Airbus A350-1000","A388":"Airbus A380","A306":"Airbus A300","A30B":"Airbus A300","B712":"Boeing 717","B734":"Boeing 737-400","B737":"Boeing 737-700","B738":"Boeing 737-800","B739":"Boeing 737-900","B37M":"Boeing 737 MAX 7","B38M":"Boeing 737 MAX 8","B39M":"Boeing 737 MAX 9","B744":"Boeing 747-400","B748":"Boeing 747-8","B752":"Boeing 757-200","B753":"Boeing 757-300","B762":"Boeing 767-200","B763":"Boeing 767-300","B764":"Boeing 767-400","B772":"Boeing 777-200","B77L":"Boeing 777-200LR","B77W":"Boeing 777-300ER","B788":"Boeing 787-8","B789":"Boeing 787-9","B78X":"Boeing 787-10","DH8D":"De Havilland Dash 8-400","C208":"Cessna Caravan","C402":"Cessna 402","P212":"Tecnam P2012","PC12":"Pilatus PC-12","GLF6":"Gulfstream G650","GLF5":"Gulfstream G550","GLF4":"Gulfstream G450","GA6C":"Gulfstream G600","GLEX":"Bombardier Global Express","GL7T":"Bombardier Global 7500","E545":"Embraer Praetor 500","E55P":"Embraer Phenom 300","F2TH":"Dassault Falcon 2000","H25B":"Hawker 800","LJ35":"Learjet 35","C56X":"Cessna Citation Excel","C560":"Cessna Citation V","GALX":"Gulfstream G200","SR22":"Cirrus SR22"};
+const code=f=>/^([A-Z]{3})\d/.exec(f.cs||'')?.[1];
+function airline(f){const c=code(f);if(c==='RPA'){const m=/^RPA(\d{4})[A-Z]?$/.exec(f.cs),n=m?+m[1]:0;return n>=3400&&n<3800?'United':n>=4300&&n<4900?'American':n>=5500&&n<5900?'Delta':LINES.RPA}return FOR[c]||LINES[c]||''}
+const operator=f=>{const o=LINES[code(f)];return o&&o!==airline(f)&&(FOR[code(f)]||code(f)==='RPA')?o:''};
+
+// ---------- wind: a slow breath plus gusts that cross the picture from left to right
+const wind=(x,t=wall)=>{if(still)return .15;const p=t-x/W*3.2;const gust=Math.pow(Math.max(0,Math.sin(p*.23)*.6+Math.sin(p*.097+2)*.6),2);return .16+Math.sin(p*.62)*.22+Math.sin(p*1.31+1)*.10+gust*.85+Math.sin(p*2.7)*.10*gust};
+
+// ---------- sky
+const sunHeight=t=>{const d=t/DAY+2440587.5-2451545,r=Math.PI/180,q=(357.529+.98560028*d)*r,l=(280.459+.98564736*d+1.915*Math.sin(q))*r,e=23.439*r,dec=Math.asin(Math.sin(e)*Math.sin(l)),ra=Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l)),h=((18.697374558+24.06570982441908*d)*15-73.93)*r-ra;return Math.asin(Math.sin(40.71*r)*Math.sin(dec)+Math.cos(40.71*r)*Math.cos(dec)*Math.cos(h))/r};
+let glow=0;
+function light(){const el=sunHeight(T);day=ease(clamp((el+8)/16));glow=Math.exp(-Math.pow((el+1)/5.5,2))}
+function sky(){light();
+ const top=mix(mix([12,34,42],[43,104,116],day),[52,62,98],glow*.55),mid=mix(mix([24,62,60],[78,142,138],day),[150,104,112],glow*.62),low=mix(mix([30,74,62],[132,176,150],day),[236,160,112],glow*.8);
+ const s=g.createLinearGradient(0,0,0,H);s.addColorStop(0,rgb(top));s.addColorStop(.55,rgb(mid));s.addColorStop(.92,rgb(low));g.fillStyle=s;g.fillRect(0,0,W,H)}
+
+// ---------- layout: each airport keeps its own height and its own cloud above, so nothing lines up
+function layout(){const tall=H>W;U=tall?Math.min(W/760,H/1300):Math.min(H/1080,W/1750);U=Math.max(U,.5);
+ const R=tall?Math.min(W*.44,H*.235):Math.min(H*.385,W*.215);
+ L=tall?{R,EWR:{x:.28,y:.51,root:.36,cloud:[.33,.08]},LGA:{x:.70,y:.39,root:.60,cloud:[.66,.18]},JFK:{x:.60,y:.70,root:.52,cloud:[.36,.28]}}
+  :{R,EWR:{x:.215,y:.58,root:.245,cloud:[.185,.135]},LGA:{x:.475,y:.50,root:.455,cloud:[.485,.19]},JFK:{x:.735,y:.60,root:.72,cloud:[.785,.115]}};
+ for(const id of IDS){const a=L[id];a.X=a.x*W;a.Y=a.y*H;a.RX=a.root*W}}
+
+// ---------- seeds
+const gold=m=>mix([247,243,228],[246,190,96],clamp((m-1800)/5200));
+function tuft(x,px,py,a,s,col,o,fan=1){x.strokeStyle=rgb(col,o);x.lineWidth=Math.max(.5,s*.05);x.beginPath();for(let i=-5;i<=5;i++){const b=a+i*.235*fan,l=s*(1-.018*i*i);x.moveTo(px,py);x.quadraticCurveTo(px+Math.cos(a+i*.12*fan)*l*.5,py+Math.sin(a+i*.12*fan)*l*.5,px+Math.cos(b)*l,py+Math.sin(b)*l)}x.stroke()}
+const spot=f=>{f.a??=f.br*TAU/360-Math.PI/2+(f.h1+f.h2-1)*.15;const r=reach(f.mi)*(.94+.12*f.h3)*L.R+10*U;return[Math.cos(f.a)*r,Math.sin(f.a)*r,r]};
+function seed(x,f,o=1,big=1){const[px,py,r]=spot(f),k=gold(f.mi),bend=(f.h2-.5)*r*.09,ca=Math.cos(f.a),sa=Math.sin(f.a);
+ x.strokeStyle=rgb(k,.42*o);x.lineWidth=(.8*U+.15)*big;x.beginPath();x.moveTo(ca*9*U,sa*9*U);x.quadraticCurveTo(ca*r*.5-sa*bend,sa*r*.5+ca*bend,px,py);x.stroke();
+ x.strokeStyle=`rgba(122,80,44,${.9*o})`;x.lineWidth=1.8*U;x.beginPath();x.moveTo(ca*10*U,sa*10*U);x.lineTo(ca*18*U,sa*18*U);x.stroke();
+ tuft(x,px,py,f.a,((10+17*reach(f.mi))*U+2)*big,k,Math.min(1,.5*o*(big>1?1.9:1)))}
+function buildHead(id){const S=L.R*1.16+30*U,q=Math.min(D,2400/(S*2)),h={S,q,layers:[]};for(let i=0;i<3;i++){const l=document.createElement('canvas');l.width=l.height=S*2*q;const x=l.getContext('2d');x.setTransform(q,0,0,q,S*q,S*q);h.layers.push([l,x])}
+ const fs=F.filter(f=>f.ap===id&&!f.dir&&!f.fly&&f.show<=T&&f.t>T-DAY).sort((a,b)=>b.mi-a.mi);for(const f of fs)seed(h.layers[Math.floor(f.h1*3)][1],f);h.fs=fs;heads[id]=h;
+ // name a few places on the clock itself: the far ones and the busy ones
+ const by={};for(const f of fs)(by[f.city]??=[]).push(f);const max=H>W&&W<600?3:id==='LGA'?3:5;h.names=[];g.font=font(Math.max(15,17*U));
+ const rank=Object.entries(by).map(([n,l])=>({n,l,s:l[0].mi>2500?l[0].mi/1000+l.length*.8:l.length*.33+l[0].mi/2500})).sort((a,b)=>b.s-a.s);
+ for(const e of rank){if(h.names.length>=max)break;const br=e.l[0].br*TAU/360-Math.PI/2,r=reach(e.l[0].mi)*L.R+(10+34)*U+8,x=Math.cos(br)*r,y=Math.sin(br)*r,w=g.measureText(e.n).width,al=Math.cos(br)>.35?'left':Math.cos(br)<-.35?'right':'center',x0=al==='left'?x:al==='right'?x-w:x-w/2;
+  const box=[x0-10,y-16*U-6,x0+w+10,y+16*U+6],ax=L[id].X,ay=L[id].Y;if(ax+box[0]<30*U||ax+box[2]>W-40*U||ay+box[1]<H*(H>W?.33:.21)||ay+box[3]>H*.77)continue;
+  if(h.names.some(o=>box[0]<o.box[2]&&box[2]>o.box[0]&&box[1]<o.box[3]&&box[3]>o.box[1]))continue;
+  let near=false;for(const o of IDS)if(o!==id){const dx=ax+x-L[o].X,dy=ay+y-L[o].Y;if(Math.hypot(dx,dy)<L.R*(H>W?.82:.6))near=true}if(near||(y>0&&Math.abs(x)<70*U))continue;h.names.push({n:e.n,x,y,al,box})}}
+
+// Where a head sits right now, given the wind.
+function pose(id){const a=L[id],w=wind(a.X),lift=(H-a.Y);return{x:a.X+w*lift*.050,y:a.Y+Math.abs(w)*lift*.006,r:w*.055,w}}
+function stem(id,p){const a=L[id],s=g.createLinearGradient(p.x-7*U,0,p.x+7*U,0),n=1-.45*(1-day);s.addColorStop(0,rgb([88*n,126*n,78*n]));s.addColorStop(1,rgb([172*n,190*n,124*n]));g.strokeStyle=s;g.lineWidth=6.5*U+1;g.lineCap='round';g.beginPath();g.moveTo(a.RX,H+10);g.bezierCurveTo(a.RX,H-(H-a.Y)*.42,a.X+(p.x-a.X)*.35,a.Y+(H-a.Y)*.38,p.x,p.y);g.stroke()}
+function head(id){const p=pose(id),h=heads[id];stem(id,p);
+ h.layers.forEach(([l],i)=>{const flutter=still?0:(Math.sin(wall*(1.1+i*.37)+i*2)*.006+Math.sin(wall*2.3+i)*.004)*(1+p.w*2);g.save();g.translate(p.x,p.y);g.rotate(p.r+flutter*(i-.6));g.drawImage(l,-h.S,-h.S,h.S*2,h.S*2);g.restore()});
+ // the flight named on this airport's cloud is the brightest seed on its clock
+ const s=slots.find(q=>q.ap===id),f=s?.now;if(f&&!f.dir&&!f.fly){g.save();g.translate(p.x,p.y);g.rotate(p.r);seed(g,f,clamp((wall-s.since)/3)*1.5,1.5);g.restore()}
+ if(over&&over.ap===id&&!over.dir&&over!==f){g.save();g.translate(p.x,p.y);g.rotate(p.r);seed(g,over,1.9,1.6);g.restore()}
+ const q=g.createRadialGradient(p.x-3*U,p.y-4*U,1,p.x,p.y,13*U);q.addColorStop(0,'#cfab70');q.addColorStop(1,'#5a3c22');g.fillStyle=q;g.beginPath();g.arc(p.x,p.y,11.5*U,0,TAU);g.fill();
+ return p}
+function words(s,x,y,al,col,o,shade){g.textAlign=al;g.globalAlpha=o;g.shadowColor=shade;g.shadowBlur=9*D;g.fillStyle=col;g.fillText(s,x,y);g.fillText(s,x,y);g.shadowBlur=0;g.globalAlpha=1}
+function labels(id,p){const sh=day>.5?'rgba(14,56,58,.95)':'rgba(6,24,28,.95)';g.textBaseline='middle';const cs=Math.cos(p.r),sn=Math.sin(p.r);g.font=font(Math.max(15,17*U));for(const n of heads[id].names)words(n.n,p.x+n.x*cs-n.y*sn,p.y+n.x*sn+n.y*cs,n.al,'#f8f3e4',.92,sh);
+ g.font=font(Math.max(20,28*U),500);words(NAME[id],Math.min(p.x+22*U,W-g.measureText(NAME[id]).width-10),p.y+40*U+4,'left','#fffaf0',1,sh)}
+
+// ---------- loose seeds: every plane that has left and not yet arrived
+function loose(){for(const f of F){if(!f.dir||f.show>T)continue;const dur=(f.min||f.mi/7.7+35)*60,k=(T-f.t)/dur;if(k<0||k>=1)continue;const p=heads[f.ap].p,a=f.br*TAU/360-Math.PI/2+(f.h1-.5)*.22,go=f.born===undefined?1:ease(clamp((wall-f.born)/14));
+  const r=L.R*(.16+reach(Math.max(20,f.mi*k))*1.05)*go+12*U,b=still?0:Math.sin(wall*.5+f.h2*9)*5*U,px=p.x+Math.cos(a)*r+p.w*16*U+b*.6,py=p.y+Math.sin(a)*r+b+Math.sin(wall*.33+f.h3*7)*4*U;
+  if(py<-30||px<-30||px>W+30)continue;fluff(px,py,a+(still?0:Math.sin(wall*.7+f.h1*8)*.22),f.mi,Math.min(1,(1-k)*9)*(f.born!==undefined&&wall-f.born<60?1:.72));f.at2=[px+Math.cos(a)*8*U,py+Math.sin(a)*8*U,wall];if(slots.some(s=>s.now===f)||f===over)fluff(px,py,a,f.mi,1,1.5)}}
+function fluff(px,py,t,mi,o,big=1){const s=((12+13*reach(mi))*U+2)*big,bx=px-Math.cos(t)*s*1.5,by=py-Math.sin(t)*s*1.5;g.strokeStyle=rgb([255,250,232],.85*o);g.lineWidth=1.1*U;g.beginPath();g.moveTo(px,py);g.lineTo(bx,by);g.stroke();g.strokeStyle=`rgba(150,94,48,${o})`;g.lineWidth=2.8*U;g.beginPath();g.moveTo(bx,by);g.lineTo(bx-Math.cos(t)*7*U,by-Math.sin(t)*7*U);g.stroke();tuft(g,px,py,t,s,big>1?gold(mi):[255,252,238],.95*o)}
+// A landing grows a new seed: the stem pushes out from the heart, then the tuft opens. Nothing ever flies inward.
+function sprout(){flying=flying.filter(f=>{const h=heads[f.ap],k=(wall-f.fly)/16;if(k>=1){f.fly=0;settle(f);return false}
+  const p=h.p,[,,r]=spot(f),up=1-Math.pow(1-clamp(k/.75),1.8),open=ease(clamp((k-.38)/.5)),o=2-ease(clamp((k-.8)/.2)),q=mix([176,196,120],gold(f.mi),open),R=9*U+(r-9*U)*up,ca=Math.cos(f.a),sa=Math.sin(f.a),bend=(f.h2-.5)*r*.09*up;
+  g.save();g.translate(p.x,p.y);g.rotate(p.r);g.strokeStyle=rgb(q,.42*o);g.lineWidth=.8*U+.15+(o-1)*.7*U;g.beginPath();g.moveTo(ca*9*U,sa*9*U);g.quadraticCurveTo(ca*R*.5-sa*bend,sa*R*.5+ca*bend,ca*R,sa*R);g.stroke();
+  tuft(g,ca*R,sa*R,f.a,((10+17*reach(f.mi))*U+2)*(.3+.7*open)*(1+.25*(o-1)),q,.5*o,.12+.88*open);g.restore();return true})}
+function settle(f){const h=heads[f.ap];seed(h.layers[Math.floor(f.h1*3)][1],f);h.fs.push(f)}
+
+// ---------- clouds
+const N=new Float32Array(65536);{let s=9;for(let i=0;i<65536;i++){s=(s*16807)%2147483647;N[i]=s/2147483647}}
+const noise=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),f=ease(x-i),h=ease(y-j),n=(a,b)=>N[((b&255)<<8)|(a&255)];return(n(i,j)*(1-f)+n(i+1,j)*f)*(1-h)+(n(i,j+1)*(1-f)+n(i+1,j+1)*f)*h};
+const fbm=(x,y)=>noise(x,y)*.5+noise(x*2.1+7,y*2.1)*.27+noise(x*4.3,y*4.3+3)*.15+noise(x*8.7,y*8.7)*.08;
+function cloud(w,h,sd){const q=.5,cw=Math.ceil(w*q),ch=Math.ceil(h*q),l=document.createElement('canvas');l.width=cw;l.height=ch;const x=l.getContext('2d'),im=x.createImageData(cw,ch),d=im.data,o=sd*200;
+ const lit=mix(mix([92,124,128],[252,249,238],day),[255,214,178],glow*.7),shd=mix(mix([44,74,80],[190,212,206],day),[204,140,136],glow*.6);
+ const lob=[];for(let i=0;i<6;i++)lob.push([-.62+i*.25+(N[i+Math.floor(o)]-.5)*.12,.34-.42*Math.sin((i+.7)/6.4*Math.PI)*(.65+N[i+40+Math.floor(o)]*.6),.24+.17*Math.sin((i+.7)/6.4*Math.PI)]);
+ const asp=w/h;for(let j=0;j<ch;j++)for(let i=0;i<cw;i++){const u=i/cw*2-1,v=j/ch*2-1;let m=-1;for(const b of lob){const dx=(u-b[0])*asp*.52,dy=v-b[1]-.06;m=Math.max(m,1-Math.hypot(dx,dy)/(b[2]*2.0))}
+  const body=1-Math.pow(Math.abs(u)/.80,4)-Math.pow(Math.abs(v-.18)/.46,4);m=Math.max(m,Math.min(.6,body*.6));const n=fbm(i/cw*asp*3.2+o,j/ch*3.2+o);const a=clamp((m+(n-.5)*.95)*2.1)*clamp((1-Math.abs(u))*7)*clamp((1-Math.abs(v))*6);if(a<=0)continue;
+  const s=clamp(.92-(v*.5+.5)*.75+(n-.5)*1.1+.12),k=(j*cw+i)*4,cc=mix(shd,lit,s);d[k]=cc[0];d[k+1]=cc[1];d[k+2]=cc[2];d[k+3]=ease(a)*Math.min(245,150+92*day+110*glow)}
+ x.putImageData(im,0,0);return l}
+const dist=f=>`${Math.round(f.mi*1.609344).toLocaleString('en-US')} km`,way=f=>f.dir?`${NAME[f.ap]} to ${f.city}`:`${f.city} to ${NAME[f.ap]}`;
+function makeCloud(f){const z=Math.max(W<600?17:20,32*U),z2=Math.max(15,22*U);g.font=font(z,500);const a=way(f),b=[airline(f),dist(f)].filter(Boolean).join(', ');let w=g.measureText(a).width;g.font=font(z2);w=Math.max(w,g.measureText(b).width);
+ // a longer flight brings a bigger cloud
+ const cw=Math.min(W*.98,w*1.34+(60+120*reach(f.mi))*U),ch=(z+z2)*2.75+50*U*reach(f.mi);return{f,a,b,z,z2,w:cw,h:ch,im:cloud(cw,ch,f.h1),day,dark:day>.42||glow>.6}}
+function drawCloud(s,v,k,out){const a=L[s.ap].cloud,sway=still?0:Math.sin(wall*.045+s.ph)*W*.012+wind(a[0]*W)*10*U,x=clamp(a[0]*W+sway,v.w*.47,W-v.w*.47)+(out?(1-k)*60*U:-(1-k)*46*U),y=a[1]*H+(still?0:Math.sin(wall*.06+s.ph*2)*5*U)-(out&&v.f.dir?(1-k)*30*U:0);
+ const e=1+(1-k)*(out?.12:-.10);g.globalAlpha=ease(k);g.drawImage(v.im,x-v.w*e/2,y-v.h*e/2,v.w*e,v.h*e);g.globalAlpha=1;
+ const tk=out?clamp(k*2.4-1.4):clamp(k*2-1),ink=v.dark?[24,58,60]:[246,243,230];g.textBaseline='middle';g.font=font(v.z,500);letters(v.a,x,y+v.h*.045-v.z*.12,ink,tk,v.f.h2);g.font=font(v.z2);letters(v.b,x,y+v.h*.045+v.z2*1.12,ink,tk,v.f.h3);if(!out)s.box=[x,y,v.w*.42,v.h*.4]}
+// words thin out and gather letter by letter, like mist
+function letters(t,x,y,ink,k,sd){if(k<=0)return;g.textAlign='left';let X=x-g.measureText(t).width/2;if(k>=1){g.fillStyle=rgb(ink);g.fillText(t,X,y);return}for(let i=0;i<t.length;i++){const o=clamp(k*2.2-N[(i*7+Math.floor(sd*5000))&65535]*1.2);g.fillStyle=rgb(ink,o);const w=g.measureText(t.slice(0,i+1)).width;g.fillText(t[i],X+w-g.measureText(t[i]).width,y+(1-o)*3)}}
+
+// ---------- plain grass, back and front
+function buildGrass(){grass=[];let s=77;const r=()=>{s=(s*16807)%2147483647;return s/2147483647};for(let i=0;i<Math.min(230,W/7);i++)grass.push([r()*1.06-.03,(H>W?.05:.07)+r()*r()*.17,r()-.5,r(),r()<.62?0:1]);grass.sort((a,b)=>b[1]-a[1])}
+function drawGrass(layer){for(const[x,h,l,k,y]of grass){if(y!==layer)continue;const hh=(layer?Math.min(h*.5,H>W?.03:.075):h*1.1)*H,X=x*W,w=wind(X)*(.5+k*.3),tx=X+l*hh*.7+w*hh*.42,ty=H-hh+Math.abs(w)*hh*.05,b=(2.5+k*4)*U*(layer?1.25:1);
+  const col=layer?mix(mix([10,40,32],[20,56,44],k),mix([30,86,52],[84,136,68],k),day*.85):mix(mix([20,58,50],[28,70,58],k),mix([70,134,100],[104,158,112],k),day*.9);g.fillStyle=rgb(mix(col,[150,96,70],glow*.16));g.beginPath();g.moveTo(X-b,H+4);g.quadraticCurveTo(X-b*.3+l*hh*.12,H-hh*.6,tx,ty);g.quadraticCurveTo(X+b*1.2+l*hh*.12,H-hh*.55,X+b,H+4);g.fill()}}
+
+// ---------- pacing
+// One cloud for each airport. It keeps its flight for its own uneven time, then picks up whichever plane
+// landed or took off last, and never changes within a few seconds of a neighbour.
+const hold=()=>34+Math.pow(Math.random(),1.6)*70;
+const newest=ap=>{let b=null;for(const f of F)if(f.ap===ap&&f.show<=T&&(!b||f.t>b.t))b=f;return b};
+function setup(){light();slots=[];for(const ap of IDS){const f=newest(ap),s={ap,now:f,since:-99,ph:Math.random()*TAU,until:f?6+Math.random()*46:Math.random()*8};if(f)s.v=makeCloud(f);slots.push(s)}lastSwap=0;gap=5}
+function pace(){if(wall-lastSwap<gap)return;const due=slots.filter(s=>wall>s.until).sort((a,b)=>a.until-b.until);for(const s of due){const f=newest(s.ap);if(!f||f===s.now||(s.now&&f.cs===s.now.cs&&f.t===s.now.t)){s.until=wall+4+Math.random()*9;continue}
+  s.now=f;s.since=wall;s.until=wall+hold();s.ov=s.v;s.v=makeCloud(f);lastSwap=wall;gap=3.5+Math.random()*12;return}}
+
+let last=0;
+function draw(ms){const dt=Math.min(1,(ms-last)/1000||0);last=ms;wall+=dt;const was=T;T=Math.max(T,now());
+ for(const f of F)if(f.show>was&&f.show<=T){if(f.dir)f.born=wall;else if(!still&&flying.length<24){f.fly=wall;flying.push(f)}else settle(f)}
+ if(wall-builtAt>1500){IDS.forEach(buildHead);builtAt=wall}
+ pace();g.setTransform(D,0,0,D,0,0);sky();
+ drawGrass(0);for(const id of['LGA','EWR','JFK'])heads[id].p=head(id);loose();sprout();for(const id of IDS)labels(id,heads[id].p);
+ for(const s of slots){const k=(wall-s.since)/9;if(s.v&&k>1&&Math.abs(s.v.day-day)>.1){s.ov=s.v;s.v=makeCloud(s.now);s.tint=wall}if(s.tint&&wall-s.tint<9){const q=(wall-s.tint)/9;g.save();drawCloud(s,s.ov,1,0);g.restore();drawCloud(s,s.v,q,0);continue}if(s.ov&&k<1)drawCloud(s,s.ov,1-k,1);if(s.v)drawCloud(s,s.v,s.since>0?clamp(k*1.15-.15):1,0)}
+ drawGrass(1);if(over)tell()}
+// ---------- point at a seed, or tap it, to read its whole story
+let over=null,mouse=null,shown='';const card=$('card');
+const clock=t=>new Date(t*1000).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
+const span=m=>{m=Math.max(0,Math.round(m));return m<60?`${m} min`:`${Math.floor(m/60)} h${m%60?` ${m%60} min`:''}`};
+function pick(){const[mx,my]=mouse;for(const s of slots)if(s.v&&s.box&&Math.hypot((mx-s.box[0])/s.box[2],(my-s.box[1])/s.box[3])<1)return s.now;
+ let best=null,bd=Math.max(17,20*U);const near=(d,f)=>{if(d<bd){bd=d;best=f}};
+ for(const id of IDS){const{p,fs}=heads[id];if(!p)continue;const cs=Math.cos(-p.r),sn=Math.sin(-p.r),dx=mx-p.x,dy=my-p.y,x=dx*cs-dy*sn,y=dx*sn+dy*cs;if(Math.hypot(x,y)>L.R*1.2+30*U)continue;
+  for(const f of fs){const[a,b,q]=spot(f),k=1+6*U/q;near(Math.hypot(x-a*k,y-b*k),f);
+   const e=(x*a+y*b)/q;if(e>q*.4&&e<q)near(Math.abs(x*b-y*a)/q+12*U,f)}}   // the outer part of a stem counts too
+ for(const f of F)if(f.at2&&f.at2[2]===wall)near(Math.hypot(mx-f.at2[0],my-f.at2[1]),f);
+ return best}
+function tell(){const f=over;if(!f){card.classList.remove('on');shown='';return}
+ const ago=(T-f.t)/60,by=operator(f),name=airline(f),dur=f.min?(f.about?`about ${Math.max(1,Math.round(f.min/60))} h`:span(f.min)):'';
+ const say=[way(f),name?name+(by?`, flown by ${by}`:''):'',dist(f)+(dur?` in ${dur}`:''),TYPES[f.ty]||'',
+  `${f.dir?'Took off':'Landed'} at ${clock(f.t)}, ${span(ago)} ago`,f.dir&&f.min&&ago<f.min?`${f.about?'About ':''}${Math.min(99,Math.round(ago/f.min*100))}% of the way there`:'',f.cs?`Callsign ${f.cs}`:''].filter(Boolean),key=say.join('|');
+ if(key!==shown){shown=key;card.textContent='';say.forEach((t,i)=>{const e=document.createElement(i?'span':'b');e.textContent=t;card.append(e)})}
+ const w=card.offsetWidth,h=card.offsetHeight,[x,y]=mouse,l=x+22+w<W-12?x+22:Math.max(12,x-22-w),t=clamp(y-h/2,12,H-h-12);card.style.transform=`translate(${Math.min(l,W-w-12)}px,${t}px)`;card.classList.add('on')}
+const point=e=>{if(e.target!==c&&e.type!=='pointerleave')return;mouse=e.type==='pointerleave'?null:[e.clientX,e.clientY];over=mouse&&heads.JFK?.p?pick():null;c.style.cursor=over?'pointer':'';tell();if(still&&slots.length)draw(performance.now())};
+c.addEventListener('pointermove',point);c.addEventListener('pointerdown',point);c.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')point(e)});
+
+const loop=ms=>{if(ms-last>28)draw(ms);if(!still)requestAnimationFrame(loop)};
+
+// The feed only sees New York, so the length of a flight is an estimate, marked "about".
+const timed=mi=>({min:Math.round(mi/8.1+32),about:1});
+const tag=f=>{f.h1=hash(f.cs+f.t);f.h2=hash(f.t+f.cs+'b');f.h3=hash('c'+f.cs+f.t);return f};
+function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;layout();buildGrass();flying=[];for(const f of F)f.fly=0;IDS.forEach(buildHead);builtAt=wall;for(const s of slots){if(s.v)s.v=makeCloud(s.now);s.ov=null}if(still&&slots.length)draw(performance.now())}
+const touch=matchMedia('(hover: none)').matches;
+const day0=t=>new Date(t*1000).toLocaleDateString('en-US',{timeZone:'America/New_York'});
+function about(){const p=$('about');
+ if(!live){p.textContent='Looking for planes over New York.';return}
+ if(now()-live.updated>600){p.textContent=`The live feed has gone quiet. This is the sky as of ${clock(live.updated)}.`;return}
+ p.textContent=`Flights into New York, live. Each seed is a plane that landed in the past day. It points to the city it came from, and longer means farther. Loose seeds are planes on their way out. ${touch?'Tap':'Point at'} any seed for its story.`+(live.since>T-DAY+900?` Watching since ${clock(live.since)}${day0(live.since)===day0(now())?'':' yesterday'}, so there is more to grow.`:'')+' Flight data from ';
+ const a=document.createElement('a');a.href='https://'+live.source;a.target='_blank';a.rel='noopener';a.textContent=live.source;p.append(a,'.')}
+function ui(){about();const c=$('ctl');c.textContent='';if(!document.fullscreenEnabled)return;
+ const b=document.createElement('button');b.textContent=document.fullscreenElement?'Exit full screen':'Full screen';b.onclick=()=>{(document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen()).catch(()=>{})};c.append(b)}
+document.addEventListener('fullscreenchange',ui);
+let idle;const wake=()=>{stage.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>{stage.classList.add('idle')},over?20000:4500)};for(const e of['pointermove','pointerdown','keydown'])addEventListener(e,wake);addEventListener('resize',size);
+
+// Ask only for flights this page doesn't have yet. New ones appear one by one over the next half minute.
+let have=0;
+async function poll(){try{const r=await fetch(FEED+(have?'?after='+have:''),{cache:'no-store'});const j=await r.json();if(!j.ok||!Array.isArray(j.flights))return;
+ const first=!live;skew=j.now-Date.now()/1000;live={source:j.source,since:j.since,updated:j.updated};if(first)T=now();
+ if(j.last<have){F=[];flying=[];have=0;live=null;return}   // the server started over, so start over with it
+ have=j.last;F=F.filter(f=>f.t>T-DAY-900);
+ for(const q of j.flights)F.push(tag({...q,...timed(q.mi),show:first?q.t:Math.max(q.t,T+.2+Math.random()*25)}));
+ if(first){IDS.forEach(buildHead);setup()}else if(still){for(const f of F)f.show=Math.min(f.show,T);IDS.forEach(buildHead);for(const s of slots){const f=newest(s.ap);if(f&&f!==s.now){s.now=f;s.v=makeCloud(f)}}}
+ if(still)requestAnimationFrame(draw)}catch(e){}finally{about()}}
+(async()=>{about();
+ await Promise.race([document.fonts.load('500 30px Newsreader').then(()=>document.fonts.load('400 20px Newsreader')),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});
+ size();setup();ui();wake();requestAnimationFrame(still?draw:loop);await poll();
+ setInterval(()=>{if(!document.hidden||document.fullscreenElement)poll()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()})})();
+}
+</script>
+</body>
+</html>
