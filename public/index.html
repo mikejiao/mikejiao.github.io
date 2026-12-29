@@ -22,7 +22,7 @@ h2 span,h1 span{display:inline-block}
 .big h2{font-size:clamp(80px,min(15vw,24vh),260px);line-height:.62}
 .tx h2{text-wrap:balance}.tx.w,.tx.pale{max-width:86vw!important}.w h2,.pale h2{font-size:clamp(56px,min(8.2vw,15vh),130px)}.job h2{font-size:clamp(56px,min(8.6vw,13.5vh),144px)}.w{color:#fff}.pale p{color:#fff}.w p,.pale p{display:table;background:var(--ink);padding:.3em .55em;max-width:none!important;rotate:-1.2deg}
 .cover{color:#fff}.cover h1{font-size:clamp(110px,min(20vw,38vh),330px);line-height:.62}
-.tx p.huge{font-size:clamp(52px,6.5vw,100px);line-height:1}a{color:inherit;display:inline-block;padding:9px 18px 9px 0}
+.tx p.huge{font-size:clamp(52px,6.5vw,100px);line-height:1}a{color:inherit;display:inline-block;padding:9px 18px 9px 0}.tx a.go2{padding:9px 0}.tx a.under{position:fixed;inset:0;padding:0}
 #go{position:fixed;right:0;bottom:0;width:200px;height:200px;border:0;background:linear-gradient(135deg,#0b7a3a 48%,#17c964 62%);clip-path:path('M200 0C150 60 120 70 100 100C70 120 60 150 0 200L200 200Z');cursor:pointer;color:#0b2415;font:26px/1 "Gochi Hand";text-align:right;padding:128px 18px 0 0;z-index:4}
 #go.c{background:linear-gradient(135deg,#b9b4f5 48%,#fff 62%);color:var(--ink)}
 #how{position:fixed;z-index:4;right:236px;bottom:30px;color:#fff;font-size:clamp(28px,3vw,44px);visibility:hidden;text-align:right;line-height:1}
@@ -33,9 +33,9 @@ h2 span,h1 span{display:inline-block}
 #tabs.off{visibility:hidden}
 :focus-visible{outline:4px solid #ff4fa0;outline-offset:-4px}
 @media(max-width:700px),(max-aspect-ratio:1/1){.tx{top:4.5vh;max-width:88vw}.tx p{font-size:25px}#go{transform:scale(.68);transform-origin:100% 100%;font-size:33px;padding-top:120px}#go.c{transform:scale(.8);animation:none}
-#tabs{right:auto;left:8px;top:auto;bottom:0;display:flex;gap:4px;align-items:end}#tabs button{width:45px;height:46px;padding:0;text-align:center;font-size:17px;border-radius:8px 8px 0 0}#tabs button[aria-current]{width:46px;height:54px}#how{right:auto;left:6vw;bottom:36px;text-align:left}}
+#tabs{right:auto;left:4px;top:auto;bottom:0;display:flex;gap:2px;align-items:end}#tabs button{width:37px;height:46px;padding:0;text-align:center;font-size:16px;border-radius:8px 8px 0 0;box-shadow:0 0 0 2px #fff}#tabs button[aria-current]{width:38px;height:54px}#how{right:auto;left:6vw;bottom:36px;text-align:left}}
 </style></head><body>
-<noscript><p style="padding:2em">Mike Jiao, consumer and AI product manager. <a href="https://www.linkedin.com/in/mikejiao/">LinkedIn</a> <a href="https://www.instagram.com/mikejiao_/">Instagram</a></p></noscript>
+<noscript><p style="padding:2em">Mike Jiao, consumer and AI product manager. <a href="https://www.linkedin.com/in/mikejiao/">LinkedIn</a> <a href="https://www.instagram.com/mikejiao_/">Instagram</a> <a href="/play/">Things I built</a></p></noscript>
 <main id="book"><div id="phs"></div><canvas id="c" aria-hidden="true"></canvas><div id="txs"></div></main>
 <div id="len"></div><p id="how"></p><nav id="tabs" aria-label="Skip to"></nav><button id="go" aria-label="Flip to the next page">flip</button>
 <script>{
@@ -48,7 +48,7 @@ r1:[168,172,-62,25,48,128,-32,-88,66,-8],r2:[170,172,-20,60,10,95,8,-60,30,-30],
 tuck:[150,165,60,95,72,100,68,-28,74,-22],ski:[168,172,-158,-152,78,68,-52,-48,-6,-4],
 d1:[190,200,-120,-170,70,110,-32,8,28,-6],d2:[168,160,-70,-110,120,175,-10,-34,52,-22],d3:[184,176,-92,88,95,-85,-38,20,40,-18],d4:[205,212,-60,20,130,150,-60,12,18,2],
 hit:[186,198,-82,74,100,104,-22,-12,17,10],bend:[-58,-72,-88,-86,-80,-84,72,22,76,26],
-sit:[178,165,42,112,52,118,90,88,92,92],crawl:[108,150,20,-8,34,4,30,-86,8,-86],crawl2:[108,146,34,4,20,-8,8,-86,30,-86],point:[178,172,-20,-12,80,88,-9,-6,9,6],shrug:[180,186,-40,-130,40,130,-9,-6,9,6],climb:[160,168,60,130,30,95,60,-20,-18,-30],climb2:[160,168,30,95,60,130,-18,-30,60,-20],hold:[172,190,128,150,118,142,-12,-6,14,4],hold2:[176,196,134,158,124,150,-10,-6,12,4],chair:[178,165,42,112,52,118,84,2,88,8],bath:[196,190,-104,-70,104,72,60,80,70,85],hug:[180,184,-28,88,28,-86,-8,-3,8,3],fly:[120,130,100,95,140,130,-68,-50,-78,-84]};
+sit:[178,165,42,112,52,118,90,88,92,92],crawl:[108,150,20,-8,34,4,30,-86,8,-86],crawl2:[108,146,34,4,20,-8,8,-86,30,-86],point:[178,172,-20,-12,80,88,-9,-6,9,6],shrug:[180,186,-40,-130,40,130,-9,-6,9,6],climb:[160,168,60,130,30,95,60,-20,-18,-30],climb2:[160,168,30,95,60,130,-18,-30,60,-20],hold:[172,190,128,150,118,142,-12,-6,14,4],hold2:[176,196,134,158,124,150,-10,-6,12,4],pull1:[158,164,-96,-88,-84,-92,46,-12,-30,-44],pull2:[162,168,-94,-90,-86,-88,20,-6,-44,-52],lift:[180,180,-160,-172,160,172,-9,-6,9,6],chair:[178,165,42,112,52,118,84,2,88,8],bath:[196,190,-104,-70,104,72,60,80,70,85],hug:[180,184,-28,88,28,-86,-8,-3,8,3],fly:[120,130,100,95,140,130,-68,-50,-78,-84]};
 const L={t:.31,n:.05,h:.085,a:.17,l:.225};
 const lerp=(a,b,k)=>a.map((v,i)=>{let d=b[i]-v;if(d>180)d-=360;if(d<-180)d+=360;return v+d*k});
 const cyc=(n,i,sub=2)=>{const k=n.length,j=Math.floor(i/sub)%k;return lerp(Q[n[j]],Q[n[(j+1)%k]],(i%sub)/sub)};
@@ -116,8 +116,23 @@ pic('supper','I love to host friends.','Sometimes it turns into a supper club.',
 {n:14,stops:[11],cls:'bk',tx:'<h2>I love books that make me forget to eat and sleep.</h2>',draw:i=>stack(lost,i)},
 {n:14,stops:[11],cls:'bk',tx:'<h2>I love books that make me question how I want to live.</h2>',draw:i=>stack(live,i)},
 {n:14,stops:[11],cls:'bk',tx:"<h2>I\'m in the middle of reading these two.</h2>",draw:i=>stack(now,i)},
+{tab:'play',n:20,stops:[17],tx:'<h2>I love to build things.</h2><p>Some of them are in my <a class="go2" href="/play/">playground</a>.</p><a class="under go2" href="/play/" aria-hidden="true" tabindex="-1"></a>',draw:peel},
 {tab:'hi',n:12,stops:[11],end:1,tx:'<h2>wanna hangout sometime?</h2><p>Come run, dance or eat with me.</p><p><a href="https://www.instagram.com/mikejiao_/">Instagram</a><a href="https://www.linkedin.com/in/mikejiao/">LinkedIn</a></p>',draw:i=>{const s=S*(m()?.62:.95),g=(m()?H*.9:floor());if(i<5)man(lerp(Q.wave1,Q.hug,i/4),W*(m()?.62:.76),g-LEG*s,s);},cut:[[5,99,'cut-duck',m=>m?'height:50vh;right:2vw;bottom:0':'height:min(86vh,56vw);right:8vw;bottom:0','Mike holding a plush duck']]}];
 function ski(i,u){const px=W*(u+i*(m()?.06:.075)),l=q=>H*(m()?.55:.52)+q/W*H*.32;ln([[0,l(0)],[W*.5,l(W*.5)+4],[W,l(W)]],.8);const s=S*.75,a=Math.atan2(H*.32,W),y=l(px);x.save();x.translate(px,y);x.rotate(a);man(Q.tuck,0,-LEG*s*.86,s,{skis:1});ln([[-s*.24,-3],[s*.1,-3],[s*.26,-s*.06]]);x.restore()}
+// ---------- the page before last: Mike pulls the corner up and the playground (/play/) is underneath
+const peek=new Image;peek.src='play/posters/dandelion.webp';// the newest project, seen under the page
+let pull=0;// 0 at rest, up to 1 while the whole page is being pulled off
+function peel(i){const M=m(),s=S*(M?.72:.86),g=floor(),k=Math.max(0,Math.min(1,(i-7)/8)),u=k*k*(3-2*k),X=i<7?W*(1-.155*i):W*(.07+(M?.76:.53)*u+pull*2),hy=g-LEG*s*.98;
+ const mx=(a,b)=>a+(b-a)*pull,A=[0,mx(H*(1-(M?.44:.52)*u),-H*1.7)],B=[mx(W*(M?.62:.43)*u,W*2.7),H],P=[X-.26*s,hy-.26*s-pull*H*.5];
+ if(u||pull){x.save();x.beginPath();x.moveTo(-5,H+5);x.lineTo(...A);x.quadraticCurveTo((A[0]+B[0])/2+W*.015,(A[1]+B[1])/2-H*.01,...B);x.lineTo(B[0],H+5);x.closePath();x.fillStyle=INK;x.fill();x.clip();
+  if(pull<.3){const z=S*(M?.44:.42),X2=W*(M?.2:.115),b=M?H*.93:H*1.02,f=i%4<2?0:S*.01;x.strokeStyle=x.fillStyle='#fff';const r=man(Q.lift,X2,b-LEG*z-f,z),w=M?W*.36:z*1.25,h=w*.625;x.save();x.translate(X2,r.a[1]+4);x.rotate(-.04);if(peek.complete&&peek.naturalWidth)x.drawImage(peek,-w/2,-h,w,h);x.restore()}
+  x.restore();
+  x.fillStyle='#dcd9ff';x.strokeStyle=INK;x.beginPath();x.moveTo(...A);x.quadraticCurveTo((A[0]+P[0])/2,(A[1]+P[1])/2+H*.05,...P);x.quadraticCurveTo((B[0]+P[0])/2-W*.02,(B[1]+P[1])/2,...B);x.quadraticCurveTo((A[0]+B[0])/2+W*.015,(A[1]+B[1])/2-H*.01,...A);x.fill();const cv=(a,c,b)=>ln([...Array(9)].map((_,i)=>{const t=i/8,q=1-t;return[0,1].map(k=>q*q*a[k]+2*q*t*c[k]+t*t*b[k])}));cv(A,[(A[0]+P[0])/2,(A[1]+P[1])/2+H*.05],P);cv(P,[(B[0]+P[0])/2-W*.02,(B[1]+P[1])/2],B);x.fillStyle=INK}
+ if(!pull)ln([[B[0]&&B[0]+W*.025,g],[W*.7,g-3],[W,g]]);
+ man(i<7?mir(cyc(RUN,i,1)):lerp(Q.pull1,Q.pull2,pull?i%2:k<1?i%2:(i%4)/6),X,hy,s);
+ const U=$('.under');U.style.clipPath=`polygon(0 100%,0 ${A[1]/H*100}%,${B[0]/W*100}% 100%)`}
+function leave(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button||red)return;e.preventDefault();stop();clearTimeout(rest);const to=e.currentTarget.href;let n=0;const t=setInterval(()=>{n++;pull=Math.min(1,(n/11)**1.6);if(pull>.12)$('#txs').style.opacity=0;if(pull>.35)$('#go').style.opacity=$('#tabs').style.opacity=0;render();if(n>=11){clearInterval(t);location.href=to}},45)}
+addEventListener('pageshow',e=>{if(e.persisted){pull=0;['#txs','#go','#tabs'].forEach(q=>$(q).style.opacity='');render()}});
 // ---------- build
 let tot=0,idle=0,first=true;const rot=()=>`rotate(${(Math.random()*3-1.5).toFixed(1)}deg) translateY(${(Math.random()*.05-.025).toFixed(3)}em)`;
 SC.forEach(s=>{s.a=tot;tot+=s.n;const add=(tag,cls,p)=>{const e=document.createElement(tag);e.className=cls;$(p).append(e);return e};
@@ -125,6 +140,7 @@ SC.forEach(s=>{s.a=tot;tot+=s.n;const add=(tag,cls,p)=>{const e=document.createE
  (s.cut||[]).forEach(c=>{c.e=add('img','cut','#phs');c.e.src=`img/${c[2]}.webp`;c.e.alt=c[4]});
  s.T=add('section','tx '+(s.cls||''),'#txs');s.T.innerHTML=s.tx;const h=s.T.querySelector('h1,h2');h.innerHTML=h.textContent.split(' ').map(w=>`<span style="transform:${rot()}">${w}</span>`).join(' ');s.W=[...h.children]});
 SC.filter(s=>s.tab).forEach(s=>{const b=document.createElement('button');b.textContent=s.tab;b.onclick=e=>{e.stopPropagation();stop();jump(s.a+s.stops[0])};$('#tabs').append(b);s.B=b});
+document.querySelectorAll('.go2').forEach(a=>a.addEventListener('click',leave));
 let U=[],ST=[];// U[f] = scroll unit where frame f starts; resting pages last longer so they can be read
 function lay(){ST=[];SC.forEach(s=>(typeof s.stops=='function'?s.stops():s.stops).forEach(q=>ST.push(s.a+q)));let u=0;U=[];for(let i=0;i<tot;i++){U.push(u);u+=ST.includes(i)?REST:1}U.push(u)}
 const jump=n=>{scrollTo({top:Math.ceil(U[n]*PX)+1,behavior:'instant'});tick()};
@@ -146,7 +162,9 @@ function tick(){const u=scrollY/PX;let n=Math.max(0,f);if(U[n]>u)while(n>0&&U[n]
 addEventListener('scroll',tick,{passive:true});['wheel','touchmove'].forEach(e=>addEventListener(e,stop,{passive:true}));addEventListener('resize',size);
 addEventListener('click',e=>{if(!e.target.closest('a')&&!getSelection()?.toString())click()});
 addEventListener('keydown',e=>{if(e.target.closest?.('a,button')&&['Enter',' '].includes(e.key))return;if(['ArrowRight','ArrowDown',' ','Enter','PageDown'].includes(e.key)){e.preventDefault();if(!e.repeat)click()}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();if(!e.repeat)play(-1)}});
-size();tick();if(!red)setInterval(()=>{if(f==0){idle++;render()}else idle=0},130);
+size();tick();
+{const s=SC.find(s=>s.tab&&'#'+s.tab==location.hash);if(s){jump(s.a+s.stops.at(-1));try{history.replaceState(null,'',location.pathname)}catch{}}}// www.mikejiao.com/#play opens the book on that page
+if(!red)setInterval(()=>{if(f==0){idle++;render()}else idle=0},130);
 Promise.all(['Reenie Beanie','Gochi Hand'].map(n=>document.fonts.load(`40px "${n}"`))).then(render).catch(()=>{});
 window.__book={jump,get ST(){return ST},get f(){return f}};
 }</script></body></html>
