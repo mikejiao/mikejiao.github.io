@@ -32,7 +32,7 @@ export function render(p) {
 
 const shell = ({ title, blurb, path, up, cls, body }) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} | Mike Jiao</title>
 <meta name="description" content="${esc(blurb)}">
-<link rel="icon" href="/images/favicon.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/images/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="canonical" href="https://www.mikejiao.com${path}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(blurb)}"><meta property="og:url" content="https://www.mikejiao.com${path}"><meta property="og:image" content="https://www.mikejiao.com/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">

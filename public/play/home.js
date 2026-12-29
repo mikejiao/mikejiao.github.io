@@ -69,7 +69,9 @@
       ['mouseenter', 'focus'].forEach((e) => a.addEventListener(e, () => { on = true; timer ||= setTimeout(run, 0); }));
       ['mouseleave', 'blur'].forEach((e) => a.addEventListener(e, () => { on = false; }));
       // he runs in once, so the eye finds him
-      let x = 9; const come = () => { x--; n++; draw(); a.style.translate = x ? `${x * 16}px` : ''; if (x) setTimeout(come, 70); };
+      // only as far as there is room, so a phone page never gets wider
+      const far = Math.max(0, Math.min(16, (document.documentElement.clientWidth - a.getBoundingClientRect().right - 8) / 9));
+      let x = 9; const come = () => { x--; n++; draw(); a.style.translate = x ? `${x * far}px` : ''; if (x) setTimeout(come, 70); };
       come();
     }
   });

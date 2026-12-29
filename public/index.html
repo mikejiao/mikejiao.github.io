@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mike Jiao</title>
 <meta name="description" content="A few pages from my life: work, home, travel, running, dancing, cooking and books.">
-<link rel="icon" href="/images/favicon.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/images/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="canonical" href="https://www.mikejiao.com/">
 <meta property="og:title" content="Mike Jiao"><meta property="og:description" content="A few pages from my life: work, home, travel, running, dancing, cooking and books."><meta property="og:url" content="https://www.mikejiao.com/"><meta property="og:image" content="https://www.mikejiao.com/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,6 +18,14 @@ canvas,.ph{position:absolute;inset:0;width:100%;height:100%}
 h1,h2{font:400 clamp(56px,min(10.5vw,17vh),168px)/.72 "Reenie Beanie",cursive;letter-spacing:-.01em;-webkit-text-stroke:.018em currentColor}
 h2 span,h1 span{display:inline-block}
 .tx p{margin-top:.45em;font-size:clamp(24px,min(2.7vw,4.4vh),40px);max-width:19em}
+#sv{max-width:none!important}#sv a{display:inline-flex;align-items:flex-end;gap:clamp(14px,2vw,30px);padding:0;text-decoration:none;-webkit-tap-highlight-color:transparent}
+#sv .bt{display:flex;align-items:center;gap:.5em;background:#17c964;color:#0b2415;border:3px solid var(--ink);border-radius:14px;box-shadow:0 7px 0 var(--ink);padding:.5em .7em .55em;font-size:1.15em;line-height:1.02;rotate:-1.2deg;transition:transform .1s,box-shadow .1s;margin-bottom:7px;white-space:nowrap}#sv br{display:none}
+#sv .bt svg{flex:none;width:1.35em;height:1em;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#sv a:hover .bt{transform:translateY(2px);box-shadow:0 5px 0 var(--ink)}#sv a:active .bt{transform:translateY(6px);box-shadow:0 1px 0 var(--ink)}
+#sv .fr{position:relative;flex:none;height:clamp(118px,19vh,180px);margin-top:-1.5em;aspect-ratio:100/146;perspective:420px}#sv .fr svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+#sv .dr{transform-origin:4% 50%;transform:rotateY(-34deg)}#sv a:hover .dr{animation:none;transform:rotateY(-52deg);transition:transform .2s}
+@media(prefers-reduced-motion:no-preference){#sv.in .fr{animation:pop .5s cubic-bezier(.3,1.7,.5,1) both}#sv.in .dr{animation:door 2.6s ease-in-out .5s infinite}#sv.in .bt svg{animation:nudge 1.3s ease-in-out infinite}@keyframes pop{from{transform:scale(.2) rotate(-14deg)}}@keyframes door{0%,45%,100%{transform:rotateY(-14deg)}60%,85%{transform:rotateY(-48deg)}}@keyframes nudge{50%{transform:translateX(.2em)}}}
+@media(max-width:700px){#sv a{align-items:center;gap:12px}#sv .fr{margin:0;height:clamp(104px,16vh,122px)}#sv .bt{padding:.55em .6em .6em;gap:.35em;font-size:1.08em}#sv br{display:inline}}
 .tx.bk h2{font-size:clamp(54px,min(8.2vw,14vh),134px)}.q{color:var(--you)}.q h2{font-size:clamp(84px,14vw,230px);line-height:.68}.q.mine{color:var(--ink)}
 .big h2{font-size:clamp(80px,min(15vw,24vh),260px);line-height:.62}
 .tx h2{text-wrap:balance}.tx.w,.tx.pale{max-width:86vw!important}.w h2,.pale h2{font-size:clamp(56px,min(8.2vw,15vh),130px)}.job h2{font-size:clamp(56px,min(8.6vw,13.5vh),144px)}.w{color:#fff}.pale p{color:#fff}.w p,.pale p{display:table;background:var(--ink);padding:.3em .55em;max-width:none!important;rotate:-1.2deg}
@@ -35,7 +43,7 @@ h2 span,h1 span{display:inline-block}
 @media(max-width:700px),(max-aspect-ratio:1/1){.tx{top:4.5vh;max-width:88vw}.tx p{font-size:25px}#go{transform:scale(.68);transform-origin:100% 100%;font-size:33px;padding-top:120px}#go.c{transform:scale(.8);animation:none}
 #tabs{right:auto;left:4px;top:auto;bottom:0;display:flex;gap:2px;align-items:end}#tabs button{width:37px;height:46px;padding:0;text-align:center;font-size:16px;border-radius:8px 8px 0 0;box-shadow:0 0 0 2px #fff}#tabs button[aria-current]{width:38px;height:54px}#tabs:has(:nth-child(7)){gap:1px}#tabs:has(:nth-child(7)) button{width:32px;font-size:14px}#how{right:auto;left:6vw;bottom:36px;text-align:left}}
 </style></head><body>
-<noscript><p style="padding:2em">Mike Jiao, consumer and AI product manager. <a href="https://www.linkedin.com/in/mikejiao/">LinkedIn</a> <a href="https://www.instagram.com/mikejiao_/">Instagram</a> <a href="/writing/">Writing</a></p></noscript>
+<noscript><p style="padding:2em">Mike Jiao, consumer and AI product manager. <a href="https://www.linkedin.com/in/mikejiao/">LinkedIn</a> <a href="https://www.instagram.com/mikejiao_/">Instagram</a> <a href="/writing/">Writing</a> <a href="/play/">Things I built</a></p></noscript>
 <main id="book"><div id="phs"></div><canvas id="c" aria-hidden="true"></canvas><div id="txs"></div></main>
 <div id="len"></div><p id="how"></p><nav id="tabs" aria-label="Skip to"></nav><button id="go" aria-label="Flip to the next page">flip</button>
 <script>{
@@ -77,14 +85,13 @@ const steps=[
  ['2020','Reddit','Used AI to help people find what they love on Reddit. Millions more daily users.'],
  ['2023','Juniper','First PM. Helped doctors get paid.'],
  ['now','StubHub','Using AI to make sure people get into their events. $10M+ more profit a year.']];
-const countries=['Canada','the US','Mexico','Chile','Iceland','the UK','the Netherlands','Switzerland','France','Portugal','Spain','Morocco','Italy','Czechia','Austria','Greece','Turkey','South Korea','Japan','China','Singapore'];
+const countries=['Canada','the US','Mexico','the Bahamas','Chile','Iceland','the UK','the Netherlands','Germany','Switzerland','France','Portugal','Spain','Morocco','Italy','Czechia','Austria','Greece','Turkey','South Korea','Japan','China','Taiwan','Singapore'];
 const lost=['The Name of the Wind','The Legend of Drizzt'],live=['The Courage to Be Disliked','This Could Be Our Future'],now=['East of Eden','Dune'];
 const stack=(list,i,you)=>{const g=floor(),bh=H*(m()?.085:.12),bw=m()?W*.84:Math.min(W*.5,720),bx=m()?W*.5:W*.6,c=Math.min(list.length,Math.floor(i/3)+1);ln([[0,g],[W,g]]);let y=g;
  for(let b=0;b<c;b++){const w=bw*(1-((b*37)%17)/100),dx=((b*53)%40)-20;y-=bh;ln([[bx-w/2+dx,y],[bx+w/2+dx,y]]);ln([[bx+w/2+dx,y],[bx+w/2+dx,y+bh]]);ln([[bx-w/2+dx,y],[bx-w/2+dx,y+bh]]);ln([[bx-w/2+dx+w*.045,y],[bx-w/2+dx+w*.045,y+bh]]);wr(list[list.length-1-b],bx+dx+w*.02,y+bh*.68,Math.min(bh*.6,w*.077),'center')}
  const z=S*.72,up=i<12&&i%3==0?S*.1:0,read=(X,o)=>{const p=Q.sit.slice();p[3]+=(i%6)*2;const r=man(p,X,y-7-up,z,o),h=r.b;const F=[[0,.02],[.03,-.12],[.1,-.1],[.15,-.06],[-.0,.02]].map(q=>[h[0]+q[0]*z,h[1]+q[1]*z]);ln(F);ln([F[1],[h[0]+z*.12,h[1]-z*.17],F[3]]);x.strokeStyle=INK};
  read(bx+bw*(you?-.3:.16),{});if(you)read(bx+bw*.12,{you:1})};
 const pic=(name,title,sub,n,draw,o={})=>({n,stops:[o.stop??n-3],ph:name,cls:'w',tx:`<h2>${title}</h2>${sub?`<p>${sub}</p>`:''}`,w:1,draw,...o});
-const PLAY=false;// true puts the playground page (and its tab) in the book
 const SC=[
 {id:'cover',n:12,stops:[0],cover:1,cls:'cover',tx:'<h1>Mike Jiao</h1>',draw:i=>{x.strokeStyle=x.fillStyle='#fff';const s=S*(m()?1.05:1.2);man(cyc(WAVE,i+Math.floor(idle/2),2),(m()?W*.5:Math.min(W*.42,W-236-7.6*Math.max(28,Math.min(44,W*.03))-s*.17))+(i>3?(i-3)*W*.02:0),H*(m()?.8:.95)-LEG*s,s)}},
 {n:14,stops:[10],tx:"<h2>Welcome to my corner of the internet.</h2><p>Here are a few pages from my life.</p>",draw:i=>{ground();const s=S*(m()?.85:.95),k=Math.min(1,i/6),out=Math.max(0,i-10);on(i<6||out?cyc(RUN,i,1):cyc(WAVE,i,2),W*(k*(m()?.6:.68))+out*W*.08,s)}},
@@ -97,15 +104,9 @@ const SC=[
 {tab:'home',n:16,stops:[12],tx:"<h2>I was born in Guangzhou.</h2><p>That's me in the red.</p>",draw:i=>{ground();const s=S*(m()?.5:.62),e=(m()?W*.95-Math.min(H*.56,W)*.71:W*.9-Math.min(H*.8,W*.54)*.71)-s*.3,k=Math.min(1,i/8);on(k<1?cyc(RUN,i,1):lerp(Q.hold,Q.hold2,(i%4)/3),e*k,s)},cut:[[0,99,'baby',m=>m?'height:min(56vh,100vw);right:5vw;bottom:14vh;rotate:3deg':'height:min(80vh,54vw);right:10vw;bottom:8vh;rotate:3deg','Mike as a baby in a red outfit, hugging a palm tree in Guangzhou']]},
 pic('ph-tor','I grew up in Toronto.','',13,i=>on(cyc(RUN,i,1),W*(.12+i*.055),S*.62)),
 pic('nyc','I live in New York.','Coming up on six years.',14,i=>{const t=Math.min(i,10),X=520+t*42,q=at(X/1722,(940-(X-415)*.075)/1836,1722,1836,hold(.29,.4,1722,1836)),s=S*(m()?.42:.4);man(i>10?cyc(WAVE,i,2):cyc(RUN,i,1),q[0],q[1]-LEG*s*.98,s)},{py:()=>hold(.29,.4,1722,1836)}),
-{tab:'trips',n:53,stops:[50],tx:"<h2>I've been to 20-something countries so far.</h2><p id='ctry'></p>",draw:i=>{const k=i>>1,c=Math.min(21,k+1);$('#ctry').textContent=k<21?countries[k]:'These are the ones I dream of living in.';$('#ctry').className=k<21?'huge':'';
- const by=H*(m()?.62:.7),g=m()?W*.034:W*.024;for(let a=0;a<c;a++){const q=Math.floor(a/5),r=a%5,row=m()&&q>2?1:0,X=W*.08+(q-(row?3:0))*g*7,Y=by+row*H*.13,h=H*.085;r<4?ln([[X+r*g,Y],[X+r*g+3,Y+h]],1.1):ln([[X-g*.6,Y+h*.85],[X+g*3.7,Y+h*.1]],1.1)}
- if(i<44)man(Q.fly,W*(-.1+i*.0275),H*(m()?.52:.89)+Math.sin(i/2)*H*.02,S*.7);else on(cyc(RUN,i,1),W*(.4+(i-44)*.05),S*.7)}},
-pic('croissant','I could live in Paris.','A coffee, a pastry and a book, every morning.',12,i=>{const h=hold(.325,.6,960,1531),q=m()?at(.47,.478,960,1531,h):at(.645,.325,960,1531,h),p=Q.chair.slice();p[3]+=(i%4)*9;p[5]+=(i%4)*9;man(p,q[0],q[1],S*(m()?.5:.6))},{py:()=>hold(.325,.6,960,1531)}),
-pic('breakfast','I could live in Taiwan.','Soy milk and Chinese donuts for breakfast.',12,i=>{const q=at(.498,.44,1148,727);if(m())x.strokeStyle=x.fillStyle=INK;man(lerp(Q.bath,Q.hit,(i%4)/8),q[0],q[1]+(i%4)*3,S*.62,{half:1})}),
-pic('yukata','I keep going back to Japan.',"I'm obsessed with the onsens...",13,i=>on(cyc(WAVE,i,2),W*(m()?.84:.78),S*(m()?.5:.75)),{py:()=>hold(.345,.44,719,957)}),
-pic('sashimi','I keep going back to Japan.',"...and the food.",14,i=>{const q=at(.5,.35,718,894,hold(.36,.44,718,894));man(lerp(Q.bath,Q.hit,(i%4)/9),q[0],q[1]+(i%4)*3,S*.6,{half:1})},{py:()=>hold(.36,.44,718,894)}),
-pic('alps-fr','I could live in the Alps.','The French side...',11,i=>ski(i,.06)),
-pic('alps','I could live in the Alps.','...or the Italian side.',10,i=>ski(i,.12)),
+{tab:'trips',n:59,stops:[56],tx:"<h2>I've been to 20-something countries so far.</h2><p id='ctry'></p><p id='sv'><a href='/fridge/'><span class='bt'><span>They're all <br>on my fridge</span><svg viewBox='0 0 40 30' aria-hidden='true'><path d='M3 16Q18 13 36 15M25 4 37 15 26 27'/></svg></span><span class='fr' aria-hidden='true'><svg viewBox='0 0 100 146'><path d='M12 137v7M88 137v7'/><path d='M5 5 95 4 96 137 4 138Z' fill='#dcd9ff'/><path d='M11 45 90 44 90 131 11 132Z' fill='#ffe27a'/><path d='M12 74 89 73M12 102 89 103'/><path d='M58 73v-13h9v13M73 73v-9h9v9M60 102l3-10h14l3 10' fill='#fff'/></svg><svg class='dr' viewBox='0 0 100 146'><path d='M4 40 96 39 96 137 4 138Z' fill='#a9bd3c'/><path d='M89 50v30' stroke-width='5'/><g stroke-width='2'><path d='M12 50 34 48 36 73 14 75Z' fill='#fff'/><path d='M16 53 31 52 32 66 17 67Z' fill='#8fd0f5'/><path d='M48 58 72 60 70 84 46 82Z' fill='#fff'/><path d='M51 62 68 63 67 77 50 76Z' fill='#ff9d5c'/><path d='M20 92 42 90 44 114 22 116Z' fill='#fff'/><path d='M24 95 39 94 40 107 25 108Z' fill='#ffd23f'/><path d='M56 100 78 98 80 122 58 124Z' fill='#fff'/><path d='M60 103 75 102 76 115 61 116Z' fill='#f28fb5'/><circle cx='25' cy='48' r='4' fill='#ff5a4d'/><circle cx='60' cy='59' r='4' fill='#2b1fd1'/><circle cx='33' cy='91' r='4' fill='#ff5a4d'/><circle cx='67' cy='99' r='4' fill='#ffd23f'/></g></svg><svg viewBox='0 0 100 146'><path d='M4 5 96 4 96 37 4 38Z' fill='#8fd0f5'/><path d='M89 12v14' stroke-width='5'/><g stroke-width='4.500' fill='none'><path d='M13 29V14l6 8 6-8v15' stroke='#2b1fd1'/><path d='M34 14v15' stroke='#ff5a4d'/><path d='M43 14v15M54 14l-10 8 10 7' stroke='#ff8a1f'/><path d='M73 14H63v15h10M63 21.500h8' stroke='#fff'/></g></svg></span></a></p>",draw:i=>{const k=i>>1,c=Math.min(24,k+1);$('#ctry').textContent=k<24?countries[k]:'I brought home a few souvenirs.';$('#sv').style.visibility=k<24?'hidden':'';$('#sv').classList.toggle('in',k>=24);$('#ctry').className=k<24?'huge':'';
+ const by=H*(m()?.62:.7),g=W*(m()?.034:.02);for(let a=0;a<c;a++){const q=Math.floor(a/5),r=a%5,row=m()&&q>2?1:0,X=W*.08+(q-(row?3:0))*g*(m()?7:6),Y=by+row*H*.13,h=H*.085;r<4?ln([[X+r*g,Y],[X+r*g+3,Y+h]],1.1):ln([[X-g*.6,Y+h*.85],[X+g*3.7,Y+h*.1]],1.1)}
+ if(i<50)man(Q.fly,W*(-.1+i*.0242),H*(m()?.52:.89)+Math.sin(i/2)*H*.02,S*.7);else on(cyc(RUN,i,1),W*((m()?.4:.47)+(i-50)*.05),S*.7)}},
 {n:14,stops:[11],tx:'<h2>I love a good adventure.</h2><p>When in doubt, full send.</p>',draw:i=>{if(i<4){ground();on(lerp(Q.tuck,Q.ski,i/3),W*.55,S*1.2,{skis:1})}},cut:[[4,99,'cut-ski',m=>m?'height:72vh;left:50%;translate:-50% 0;bottom:7vh':'height:min(86vh,50vw);left:66%;translate:-50% 0;bottom:2vh','Mike on skis with an arm in the air']]},
 {tab:'fun',n:36,stops:[33],tx:'<h2>I love to run.</h2><p>Ran the 2026 Chicago Marathon in under 3 hours.</p>',draw:i=>{const k=Math.min(1,i/25),s=Math.floor(k*10797),t=`${s/3600|0}:${String((s/60|0)%60).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;wr(t,W*(m()?.06:.062),H*(m()?(W<700?.44:.40):.76),m()?W*.33:W*.183,'left','Reenie Beanie');
  if(k<1){ground();const g=floor();for(let a=0;a<9;a++){const q=((a*W/8-i*W*.045)%(W*1.1)+W*1.1)%(W*1.1);ln([[q,g+24],[q+W*.04,g+24]])}for(let a=0;a<3;a++)ln([[W*.58-a*12,g-S*(.25+a*.2)],[W*.58-S*.2-a*12,g-S*(.25+a*.2)]],.6);on(cyc(RUN,i,1),W*(m()?.7:.72),S)}},cut:[[25,99,'cut-race',m=>m?'width:min(104vw,62vh);right:-6vw;bottom:0':'height:min(76vh,42vw);right:4vw;bottom:0','Mike mid-race, thumbs up']]},
@@ -118,7 +119,7 @@ pic('supper','I love to host friends.','Sometimes it turns into a supper club.',
 {n:14,stops:[11],cls:'bk',tx:'<h2>I love books that make me question how I want to live.</h2>',draw:i=>stack(live,i)},
 {n:14,stops:[11],cls:'bk',tx:"<h2>I\'m in the middle of reading these two.</h2>",draw:i=>stack(now,i)},
 {tab:'write',n:24,stops:[21],tx:'<h2>I like to write things down.</h2><p>Some of it is <a class="to" href="/writing/">here</a>.</p>',draw:scribble},
-...!PLAY?[]:[{tab:'play',n:20,stops:[17],tx:'<h2>I love to build things.</h2><p>Some of them are in my <a class="go2" href="/play/">playground</a>.</p><a class="under go2" href="/play/" aria-hidden="true" tabindex="-1"></a>',draw:peel}],
+{tab:'play',n:20,stops:[17],tx:'<h2>I love to build things.</h2><p>Some of them are in my <a class="go2" href="/play/">playground</a>.</p><a class="under go2" href="/play/" aria-hidden="true" tabindex="-1"></a>',draw:peel},
 {tab:'hi',n:12,stops:[11],end:1,tx:'<h2>wanna hangout sometime?</h2><p>Come run, dance or eat with me.</p><p><a href="https://www.instagram.com/mikejiao_/">Instagram</a><a href="https://www.linkedin.com/in/mikejiao/">LinkedIn</a></p>',draw:i=>{const s=S*(m()?.62:.95),g=(m()?H*.9:floor());if(i<5)man(lerp(Q.wave1,Q.hug,i/4),W*(m()?.62:.76),g-LEG*s,s);},cut:[[5,99,'cut-duck',m=>m?'height:50vh;right:2vw;bottom:0':'height:min(86vh,56vw);right:8vw;bottom:0','Mike holding a plush duck']]}];
 function ski(i,u){const px=W*(u+i*(m()?.06:.075)),l=q=>H*(m()?.55:.52)+q/W*H*.32;ln([[0,l(0)],[W*.5,l(W*.5)+4],[W,l(W)]],.8);const s=S*.75,a=Math.atan2(H*.32,W),y=l(px);x.save();x.translate(px,y);x.rotate(a);man(Q.tuck,0,-LEG*s*.86,s,{skis:1});ln([[-s*.24,-3],[s*.1,-3],[s*.26,-s*.06]]);x.restore()}
 // ---------- Mike fills the page with a pencil taller than he is, on the way to /writing/
@@ -129,7 +130,7 @@ function scribble(i){const M=m(),s=S*(M?.66:.8),g=floor(),k=Math.min(1,i/20),x0=
  sd=f*7919+13;const p=(k<1?cyc(RUN,i,1):Q.stand).slice();p[4]=58;p[5]=96+(k<1?0:(i%2)*4);const h=man(p,X,g-LEG*s*.98,s).b,u=Math.atan2(h[1]-g,h[0]-tip),n=Math.hypot(h[0]-tip,h[1]-g)*2.1,w=n*.055,P=(d,o)=>[tip+Math.cos(u)*d-Math.sin(u)*o,g+Math.sin(u)*d+Math.cos(u)*o],c=[P(n*.14,-w),P(n,-w),P(n,w),P(n*.14,w)];
  x.beginPath();c.forEach((q,i)=>x[i?'lineTo':'moveTo'](...q));x.closePath();x.fillStyle='#fff';x.fill();x.fillStyle=INK;[[[tip,g],c[0]],[c[0],c[1]],[c[1],c[2]],[c[2],c[3]],[c[3],[tip,g]],[c[0],c[3]]].forEach(q=>ln(q,.8))}
 // ---------- the page before last: Mike pulls the corner up and the playground (/play/) is underneath
-const peek=new Image;if(PLAY)peek.src='play/posters/dandelion.webp';// the newest project, seen under the page
+const peek=new Image;peek.src='play/posters/dandelion.webp';// the newest project, seen under the page
 let pull=0;// 0 at rest, up to 1 while the whole page is being pulled off
 function peel(i){const M=m(),s=S*(M?.72:.86),g=floor(),k=Math.max(0,Math.min(1,(i-7)/8)),u=k*k*(3-2*k),X=i<7?W*(1-.155*i):W*(.07+(M?.76:.53)*u+pull*2),hy=g-LEG*s*.98;
  const mx=(a,b)=>a+(b-a)*pull,A=[0,mx(H*(1-(M?.44:.52)*u),-H*1.7)],B=[mx(W*(M?.62:.43)*u,W*2.7),H],P=[X-.26*s,hy-.26*s-pull*H*.5];
@@ -176,4 +177,5 @@ size();tick();
 if(!red)setInterval(()=>{if(f==0){idle++;render()}else idle=0},130);
 Promise.all(['Reenie Beanie','Gochi Hand'].map(n=>document.fonts.load(`40px "${n}"`))).then(render).catch(()=>{});
 window.__book={jump,get ST(){return ST},get f(){return f}};
+{const s=SC.find(s=>s.tab&&'#'+s.tab==location.hash);if(s){jump(s.a+s.stops.at(-1));try{history.replaceState(null,'',location.pathname)}catch{}}}// www.mikejiao.com/#trips opens the book on that page
 }</script></body></html>
