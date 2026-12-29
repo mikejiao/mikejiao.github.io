@@ -34,6 +34,8 @@ way-back{color:#2b1fd1}#x.on~way-back{display:none}
 <way-back><a href="/#trips">Mike Jiao's home page</a></way-back><script src="/play/home.js" defer></script>
 <script type="module">
 import * as T from './three.module.min.js';import{hero}from'./heroes.js';import GL from'./letters.js';
+// let the still reach the screen before the heavy work starts
+await Promise.race([document.getElementById('st').decode().catch(()=>{}).then(()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r)))),new Promise(r=>setTimeout(r,900))]);
 const $=i=>document.getElementById(i),PI=Math.PI,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ease=x=>x*x*(3-2*x);
 let seed=11;const rnd=(a=1,b)=>{seed=seed*16807%2147483647;const r=seed/2147483647;return b===undefined?r*a:a+r*(b-a)},pick=a=>a[rnd()*a.length|0];
 // ---- the places. ph: first photo is always on the door, the rest slide out when you zoom in. b = buildings, one per year lived there.
