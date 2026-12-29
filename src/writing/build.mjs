@@ -40,6 +40,7 @@ const shell = ({ title, blurb, path, up, cls, body }) => `<!DOCTYPE html><html l
 <link rel="stylesheet" href="${up}style.css">
 </head><body class="${cls}">
 ${body}
+<script src="/play/home.js" defer></script>
 <script src="${up}man.js"></script>
 </body></html>
 `;
@@ -55,12 +56,12 @@ export function build(from, to) {
   posts.forEach((p, i) => {
     const { html, blurb } = render(p), next = posts[i + 1];
     mkdirSync(`${to}/${p.slug}`);
-    writeFileSync(`${to}/${p.slug}/index.html`, shell({ title: p.title, blurb, path: `/writing/${p.slug}/`, up: '../', cls: 'piece', body: `<a id="back" href="../" aria-label="Back to all writing">back</a>
+    writeFileSync(`${to}/${p.slug}/index.html`, shell({ title: p.title, blurb, path: `/writing/${p.slug}/`, up: '../', cls: 'piece', body: `<way-back><a href="../">more by Mike Jiao</a></way-back>
 <main><h1>${esc(p.title)}</h1>
 <article>${p.when ? `<p class="when">${p.when}</p>\n` : ''}${html}</article>
-${next ? `<p class="next">Next: <a href="../${next.slug}/">${esc(next.title)}</a></p>` : ''}</main>` }));
+<p class="next">${next ? `Next: <a href="../${next.slug}/">${esc(next.title)}</a>` : '<a href="../">More by Mike Jiao</a>'}</p></main>` }));
   });
-  writeFileSync(`${to}/index.html`, shell({ title: 'Writing', blurb: 'Things I wrote down.', path: '/writing/', up: './', cls: 'list', body: `<a id="back" href="/#write" aria-label="Back to the flip book">book</a>
+  writeFileSync(`${to}/index.html`, shell({ title: 'Writing', blurb: 'Things I wrote down.', path: '/writing/', up: './', cls: 'list', body: `<way-back><a href="/#write">Mike Jiao's home page</a></way-back>
 <header><h1>Writing</h1><p>Things I wrote down.</p></header>
 <ul id="list">${posts.map((p) => `<li><a href="${p.slug}/">${esc(p.title)}</a>${p.when ? `<span>${p.when}</span>` : ''}</li>`).join('\n')}</ul>` }));
   return posts;
