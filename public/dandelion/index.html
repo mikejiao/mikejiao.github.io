@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Dandelion clocks, New York</title>
-<meta name="claude:search" content="A generative wall piece where Kennedy, LaGuardia and Newark airports are three dandelion clocks swaying in the wind. Live: each seed is a flight that landed in the past day, and a cloud above each one names the latest flight to land or take off, with its airline and distance. Similar to a living painting, a screensaver or a flight board.">
+<meta name="claude:search" content="A generative wall piece where Kennedy, LaGuardia and Newark airports are three dandelion clocks swaying in the wind. Live: each seed on a clock is a flight that landed in the past day, loose seeds are flights on their way out, and a cloud above each one names the latest flight to land or take off, with its airline and distance. Similar to a living painting, a screensaver or a flight board.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- where the live flights come from -->
 <meta name="flights" content="api/flights">
@@ -184,7 +184,7 @@ const day0=t=>new Date(t*1000).toLocaleDateString('en-US',{timeZone:'America/New
 function about(){const p=$('about');
  if(!live){p.textContent='Looking for planes over New York.';return}
  if(now()-live.updated>600){p.textContent=`The live feed has gone quiet. This is the sky as of ${clock(live.updated)}.`;return}
- p.textContent=`Flights into New York, live. Each seed is a plane that landed in the past day. It points to the city it came from, and longer means farther. Loose seeds are planes on their way out. ${touch?'Tap':'Point at'} any seed for its story.`+(live.since>T-DAY+900?` Watching since ${clock(live.since)}${day0(live.since)===day0(now())?'':' yesterday'}, so there is more to grow.`:'')+' Flight data from ';
+ p.textContent=`Flights in and out of New York, live. Each seed is a plane that landed in the past day. It points to the city it came from, and longer means farther. Loose seeds are planes on their way out. ${touch?'Tap':'Point at'} any seed for its story.`+(live.since>T-DAY+900?` Watching since ${clock(live.since)}${day0(live.since)===day0(now())?'':' yesterday'}, so there is more to grow.`:'')+' Flight data from ';
  const a=document.createElement('a');a.href='https://'+live.source;a.target='_blank';a.rel='noopener';a.textContent=live.source;p.append(a);
  if(live.source==='adsb.lol'){const l=document.createElement('a');l.href='https://opendatacommons.org/licenses/odbl/1-0/';l.target='_blank';l.rel='noopener';l.textContent='ODbL';p.append(' (',l,')')}p.append('.')}
 function ui(){about();const c=$('ctl');c.textContent='';if(!document.fullscreenEnabled)return;
