@@ -1,0 +1,39 @@
+:root{--ink:#2b1fd1}
+*{box-sizing:border-box;margin:0}
+body{color:var(--ink);font:26px/1.12 "Gochi Hand",cursive;min-height:100vh;overflow-x:clip}
+h1{font:400 90px/.72 "Reenie Beanie",cursive;letter-spacing:-.01em;-webkit-text-stroke:.018em currentColor;text-wrap:balance}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.16em}
+#back{position:absolute;z-index:2;right:0;top:0;width:200px;height:200px;background:linear-gradient(45deg,#b9b4f5 48%,#fff 62%);clip-path:path('M0 0C50 40 80 50 100 100C120 130 150 140 200 200L200 0Z');text-align:right;padding:24px 18px 0 0;line-height:1;text-decoration:none}
+:focus-visible{outline:4px solid #ff4fa0;outline-offset:4px}
+canvas{pointer-events:none}
+
+/* the list: a yellow pad */
+.list{background:#ffdf3a}
+.list header{padding:7vh 6vw 0}
+.list h1{font-size:clamp(90px,min(15vw,26vh),250px);line-height:.66;rotate:-1.5deg;transform-origin:0 100%;max-width:max-content}
+.list header p{margin-top:.6em;font-size:clamp(24px,2.7vw,40px)}
+#list{list-style:none;padding:0;margin:5vh 0 12vh;position:relative}
+#list li{padding:34px 150px 20px 6vw;min-height:128px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 24px}
+#list a{font:400 clamp(46px,5.4vw,84px)/.74 "Reenie Beanie",cursive;-webkit-text-stroke:.018em currentColor;text-decoration:none;text-wrap:balance}
+#list a:hover{text-decoration:underline;text-decoration-thickness:4px}
+#list canvas{position:absolute;left:0;top:-60px;width:100%;height:calc(100% + 60px)}
+
+/* a piece: white paper, and a runner at the foot of the page who finishes when you do */
+.piece{background:#fff;padding:9vh 6vw 150px}
+.piece h1{font-size:clamp(66px,min(10vw,18vh),160px);max-width:min(9em,calc(100% - 130px));padding-bottom:.12em}
+article{font:20px/1.65 Andika,Verdana,sans-serif;color:#1c1487;max-width:34em;margin:6vh 0 0 clamp(0px,16vw,300px)}
+article>*+*{margin-top:1.15em}
+article .when{font:26px/1 "Gochi Hand",cursive;color:var(--ink)}
+article h2,article h3{font:400 58px/.8 "Reenie Beanie",cursive;-webkit-text-stroke:.018em currentColor;color:var(--ink);margin-top:1em}
+article h3{font-size:44px}
+article :is(h2,h3)+*{margin-top:.55em}
+article ul,article ol{padding-left:1.4em}article li+li{margin-top:.4em}
+article blockquote{font:30px/1.2 "Gochi Hand",cursive;color:var(--ink);padding-left:1.2em}
+article img{display:block;width:100%;height:auto;rotate:-1deg}
+article pre{overflow-x:auto;font-size:16px}article code{overflow-wrap:anywhere}
+article hr{border:0;border-top:3px solid var(--ink);width:4em}
+.next{margin:9vh 0 0 clamp(0px,16vw,300px);font-size:30px}
+#run{position:fixed;left:0;bottom:0;width:100%;height:84px;background:#fff}
+@media(max-width:700px){#back{scale:.68;transform-origin:100% 0;font-size:33px}.list header{padding-top:110px}.piece{padding-top:100px}.piece h1{max-width:100%}
+article{font-size:18px;margin:4vh 0 0}.next{margin-left:0}article h2{font-size:48px}#list li{padding-right:104px}#run{height:70px}}
+@media print{#back,#run,.next{display:none}}

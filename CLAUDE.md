@@ -8,6 +8,10 @@ One Cloudflare Worker serves the flip book and every project. Pushing to `main` 
 - `src/projects/<project>/index.js` is that project's backend, only if it needs one. It answers `/<project>/api/*` and must be listed in `src/projects/index.js`.
 - `wrangler.jsonc` holds all settings. Its `name` must stay `mikejiao-github-io`, the name of the Cloudflare project. Databases, schedules and similar go there, not in the Cloudflare dashboard.
 
+## Add a piece of writing
+
+Each `writing/*.md` file becomes a page at `/writing/<file name>/`, built by `src/writing/build.mjs` on deploy. The format is in `writing/README.md`. When Mike gives you a piece (pasted, a document, a voice note), keep the words as they are, fix only clear typos and say which, show the finished page before it goes live, and never commit a draft, because the repo is public. The look is in `public/writing/style.css` and `man.js`; the other files there are generated.
+
 ## Add a project
 
 1. Put the page in `public/<project>/`, with relative paths for its files.

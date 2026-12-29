@@ -22,7 +22,7 @@ h2 span,h1 span{display:inline-block}
 .big h2{font-size:clamp(80px,min(15vw,24vh),260px);line-height:.62}
 .tx h2{text-wrap:balance}.tx.w,.tx.pale{max-width:86vw!important}.w h2,.pale h2{font-size:clamp(56px,min(8.2vw,15vh),130px)}.job h2{font-size:clamp(56px,min(8.6vw,13.5vh),144px)}.w{color:#fff}.pale p{color:#fff}.w p,.pale p{display:table;background:var(--ink);padding:.3em .55em;max-width:none!important;rotate:-1.2deg}
 .cover{color:#fff}.cover h1{font-size:clamp(110px,min(20vw,38vh),330px);line-height:.62}
-.tx p.huge{font-size:clamp(52px,6.5vw,100px);line-height:1}a{color:inherit;display:inline-block;padding:9px 18px 9px 0}.tx a.go2{padding:9px 0}.tx a.under{position:fixed;inset:0;padding:0}
+.tx p.huge{font-size:clamp(52px,6.5vw,100px);line-height:1}a{color:inherit;display:inline-block;padding:9px 18px 9px 0}.tx a.go2,.tx a.to{padding:9px 0}.tx a.under{position:fixed;inset:0;padding:0}
 #go{position:fixed;right:0;bottom:0;width:200px;height:200px;border:0;background:linear-gradient(135deg,#0b7a3a 48%,#17c964 62%);clip-path:path('M200 0C150 60 120 70 100 100C70 120 60 150 0 200L200 200Z');cursor:pointer;color:#0b2415;font:26px/1 "Gochi Hand";text-align:right;padding:128px 18px 0 0;z-index:4}
 #go.c{background:linear-gradient(135deg,#b9b4f5 48%,#fff 62%);color:var(--ink)}
 #how{position:fixed;z-index:4;right:236px;bottom:30px;color:#fff;font-size:clamp(28px,3vw,44px);visibility:hidden;text-align:right;line-height:1}
@@ -33,9 +33,9 @@ h2 span,h1 span{display:inline-block}
 #tabs.off{visibility:hidden}
 :focus-visible{outline:4px solid #ff4fa0;outline-offset:-4px}
 @media(max-width:700px),(max-aspect-ratio:1/1){.tx{top:4.5vh;max-width:88vw}.tx p{font-size:25px}#go{transform:scale(.68);transform-origin:100% 100%;font-size:33px;padding-top:120px}#go.c{transform:scale(.8);animation:none}
-#tabs{right:auto;left:4px;top:auto;bottom:0;display:flex;gap:2px;align-items:end}#tabs button{width:37px;height:46px;padding:0;text-align:center;font-size:16px;border-radius:8px 8px 0 0;box-shadow:0 0 0 2px #fff}#tabs button[aria-current]{width:38px;height:54px}#how{right:auto;left:6vw;bottom:36px;text-align:left}}
+#tabs{right:auto;left:4px;top:auto;bottom:0;display:flex;gap:1px;align-items:end}#tabs button{width:32px;height:46px;padding:0;text-align:center;font-size:14px;border-radius:8px 8px 0 0;box-shadow:0 0 0 2px #fff}#tabs button[aria-current]{width:33px;height:54px}#how{right:auto;left:6vw;bottom:36px;text-align:left}}
 </style></head><body>
-<noscript><p style="padding:2em">Mike Jiao, consumer and AI product manager. <a href="https://www.linkedin.com/in/mikejiao/">LinkedIn</a> <a href="https://www.instagram.com/mikejiao_/">Instagram</a> <a href="/play/">Things I built</a></p></noscript>
+<noscript><p style="padding:2em">Mike Jiao, consumer and AI product manager. <a href="https://www.linkedin.com/in/mikejiao/">LinkedIn</a> <a href="https://www.instagram.com/mikejiao_/">Instagram</a> <a href="/writing/">Writing</a> <a href="/play/">Things I built</a></p></noscript>
 <main id="book"><div id="phs"></div><canvas id="c" aria-hidden="true"></canvas><div id="txs"></div></main>
 <div id="len"></div><p id="how"></p><nav id="tabs" aria-label="Skip to"></nav><button id="go" aria-label="Flip to the next page">flip</button>
 <script>{
@@ -116,9 +116,17 @@ pic('supper','I love to host friends.','Sometimes it turns into a supper club.',
 {n:14,stops:[11],cls:'bk',tx:'<h2>I love books that make me forget to eat and sleep.</h2>',draw:i=>stack(lost,i)},
 {n:14,stops:[11],cls:'bk',tx:'<h2>I love books that make me question how I want to live.</h2>',draw:i=>stack(live,i)},
 {n:14,stops:[11],cls:'bk',tx:"<h2>I\'m in the middle of reading these two.</h2>",draw:i=>stack(now,i)},
+{tab:'write',n:24,stops:[21],tx:'<h2>I like to write things down.</h2><p>Some of it is <a class="to" href="/writing/">here</a>.</p>',draw:scribble},
 {tab:'play',n:20,stops:[17],tx:'<h2>I love to build things.</h2><p>Some of them are in my <a class="go2" href="/play/">playground</a>.</p><a class="under go2" href="/play/" aria-hidden="true" tabindex="-1"></a>',draw:peel},
 {tab:'hi',n:12,stops:[11],end:1,tx:'<h2>wanna hangout sometime?</h2><p>Come run, dance or eat with me.</p><p><a href="https://www.instagram.com/mikejiao_/">Instagram</a><a href="https://www.linkedin.com/in/mikejiao/">LinkedIn</a></p>',draw:i=>{const s=S*(m()?.62:.95),g=(m()?H*.9:floor());if(i<5)man(lerp(Q.wave1,Q.hug,i/4),W*(m()?.62:.76),g-LEG*s,s);},cut:[[5,99,'cut-duck',m=>m?'height:50vh;right:2vw;bottom:0':'height:min(86vh,56vw);right:8vw;bottom:0','Mike holding a plush duck']]}];
 function ski(i,u){const px=W*(u+i*(m()?.06:.075)),l=q=>H*(m()?.55:.52)+q/W*H*.32;ln([[0,l(0)],[W*.5,l(W*.5)+4],[W,l(W)]],.8);const s=S*.75,a=Math.atan2(H*.32,W),y=l(px);x.save();x.translate(px,y);x.rotate(a);man(Q.tuck,0,-LEG*s*.86,s,{skis:1});ln([[-s*.24,-3],[s*.1,-3],[s*.26,-s*.06]]);x.restore()}
+// ---------- Mike fills the page with a pencil taller than he is, on the way to /writing/
+function scribble(i){const M=m(),s=S*(M?.66:.8),g=floor(),k=Math.min(1,i/20),x0=W*.06,X1=W*(M?.66:.74),X=x0+(X1-x0)*k,tip=X+s*.42,rows=M?3:2,gap=H*(M?.1:.12);
+ ln([[0,g],[W*.35,g+3],[W*.7,g-3],[W,g]]);
+ // every row is written at once, a little further behind the higher up it is on the pad
+ sd=4242;for(let r=0;r<rows;r++){const y=g-gap*(r+.32)-(r?0:H*.012),end=Math.min(X-s*.34,W*(.62-r*.13)),h=gap*.34;let a=x0;while(a<end){const n=2+Math.floor(rnd()*5),p=[];for(let q=0;q<n*8&&a<end;q++){const t=q/8*6.283,tall=(Math.floor(q/8)*7+n)%4==0?2:1;a+=h*.105;p.push([a+Math.sin(t)*h*.3,y-(1-Math.cos(t))*h*.38*tall])}if(p.length>4)ln(p,.62);a+=h*.75}}
+ sd=f*7919+13;const p=(k<1?cyc(RUN,i,1):Q.stand).slice();p[4]=58;p[5]=96+(k<1?0:(i%2)*4);const h=man(p,X,g-LEG*s*.98,s).b,u=Math.atan2(h[1]-g,h[0]-tip),n=Math.hypot(h[0]-tip,h[1]-g)*2.1,w=n*.055,P=(d,o)=>[tip+Math.cos(u)*d-Math.sin(u)*o,g+Math.sin(u)*d+Math.cos(u)*o],c=[P(n*.14,-w),P(n,-w),P(n,w),P(n*.14,w)];
+ x.beginPath();c.forEach((q,i)=>x[i?'lineTo':'moveTo'](...q));x.closePath();x.fillStyle='#fff';x.fill();x.fillStyle=INK;[[[tip,g],c[0]],[c[0],c[1]],[c[1],c[2]],[c[2],c[3]],[c[3],[tip,g]],[c[0],c[3]]].forEach(q=>ln(q,.8))}
 // ---------- the page before last: Mike pulls the corner up and the playground (/play/) is underneath
 const peek=new Image;peek.src='play/posters/dandelion.webp';// the newest project, seen under the page
 let pull=0;// 0 at rest, up to 1 while the whole page is being pulled off

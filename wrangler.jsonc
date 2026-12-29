@@ -3,6 +3,8 @@
   "name": "mikejiao-github-io",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
+  // Turns writing/*.md into pages before every deploy and in `npm run dev`
+  "build": { "command": "node src/writing/build.mjs", "watch_dir": "writing" },
   "workers_dev": true,
   "preview_urls": true,
   "assets": {
