@@ -180,11 +180,10 @@ const timed=mi=>({min:Math.round(mi/8.1+32),about:1});
 const tag=f=>{f.h1=hash(f.cs+f.t);f.h2=hash(f.t+f.cs+'b');f.h3=hash('c'+f.cs+f.t);return f};
 function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;layout();buildGrass();flying=[];for(const f of F)f.fly=0;IDS.forEach(buildHead);builtAt=wall;for(const s of slots){if(s.v)s.v=makeCloud(s.now);s.ov=null}if(still&&slots.length)draw(performance.now())}
 const touch=matchMedia('(hover: none)').matches;
-const day0=t=>new Date(t*1000).toLocaleDateString('en-US',{timeZone:'America/New_York'});
 function about(){const p=$('about');
  if(!live){p.textContent='Looking for planes over New York.';return}
  if(now()-live.updated>600){p.textContent=`The live feed has gone quiet. This is the sky as of ${clock(live.updated)}.`;return}
- p.textContent=`Flights in and out of New York, live. Each seed is a plane that landed in the past day. It points to the city it came from, and longer means farther. Loose seeds are planes on their way out. ${touch?'Tap':'Point at'} any seed for its story.`+(live.since>T-DAY+900?` Watching since ${clock(live.since)}${day0(live.since)===day0(now())?'':' yesterday'}, so there is more to grow.`:'')+' Flight data from ';
+ p.textContent=`Flights in and out of New York, live. Each seed is a plane that landed in the past day. It points to the city it came from, and longer means farther. Loose seeds are planes on their way out. ${touch?'Tap':'Point at'} any seed for its story.`+' Flight data from ';
  const a=document.createElement('a');a.href='https://'+live.source;a.target='_blank';a.rel='noopener';a.textContent=live.source;p.append(a);
  if(live.source==='adsb.lol'){const l=document.createElement('a');l.href='https://opendatacommons.org/licenses/odbl/1-0/';l.target='_blank';l.rel='noopener';l.textContent='ODbL';p.append(' (',l,')')}p.append('.')}
 function ui(){about();const c=$('ctl');c.textContent='';if(!document.fullscreenEnabled)return;
@@ -195,7 +194,7 @@ let idle;const wake=()=>{stage.classList.remove('idle');clearTimeout(idle);idle=
 // Ask only for flights this page doesn't have yet. New ones appear one by one over the next half minute.
 let have=0;
 async function poll(){try{const r=await fetch(FEED+(have?'?after='+have:''),{cache:'no-store'});const j=await r.json();if(!j.ok||!Array.isArray(j.flights))return;
- const first=!live;skew=j.now-Date.now()/1000;live={source:j.source,since:j.since,updated:j.updated};if(first)T=now();
+ const first=!live;skew=j.now-Date.now()/1000;live={source:j.source,updated:j.updated};if(first)T=now();
  if(j.last<have){F=[];flying=[];have=0;live=null;return}   // the server started over, so start over with it
  have=j.last;F=F.filter(f=>f.t>T-DAY-900);
  for(const q of j.flights)F.push(tag({...q,...timed(q.mi),show:first?q.t:Math.max(q.t,T+.2+Math.random()*25)}));
