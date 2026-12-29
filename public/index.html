@@ -77,7 +77,7 @@ const steps=[
  ['2020','Reddit','Used AI to help people find what they love on Reddit. Millions more daily users.'],
  ['2023','Juniper','First PM. Helped doctors get paid.'],
  ['now','StubHub','Using AI to make sure people get into their events. $10M+ more profit a year.']];
-const countries=['Canada','the US','Mexico','Chile','Iceland','the UK','the Netherlands','Switzerland','France','Portugal','Spain','Morocco','Italy','Czechia','Austria','Greece','Turkey','South Korea','Japan','China','Singapore'];
+const countries=['Canada','the US','Mexico','the Bahamas','Chile','Iceland','the UK','the Netherlands','Germany','Switzerland','France','Portugal','Spain','Morocco','Italy','Czechia','Austria','Greece','Turkey','South Korea','Japan','China','Taiwan','Singapore'];
 const lost=['The Name of the Wind','The Legend of Drizzt'],live=['The Courage to Be Disliked','This Could Be Our Future'],now=['East of Eden','Dune'];
 const stack=(list,i,you)=>{const g=floor(),bh=H*(m()?.085:.12),bw=m()?W*.84:Math.min(W*.5,720),bx=m()?W*.5:W*.6,c=Math.min(list.length,Math.floor(i/3)+1);ln([[0,g],[W,g]]);let y=g;
  for(let b=0;b<c;b++){const w=bw*(1-((b*37)%17)/100),dx=((b*53)%40)-20;y-=bh;ln([[bx-w/2+dx,y],[bx+w/2+dx,y]]);ln([[bx+w/2+dx,y],[bx+w/2+dx,y+bh]]);ln([[bx-w/2+dx,y],[bx-w/2+dx,y+bh]]);ln([[bx-w/2+dx+w*.045,y],[bx-w/2+dx+w*.045,y+bh]]);wr(list[list.length-1-b],bx+dx+w*.02,y+bh*.68,Math.min(bh*.6,w*.077),'center')}
@@ -96,9 +96,9 @@ const SC=[
 {tab:'home',n:16,stops:[12],tx:"<h2>I was born in Guangzhou.</h2><p>That's me in the red.</p>",draw:i=>{ground();const s=S*(m()?.5:.62),e=(m()?W*.95-Math.min(H*.56,W)*.71:W*.9-Math.min(H*.8,W*.54)*.71)-s*.3,k=Math.min(1,i/8);on(k<1?cyc(RUN,i,1):lerp(Q.hold,Q.hold2,(i%4)/3),e*k,s)},cut:[[0,99,'baby',m=>m?'height:min(56vh,100vw);right:5vw;bottom:14vh;rotate:3deg':'height:min(80vh,54vw);right:10vw;bottom:8vh;rotate:3deg','Mike as a baby in a red outfit, hugging a palm tree in Guangzhou']]},
 pic('ph-tor','I grew up in Toronto.','',13,i=>on(cyc(RUN,i,1),W*(.12+i*.055),S*.62)),
 pic('nyc','I live in New York.','Coming up on six years.',14,i=>{const t=Math.min(i,10),X=520+t*42,q=at(X/1722,(940-(X-415)*.075)/1836,1722,1836,hold(.29,.4,1722,1836)),s=S*(m()?.42:.4);man(i>10?cyc(WAVE,i,2):cyc(RUN,i,1),q[0],q[1]-LEG*s*.98,s)},{py:()=>hold(.29,.4,1722,1836)}),
-{tab:'trips',n:53,stops:[50],tx:"<h2>I've been to 20-something countries so far.</h2><p id='ctry'></p>",draw:i=>{const k=i>>1,c=Math.min(21,k+1);$('#ctry').textContent=k<21?countries[k]:'These are the ones I dream of living in.';$('#ctry').className=k<21?'huge':'';
- const by=H*(m()?.62:.7),g=m()?W*.034:W*.024;for(let a=0;a<c;a++){const q=Math.floor(a/5),r=a%5,row=m()&&q>2?1:0,X=W*.08+(q-(row?3:0))*g*7,Y=by+row*H*.13,h=H*.085;r<4?ln([[X+r*g,Y],[X+r*g+3,Y+h]],1.1):ln([[X-g*.6,Y+h*.85],[X+g*3.7,Y+h*.1]],1.1)}
- if(i<44)man(Q.fly,W*(-.1+i*.0275),H*(m()?.52:.89)+Math.sin(i/2)*H*.02,S*.7);else on(cyc(RUN,i,1),W*(.4+(i-44)*.05),S*.7)}},
+{tab:'trips',n:59,stops:[56],tx:"<h2>I've been to 20-something countries so far.</h2><p id='ctry'></p>",draw:i=>{const k=i>>1,c=Math.min(24,k+1);$('#ctry').textContent=k<24?countries[k]:'These are the ones I dream of living in.';$('#ctry').className=k<24?'huge':'';
+ const by=H*(m()?.62:.7),g=W*(m()?.034:.02);for(let a=0;a<c;a++){const q=Math.floor(a/5),r=a%5,row=m()&&q>2?1:0,X=W*.08+(q-(row?3:0))*g*(m()?7:6),Y=by+row*H*.13,h=H*.085;r<4?ln([[X+r*g,Y],[X+r*g+3,Y+h]],1.1):ln([[X-g*.6,Y+h*.85],[X+g*3.7,Y+h*.1]],1.1)}
+ if(i<50)man(Q.fly,W*(-.1+i*.0242),H*(m()?.52:.89)+Math.sin(i/2)*H*.02,S*.7);else on(cyc(RUN,i,1),W*((m()?.4:.47)+(i-50)*.05),S*.7)}},
 pic('croissant','I could live in Paris.','A coffee, a pastry and a book, every morning.',12,i=>{const h=hold(.325,.6,960,1531),q=m()?at(.47,.478,960,1531,h):at(.645,.325,960,1531,h),p=Q.chair.slice();p[3]+=(i%4)*9;p[5]+=(i%4)*9;man(p,q[0],q[1],S*(m()?.5:.6))},{py:()=>hold(.325,.6,960,1531)}),
 pic('breakfast','I could live in Taiwan.','Soy milk and Chinese donuts for breakfast.',12,i=>{const q=at(.498,.44,1148,727);if(m())x.strokeStyle=x.fillStyle=INK;man(lerp(Q.bath,Q.hit,(i%4)/8),q[0],q[1]+(i%4)*3,S*.62,{half:1})}),
 pic('yukata','I keep going back to Japan.',"I'm obsessed with the onsens...",13,i=>on(cyc(WAVE,i,2),W*(m()?.84:.78),S*(m()?.5:.75)),{py:()=>hold(.345,.44,719,957)}),
