@@ -33,9 +33,9 @@ h2 span,h1 span{display:inline-block}
 #tabs.off{visibility:hidden}
 :focus-visible{outline:4px solid #ff4fa0;outline-offset:-4px}
 @media(max-width:700px),(max-aspect-ratio:1/1){.tx{top:4.5vh;max-width:88vw}.tx p{font-size:25px}#go{transform:scale(.68);transform-origin:100% 100%;font-size:33px;padding-top:120px}#go.c{transform:scale(.8);animation:none}
-#tabs{right:auto;left:4px;top:auto;bottom:0;display:flex;gap:1px;align-items:end}#tabs button{width:32px;height:46px;padding:0;text-align:center;font-size:14px;border-radius:8px 8px 0 0;box-shadow:0 0 0 2px #fff}#tabs button[aria-current]{width:33px;height:54px}#how{right:auto;left:6vw;bottom:36px;text-align:left}}
+#tabs{right:auto;left:4px;top:auto;bottom:0;display:flex;gap:2px;align-items:end}#tabs button{width:37px;height:46px;padding:0;text-align:center;font-size:16px;border-radius:8px 8px 0 0;box-shadow:0 0 0 2px #fff}#tabs button[aria-current]{width:38px;height:54px}#tabs:has(:nth-child(7)){gap:1px}#tabs:has(:nth-child(7)) button{width:32px;font-size:14px}#how{right:auto;left:6vw;bottom:36px;text-align:left}}
 </style></head><body>
-<noscript><p style="padding:2em">Mike Jiao, consumer and AI product manager. <a href="https://www.linkedin.com/in/mikejiao/">LinkedIn</a> <a href="https://www.instagram.com/mikejiao_/">Instagram</a> <a href="/writing/">Writing</a> <a href="/play/">Things I built</a></p></noscript>
+<noscript><p style="padding:2em">Mike Jiao, consumer and AI product manager. <a href="https://www.linkedin.com/in/mikejiao/">LinkedIn</a> <a href="https://www.instagram.com/mikejiao_/">Instagram</a> <a href="/writing/">Writing</a></p></noscript>
 <main id="book"><div id="phs"></div><canvas id="c" aria-hidden="true"></canvas><div id="txs"></div></main>
 <div id="len"></div><p id="how"></p><nav id="tabs" aria-label="Skip to"></nav><button id="go" aria-label="Flip to the next page">flip</button>
 <script>{
@@ -84,6 +84,7 @@ const stack=(list,i,you)=>{const g=floor(),bh=H*(m()?.085:.12),bw=m()?W*.84:Math
  const z=S*.72,up=i<12&&i%3==0?S*.1:0,read=(X,o)=>{const p=Q.sit.slice();p[3]+=(i%6)*2;const r=man(p,X,y-7-up,z,o),h=r.b;const F=[[0,.02],[.03,-.12],[.1,-.1],[.15,-.06],[-.0,.02]].map(q=>[h[0]+q[0]*z,h[1]+q[1]*z]);ln(F);ln([F[1],[h[0]+z*.12,h[1]-z*.17],F[3]]);x.strokeStyle=INK};
  read(bx+bw*(you?-.3:.16),{});if(you)read(bx+bw*.12,{you:1})};
 const pic=(name,title,sub,n,draw,o={})=>({n,stops:[o.stop??n-3],ph:name,cls:'w',tx:`<h2>${title}</h2>${sub?`<p>${sub}</p>`:''}`,w:1,draw,...o});
+const PLAY=false;// true puts the playground page (and its tab) in the book
 const SC=[
 {id:'cover',n:12,stops:[0],cover:1,cls:'cover',tx:'<h1>Mike Jiao</h1>',draw:i=>{x.strokeStyle=x.fillStyle='#fff';const s=S*(m()?1.05:1.2);man(cyc(WAVE,i+Math.floor(idle/2),2),(m()?W*.5:Math.min(W*.42,W-236-7.6*Math.max(28,Math.min(44,W*.03))-s*.17))+(i>3?(i-3)*W*.02:0),H*(m()?.8:.95)-LEG*s,s)}},
 {n:14,stops:[10],tx:"<h2>Welcome to my corner of the internet.</h2><p>Here are a few pages from my life.</p>",draw:i=>{ground();const s=S*(m()?.85:.95),k=Math.min(1,i/6),out=Math.max(0,i-10);on(i<6||out?cyc(RUN,i,1):cyc(WAVE,i,2),W*(k*(m()?.6:.68))+out*W*.08,s)}},
@@ -117,7 +118,7 @@ pic('supper','I love to host friends.','Sometimes it turns into a supper club.',
 {n:14,stops:[11],cls:'bk',tx:'<h2>I love books that make me question how I want to live.</h2>',draw:i=>stack(live,i)},
 {n:14,stops:[11],cls:'bk',tx:"<h2>I\'m in the middle of reading these two.</h2>",draw:i=>stack(now,i)},
 {tab:'write',n:24,stops:[21],tx:'<h2>I like to write things down.</h2><p>Some of it is <a class="to" href="/writing/">here</a>.</p>',draw:scribble},
-{tab:'play',n:20,stops:[17],tx:'<h2>I love to build things.</h2><p>Some of them are in my <a class="go2" href="/play/">playground</a>.</p><a class="under go2" href="/play/" aria-hidden="true" tabindex="-1"></a>',draw:peel},
+...!PLAY?[]:[{tab:'play',n:20,stops:[17],tx:'<h2>I love to build things.</h2><p>Some of them are in my <a class="go2" href="/play/">playground</a>.</p><a class="under go2" href="/play/" aria-hidden="true" tabindex="-1"></a>',draw:peel}],
 {tab:'hi',n:12,stops:[11],end:1,tx:'<h2>wanna hangout sometime?</h2><p>Come run, dance or eat with me.</p><p><a href="https://www.instagram.com/mikejiao_/">Instagram</a><a href="https://www.linkedin.com/in/mikejiao/">LinkedIn</a></p>',draw:i=>{const s=S*(m()?.62:.95),g=(m()?H*.9:floor());if(i<5)man(lerp(Q.wave1,Q.hug,i/4),W*(m()?.62:.76),g-LEG*s,s);},cut:[[5,99,'cut-duck',m=>m?'height:50vh;right:2vw;bottom:0':'height:min(86vh,56vw);right:8vw;bottom:0','Mike holding a plush duck']]}];
 function ski(i,u){const px=W*(u+i*(m()?.06:.075)),l=q=>H*(m()?.55:.52)+q/W*H*.32;ln([[0,l(0)],[W*.5,l(W*.5)+4],[W,l(W)]],.8);const s=S*.75,a=Math.atan2(H*.32,W),y=l(px);x.save();x.translate(px,y);x.rotate(a);man(Q.tuck,0,-LEG*s*.86,s,{skis:1});ln([[-s*.24,-3],[s*.1,-3],[s*.26,-s*.06]]);x.restore()}
 // ---------- Mike fills the page with a pencil taller than he is, on the way to /writing/
@@ -128,7 +129,7 @@ function scribble(i){const M=m(),s=S*(M?.66:.8),g=floor(),k=Math.min(1,i/20),x0=
  sd=f*7919+13;const p=(k<1?cyc(RUN,i,1):Q.stand).slice();p[4]=58;p[5]=96+(k<1?0:(i%2)*4);const h=man(p,X,g-LEG*s*.98,s).b,u=Math.atan2(h[1]-g,h[0]-tip),n=Math.hypot(h[0]-tip,h[1]-g)*2.1,w=n*.055,P=(d,o)=>[tip+Math.cos(u)*d-Math.sin(u)*o,g+Math.sin(u)*d+Math.cos(u)*o],c=[P(n*.14,-w),P(n,-w),P(n,w),P(n*.14,w)];
  x.beginPath();c.forEach((q,i)=>x[i?'lineTo':'moveTo'](...q));x.closePath();x.fillStyle='#fff';x.fill();x.fillStyle=INK;[[[tip,g],c[0]],[c[0],c[1]],[c[1],c[2]],[c[2],c[3]],[c[3],[tip,g]],[c[0],c[3]]].forEach(q=>ln(q,.8))}
 // ---------- the page before last: Mike pulls the corner up and the playground (/play/) is underneath
-const peek=new Image;peek.src='play/posters/dandelion.webp';// the newest project, seen under the page
+const peek=new Image;if(PLAY)peek.src='play/posters/dandelion.webp';// the newest project, seen under the page
 let pull=0;// 0 at rest, up to 1 while the whole page is being pulled off
 function peel(i){const M=m(),s=S*(M?.72:.86),g=floor(),k=Math.max(0,Math.min(1,(i-7)/8)),u=k*k*(3-2*k),X=i<7?W*(1-.155*i):W*(.07+(M?.76:.53)*u+pull*2),hy=g-LEG*s*.98;
  const mx=(a,b)=>a+(b-a)*pull,A=[0,mx(H*(1-(M?.44:.52)*u),-H*1.7)],B=[mx(W*(M?.62:.43)*u,W*2.7),H],P=[X-.26*s,hy-.26*s-pull*H*.5];
