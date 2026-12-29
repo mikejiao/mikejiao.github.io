@@ -18,6 +18,7 @@ canvas,.ph{position:absolute;inset:0;width:100%;height:100%}
 h1,h2{font:400 clamp(56px,min(10.5vw,17vh),168px)/.72 "Reenie Beanie",cursive;letter-spacing:-.01em;-webkit-text-stroke:.018em currentColor}
 h2 span,h1 span{display:inline-block}
 .tx p{margin-top:.45em;font-size:clamp(24px,min(2.7vw,4.4vh),40px);max-width:19em}
+#sv a{background:var(--ink);color:#fff;text-decoration:none;font-size:1.15em;line-height:1;padding:.5em .7em .55em;rotate:-1.2deg}#sv a:hover{background:#17c964;color:#0b2415}
 .tx.bk h2{font-size:clamp(54px,min(8.2vw,14vh),134px)}.q{color:var(--you)}.q h2{font-size:clamp(84px,14vw,230px);line-height:.68}.q.mine{color:var(--ink)}
 .big h2{font-size:clamp(80px,min(15vw,24vh),260px);line-height:.62}
 .tx h2{text-wrap:balance}.tx.w,.tx.pale{max-width:86vw!important}.w h2,.pale h2{font-size:clamp(56px,min(8.2vw,15vh),130px)}.job h2{font-size:clamp(56px,min(8.6vw,13.5vh),144px)}.w{color:#fff}.pale p{color:#fff}.w p,.pale p{display:table;background:var(--ink);padding:.3em .55em;max-width:none!important;rotate:-1.2deg}
@@ -96,15 +97,9 @@ const SC=[
 {tab:'home',n:16,stops:[12],tx:"<h2>I was born in Guangzhou.</h2><p>That's me in the red.</p>",draw:i=>{ground();const s=S*(m()?.5:.62),e=(m()?W*.95-Math.min(H*.56,W)*.71:W*.9-Math.min(H*.8,W*.54)*.71)-s*.3,k=Math.min(1,i/8);on(k<1?cyc(RUN,i,1):lerp(Q.hold,Q.hold2,(i%4)/3),e*k,s)},cut:[[0,99,'baby',m=>m?'height:min(56vh,100vw);right:5vw;bottom:14vh;rotate:3deg':'height:min(80vh,54vw);right:10vw;bottom:8vh;rotate:3deg','Mike as a baby in a red outfit, hugging a palm tree in Guangzhou']]},
 pic('ph-tor','I grew up in Toronto.','',13,i=>on(cyc(RUN,i,1),W*(.12+i*.055),S*.62)),
 pic('nyc','I live in New York.','Coming up on six years.',14,i=>{const t=Math.min(i,10),X=520+t*42,q=at(X/1722,(940-(X-415)*.075)/1836,1722,1836,hold(.29,.4,1722,1836)),s=S*(m()?.42:.4);man(i>10?cyc(WAVE,i,2):cyc(RUN,i,1),q[0],q[1]-LEG*s*.98,s)},{py:()=>hold(.29,.4,1722,1836)}),
-{tab:'trips',n:59,stops:[56],tx:"<h2>I've been to 20-something countries so far.</h2><p id='ctry'></p>",draw:i=>{const k=i>>1,c=Math.min(24,k+1);$('#ctry').textContent=k<24?countries[k]:'These are the ones I dream of living in.';$('#ctry').className=k<24?'huge':'';
+{tab:'trips',n:59,stops:[56],tx:"<h2>I've been to 20-something countries so far.</h2><p id='ctry'></p><p id='sv'><a href='/fridge/'>They're all on my fridge</a></p>",draw:i=>{const k=i>>1,c=Math.min(24,k+1);$('#ctry').textContent=k<24?countries[k]:'I brought home a few souvenirs.';$('#sv').style.visibility=k<24?'hidden':'';$('#ctry').className=k<24?'huge':'';
  const by=H*(m()?.62:.7),g=W*(m()?.034:.02);for(let a=0;a<c;a++){const q=Math.floor(a/5),r=a%5,row=m()&&q>2?1:0,X=W*.08+(q-(row?3:0))*g*(m()?7:6),Y=by+row*H*.13,h=H*.085;r<4?ln([[X+r*g,Y],[X+r*g+3,Y+h]],1.1):ln([[X-g*.6,Y+h*.85],[X+g*3.7,Y+h*.1]],1.1)}
  if(i<50)man(Q.fly,W*(-.1+i*.0242),H*(m()?.52:.89)+Math.sin(i/2)*H*.02,S*.7);else on(cyc(RUN,i,1),W*((m()?.4:.47)+(i-50)*.05),S*.7)}},
-pic('croissant','I could live in Paris.','A coffee, a pastry and a book, every morning.',12,i=>{const h=hold(.325,.6,960,1531),q=m()?at(.47,.478,960,1531,h):at(.645,.325,960,1531,h),p=Q.chair.slice();p[3]+=(i%4)*9;p[5]+=(i%4)*9;man(p,q[0],q[1],S*(m()?.5:.6))},{py:()=>hold(.325,.6,960,1531)}),
-pic('breakfast','I could live in Taiwan.','Soy milk and Chinese donuts for breakfast.',12,i=>{const q=at(.498,.44,1148,727);if(m())x.strokeStyle=x.fillStyle=INK;man(lerp(Q.bath,Q.hit,(i%4)/8),q[0],q[1]+(i%4)*3,S*.62,{half:1})}),
-pic('yukata','I keep going back to Japan.',"I'm obsessed with the onsens...",13,i=>on(cyc(WAVE,i,2),W*(m()?.84:.78),S*(m()?.5:.75)),{py:()=>hold(.345,.44,719,957)}),
-pic('sashimi','I keep going back to Japan.',"...and the food.",14,i=>{const q=at(.5,.35,718,894,hold(.36,.44,718,894));man(lerp(Q.bath,Q.hit,(i%4)/9),q[0],q[1]+(i%4)*3,S*.6,{half:1})},{py:()=>hold(.36,.44,718,894)}),
-pic('alps-fr','I could live in the Alps.','The French side...',11,i=>ski(i,.06)),
-pic('alps','I could live in the Alps.','...or the Italian side.',10,i=>ski(i,.12)),
 {n:14,stops:[11],tx:'<h2>I love a good adventure.</h2><p>When in doubt, full send.</p>',draw:i=>{if(i<4){ground();on(lerp(Q.tuck,Q.ski,i/3),W*.55,S*1.2,{skis:1})}},cut:[[4,99,'cut-ski',m=>m?'height:72vh;left:50%;translate:-50% 0;bottom:7vh':'height:min(86vh,50vw);left:66%;translate:-50% 0;bottom:2vh','Mike on skis with an arm in the air']]},
 {tab:'fun',n:36,stops:[33],tx:'<h2>I love to run.</h2><p>Ran the 2026 Chicago Marathon in under 3 hours.</p>',draw:i=>{const k=Math.min(1,i/25),s=Math.floor(k*10797),t=`${s/3600|0}:${String((s/60|0)%60).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;wr(t,W*(m()?.06:.062),H*(m()?(W<700?.44:.40):.76),m()?W*.33:W*.183,'left','Reenie Beanie');
  if(k<1){ground();const g=floor();for(let a=0;a<9;a++){const q=((a*W/8-i*W*.045)%(W*1.1)+W*1.1)%(W*1.1);ln([[q,g+24],[q+W*.04,g+24]])}for(let a=0;a<3;a++)ln([[W*.58-a*12,g-S*(.25+a*.2)],[W*.58-S*.2-a*12,g-S*(.25+a*.2)]],.6);on(cyc(RUN,i,1),W*(m()?.7:.72),S)}},cut:[[25,99,'cut-race',m=>m?'width:min(104vw,62vh);right:-6vw;bottom:0':'height:min(76vh,42vw);right:4vw;bottom:0','Mike mid-race, thumbs up']]},
@@ -149,4 +144,5 @@ addEventListener('keydown',e=>{if(e.target.closest?.('a,button')&&['Enter',' '].
 size();tick();if(!red)setInterval(()=>{if(f==0){idle++;render()}else idle=0},130);
 Promise.all(['Reenie Beanie','Gochi Hand'].map(n=>document.fonts.load(`40px "${n}"`))).then(render).catch(()=>{});
 window.__book={jump,get ST(){return ST},get f(){return f}};
+{const s=SC.find(s=>s.tab&&'#'+s.tab==location.hash);if(s){jump(s.a+s.stops.at(-1));try{history.replaceState(null,'',location.pathname)}catch{}}}// www.mikejiao.com/#trips opens the book on that page
 }</script></body></html>
