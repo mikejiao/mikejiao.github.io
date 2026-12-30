@@ -11,7 +11,7 @@ const page=c=>c.setTransform(V.s,0,0,V.s,-V.l*V.s,-V.t*V.s);
 // the ground colored in once: two passes of hatching and a few loose ends at the edges
 let bg=null;function ground(){if(bg)return bg;bg=document.createElement('canvas');bg.width=pig.width;bg.height=pig.height;const x=bg.getContext('2d'),old=ctx;ctx=x;page(x);const R=[[V.l-9,V.t-9],[V.r+9,V.t-9],[V.r+9,V.b+9],[V.l-9,V.b+9]];fill(R,C.navy,{a:.9,h:.9});const z=zig([V.l,V.t,V.r,V.b],54);x.lineWidth=z.w*.7;x.lineJoin='round';x.strokeStyle='#3d44a8';x.globalAlpha=.32;trace(z.p,false);x.stroke();x.globalAlpha=1;ctx=old;return bg}
 // where things stand
-const lay=()=>M?{t:[52,Math.max(V.t+236,200)],spots:[[400,742],[215,1325]],swing:[600,1325,250,200]}:{t:[Math.max(70,V.l*.5+80),Math.max(V.t+250,240)],spots:[[925,690],[1368,690]],swing:[330,690,340,290]};
+const lay=()=>M?{t:[52,Math.max(V.t+236,200)],spots:[[400,clamp(V.t+615,722,742)],[215,1291]],swing:[600,1291,250,200]}:{t:[Math.max(70,V.l*.5+80),Math.max(V.t+250,240)],spots:[[925,690],[1368,690]],swing:[330,690,340,290]};
 function red(L){// along the ground, up and over the swing, and on
  const[x,g,h,w]=L.swing,G=[...Array(16)].map((_,i)=>[mix(V.l-40,x-w*.62,i/15),g+Math.sin(i*1.4)*3]),A=[[x-w*.62,g],[x-w*.42,g-h],[x+w*.42,g-h-6],[x+w*.62,g+2]],E2=[...Array(20)].map((_,i)=>[mix(x+w*.62,V.r+40,i/19),g+Math.sin(i*1.1+1)*3]);
  return resample([...G,...resample([A[0],A[1]],10),...resample([A[1],A[2]],8),...resample([A[2],A[3]],10),...E2],170)}
