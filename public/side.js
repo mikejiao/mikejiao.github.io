@@ -14,8 +14,8 @@ const B=typeof Band=='undefined'?null:Band,m=S.music={key:'',on:!/quiet/.test(lo
   B.on=this.on;B.changed=()=>{this.join();place()};B.init();B.load(key).then(()=>this.join());B.load('ping')},
  get playing(){return this.on&&(EMB||!!B?.ready)},
  join(){if(!EMB&&B.ready&&!B.cur){const b=beat();if(b>1e3||!this.want)t0=performance.now()+60,B.play(this.key,0,.06);else B.play(this.key,b+.1,.05);this.want=true}},
- wake(){if(!EMB&&this.on&&B.ac&&B.ac.state!='running')B.ac.resume().catch(()=>{})},
- toggle(){const on=!this.playing;this.on=on;try{localStorage.music=on?'on':'off'}catch{}if(EMB){up({music:on});if(on)up({band:this.key,at:beat()+.12})}else{B.on=on;if(on){this.wake();this.join()}else B.stop()}place()},
+ wake(){if(!EMB&&this.on)B.wake()},
+ toggle(){const on=!this.playing;this.on=on;try{localStorage.music=on?'on':'off'}catch{}if(EMB){up({music:on});if(on)up({band:this.key,at:beat()+.12})}else{B.on=on;if(on){this.wake();this.join()}else{B.stop();B.session('auto')}}place()},
  // another piece from the next bar on, such as the fridge after dark
  swap(key){if(key==this.key)return;this.key=key;if(!this.on)return;if(EMB)up({band:key,swap:1});else B.load(key).then(()=>B.cur&&this.key==key&&B.swap(key))},
  // a few notes under the visitor's own hand
@@ -28,7 +28,7 @@ S.home=e=>{if(EMB){e.preventDefault();S.to?up({home:S.to,music:m.on}):location.h
 function place(){if(!mus)return;const{W,H,small}=S,z=clamp(H/800,.8,1.12);if(small)S.at(mus,W-142,10,136,42);else S.at(mus,W-222*z,14*z,210*z,52*z);mus.z=z;mus.el.textContent=m.playing?'Turn music off':'Turn music on'}
 S.size=()=>{S.W=innerWidth;S.H=innerHeight;S.small=S.W<700;S.dpr=Math.min(devicePixelRatio||1,S.maxD);const w=Math.round(S.W*S.dpr),h=Math.round((S.strip||S.H)*S.dpr);if(pig.width!=w||pig.height!=h){pig.width=w;pig.height=h}place()};
 S.init=(key,to)=>{ctx=px;S.to=to;box=document.createElement('nav');box.id='side';box.setAttribute('aria-label','Mike Jiao');document.body.append(box);way=S.button(S.label,S.home,to?'/#'+to:'/play/');mus=S.button('Turn music on',()=>m.toggle());S.size();addEventListener('resize',S.size);m.init(key);
- for(const e of['pointerdown','click','keydown'])addEventListener(e,v=>{if(v.target!=mus.el)m.wake()},true);
+ for(const e of['touchend','click','keydown'])addEventListener(e,v=>{if(v.target!=mus.el)m.wake()},true);
  addEventListener('keydown',e=>{if(e.key=='m'&&!e.metaKey&&!e.ctrlKey)m.toggle()});
  let hid=0;addEventListener('visibilitychange',()=>{if(document.hidden){hid=performance.now();if(!EMB)B.ac?.suspend()}else{if(!EMB){t0+=performance.now()-hid;if(m.on)B.ac?.resume()}}})};
 // ---- Mike walks in from the edge, towing the way home
