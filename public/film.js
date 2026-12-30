@@ -35,8 +35,8 @@ const ICON=[
  (x,y,s,b)=>{shape(cr([[-1,0],[-1,-.95],[0,-1.4],[1,-.95],[1,0]].map(q=>[x+q[0]*s,y+q[1]*s]),4),C.vio,{w:3.4});shape(rect(x-.32*s,y-.72*s,.64*s,.72*s),C.yel,{w:3,a:.9});for(let i=0;i<3;i++){const a=-1.57+(i-1)*.42+sway(b,4,i*.2)*.12;fill([[x,y-1.15*s],[x+Math.cos(a-.09)*s*1.1,y-1.15*s+Math.sin(a-.09)*s*1.1],[x+Math.cos(a+.09)*s*1.1,y-1.15*s+Math.sin(a+.09)*s*1.1]],[C.yel,C.pink,C.sky][i],{a:.35,h:.7,knock:false})}for(let i=0;i<3;i++){const p=(b*.25+i/3)%1,X=x+mix(-1.55,-.05,p)*s;ctx.save();ctx.translate(X,y-beatHop(b*2+i,s*.06));if(p<.9)person(0,0,s*.62,cyc(WALK,(b+DB)*2+i),{cap:0,hair:i%2?'bob':'short',top:[C.sky,C.org,C.leaf][i],id:i});ctx.restore()}}];
 
 let GB=0;// beat on the trips page; from 12 the globe makes room for the fridge
-const globe=()=>{const k=E.io(seg(GB,12,13.8)),a=P([1150,480,300],[400,985,270]),z=P([690,628,95],[640,900,118]);return{x:mix(a[0],z[0],k),y:mix(a[1],z[1],k),r:mix(a[2],z[2],k)}};
-const fridgeAt=()=>P({x:1085,y:372,w:430},{x:262,y:838,w:420});
+const globe=()=>{const k=E.io(seg(GB,12,13.8)),a=P([1150,480,300],[400,985,270]),z=P([690,628,95],[640,940,118]);return{x:mix(a[0],z[0],k),y:mix(a[1],z[1],k),r:mix(a[2],z[2],k)}};
+const fridgeAt=()=>P({x:1085,y:372,w:430},{x:262,y:890,w:420});
 function proj(lo,la,c,g){const r=Math.PI/180,x=(lo-c[0])*r,y=la*r,y0=c[1]*r,X=Math.cos(y)*Math.sin(x),Y=Math.cos(y0)*Math.sin(y)-Math.sin(y0)*Math.cos(y)*Math.cos(x),Z=Math.sin(y0)*Math.sin(y)+Math.cos(y0)*Math.cos(y)*Math.cos(x);if(Z<0){const l=Math.hypot(X,Y)||1;return[g.x+X/l*g.r,g.y-Y/l*g.r,0]}return[g.x+X*g.r,g.y-Y*g.r,1]}
 // land clipped at the horizon: keep each visible run and close it along the edge
 function lands(c,g,fn){for(const L of LAND){const n=L.length/2,q=[];let v=0;for(let i=0;i<n;i++){const p=proj(L[i*2],L[i*2+1],c,g);v+=p[2];q.push(p)}if(!v)continue;if(v==n){fn(q);continue}let s=0;while(q[s][2])s++;let R=null;for(let i=0;i<=n;i++){const p=q[(s+i)%n];if(p[2]){R=R||[q[(s+i-1+n)%n]];R.push(p)}else if(R){R.push(p);const a=Math.atan2(p[1]-g.y,p[0]-g.x);let z=Math.atan2(R[0][1]-g.y,R[0][0]-g.x)-a;while(z>Math.PI)z-=TAU;while(z<-Math.PI)z+=TAU;for(let j=1;j<8;j++)R.push([g.x+Math.cos(a+z*j/8)*g.r,g.y+Math.sin(a+z*j/8)*g.r]);if(R.length>11)fn(R);R=null}}}}
@@ -78,7 +78,7 @@ function brooklyn(X,Y,k){if(k<=0)return;const T=M?[806]:[712,962],top=214,dk=66,
  for(const t of T){const c='#c98f5f';shape([[t-33,-26],[t-29,top-12],[t-34,top-12],[t-34,top],[t+34,top],[t+34,top-12],[t+29,top-12],[t+33,-26]].map(q=>[X(q[0]),y(q[1])]),c,{w:3.6,a:.8});
   for(const d of[-13,13]){const a=[[d-8,dk+3],[d-8,142],[d-5,160],[d,172],[d+5,160],[d+8,142],[d+8,dk+3]].map(q=>[X(t+q[0]),y(q[1])]);shape(a,'#d9c8f2',{w:3,a:.9})}}}
 
-const table=()=>P({x:660,y:80,w:860},{x:20,y:560,w:760});
+const table=()=>P({x:660,y:80,w:860},{x:20,y:592,w:760});
 const book=(x,y,w,h,c,t,k)=>{if(k<=0)return;ctx.save();const d=(1-E.bounce(k))*-600;ctx.translate(0,d);shape(cr([[x,y],[x-h*.16,y-h*.5],[x,y-h]],5).concat([[x+w,y-h],[x+w,y]]),c,{w:4,a:.6});shape([[x+w*.9,y-h*.88],[x+w+6,y-h*.88],[x+w+6,y-h*.12],[x+w*.9,y-h*.12]],C.cream,{w:3,a:.3,h:.5});for(let i=1;i<4;i++)line([[x+w*.91,y-h*(.12+i*.19)],[x+w+3,y-h*(.12+i*.19)]],{c:C.brown,w:2,once:1});for(const q of[.035,.06])line([[x+w*q,y-h*.98],[x+w*q,y-h*.02]],{c:C.white,w:4,once:1});let z=h*.56;ctx.font=`${z}px ${NOTE}`;const m=ctx.measureText(t).width;if(m>w*.76)z*=w*.76/m;write(t,x+w*.48,y-h*.5+z*.33,z,{al:'center',c:C.white,bold:1});ctx.restore()};
 function stack(a,b,c1,c2,B){const x=P(800,70),w=P(640,640),h=P(118,122),g=G();book(x-10,g,w,h,c2,b,seg(B,.64,1.64));book(x+24,g-h,w-50,h,c1,a,seg(B,1.14,2.14));return{x:x+w*.44,y:g-h*2,w,h}}
 
@@ -87,7 +87,7 @@ const PAGES=[
 {id:'cover',cover:1,th:()=>cr(P([[96,384],[330,364],[600,378],[860,356],[1290,372]],[[60,V.t+745],[250,V.t+725],[480,V.t+741],[720,V.t+721]]).map(q=>M?q:[q[0],q[1]+V.t]),8),col:C.white,
  draw(b){ctx.drawImage(field(),V.l,V.t,V.r-V.l,V.b-V.t);
   const o={c:C.white,font:HAND};if(M){write('Mike',V.l>-40?48:V.l+48,V.t+400,400,o);write('Jiao',V.l>-40?230:V.l+230,V.t+660,400,o)}else write('Mike Jiao',86,V.t+330,420,o);
-  const x=P(800,400),h=P(486,600);mike(x,P(872,1370),h*(1+.004*sway(b,2)),cyc(WAVE,b+DB*1.0),{turn:.35,face:'joy',shadow:0})}},
+  const x=P(800,400),h=P(486,Math.min(600,(1370-V.t-778)/1.03));/* on short phones he stands below the underline */mike(x,P(872,1370),h*(1+.004*sway(b,2)),cyc(WAVE,b+DB*1.0),{turn:.35,face:'joy',shadow:0})}},
 {id:'welcome',th(b){const x=P(mix(-80,1230,seg(b,.4,6)),mix(-80,610,seg(b,.4,6)));const n=24,g=G();return[...Array(n)].map((_,i)=>{const u=V.l-60+(x-V.l+60)*i/(n-1);return[u,g+Math.sin(u*.009)*7+Math.sin(u*.023)*3]})},
  text(b){const a=title('Welcome to my corner of the internet.',b/2,{w:P(980,680)});sub('Here are a few pages from my life.',b/2-.6,a)},
  draw(b){const p=this.th(b),t=p[p.length-1],k=seg(b,.4,6),h=P(400,470);const cs=[C.pink,C.yel,C.vio,C.sky,C.org,C.pink,C.yel,C.sky];
@@ -95,17 +95,18 @@ const PAGES=[
   const W=k<1?lp(cyc(WALK,(b+DB)*2),Q.push,0):null;if(k<1){const q=W.slice();q[2]=64;q[3]=92;q[4]=74;q[5]=100;bigPencil(t[0]+4,t[1]-2,h*1.12,.42);mike(t[0]-h*.36,t[1]+3,h,q,{})}
   else{const q=E.out(seg(b,6,6.7));bigPencil(t[0]+h*.02,t[1]+2,h*1.12,mix(.42,.06,q));const w=cyc(WAVE,b+DB),m=lp(Q.push,w,q);m[2]=mix(64,-20,q);mike(t[0]-h*.36,t[1]+3,h,m,{face:b>6?'joy':'smile',turn:mix(.75,.3,q)})}}},
 {id:'work',tab:'work',th(b){const g=P(null,1);if(!g){const x0=70,sw=352,y0=705,sh=92,o=[[V.l-60,y0]];for(let s=0;s<4;s++){o.push([x0+s*sw,y0-s*sh],[x0+s*sw,y0-(s+1)*sh],[x0+(s+1)*sw-(s==3?6:0),y0-(s+1)*sh])}return o}
-   const o=[[V.r+60,1345],[760,1345]];for(let s=0;s<4;s++){const y=1155-s*190;o.push([s%2?40:760,s?y+190:1345],[s%2?40:760,y],[s%2?760:40,y])}return o},
- at(s){return M?{x:40,y:1155-s*190,w:720}:{x:70+s*352,y:705-(s+1)*92,w:352}},
+   // on phones each company has a shelf: its words, and its picture standing on the shelf's floor
+   const o=[[V.l-60,1375],[760,1375]];for(let s=0;s<4;s++){const y=1185-s*190;o.push([s%2?40:760,y+190],[s%2?40:760,y],[s%2?760:40,y])}return o},
+ at(s){return M?{x:40,y:1185-s*190,w:720}:{x:70+s*352,y:705-(s+1)*92,w:352}},
  text(b){const a=title("I make things you've probably used.",b/2,{w:P(900,700),sz:P(118,126)});sub('Consumer and AI product manager',b/2-.6,a,{w:P(700,740),sz:P(48,43)});
   STEPS.forEach((t,s)=>{const q=this.at(s),k=seg(b,s*4+.4,s*4+1.8);if(k<=0)return;if(M){const r=write(t[1],q.x+16,q.y+54,52,{k});write(t[0],q.x+r.w+34,q.y+52,40,{k});write(t[2],q.x+16,q.y+97,40,{k,w:592,lh:1})}
    else{const r=write(t[1],q.x+18,q.y+54,52,{k});write(t[0],q.x+r.w+34,q.y+53,36,{k});write(t[2],q.x+18,q.y+100,38,{k,w:q.w-26,lh:1.06})}})},
- draw(b){const h=P(232,150);for(let s=0;s<4;s++){const q=this.at(s),k=pop(b,s*4+.85);if(k>0){const ix=M?(s==3?560:656):q.x+q.w*(s==3?.36:.52),z=P([74,64,84,78],[46,40,44,52])[s];ctx.save();ctx.translate(ix,q.y-3);ctx.scale(k,k);ICON[s](0,0,z,b);ctx.restore()}}
+ draw(b){const h=P(232,140);for(let s=0;s<4;s++){const q=this.at(s),k=pop(b,s*4+.85);if(k>0){const ix=M?[590,694,684,694][s]:q.x+q.w*(s==3?.36:.52),z=P([74,64,84,78],[38,40,44,52])[s];ctx.save();ctx.translate(ix,q.y-3+P(0,190));ctx.scale(k,k);ICON[s](0,0,z,b);ctx.restore()}}
   // one step a bar: walk across, then hop
-  const s=Math.min(3,Math.floor(b/4)),f=b-s*4,q=this.at(s);let x,y,pose,o={};const dir=M&&!(s%2)?-1:1;const a=dir>0?q.x+30:q.x+q.w-30,e=dir>0?q.x+q.w-34:q.x+34,rest=M?700:q.x+q.w*.83;
+  const s=Math.min(3,Math.floor(b/4)),f=b-s*4,q=this.at(s);let x,y,pose,o={};const dir=M&&!(s%2)?-1:1;const a=dir>0?q.x+30:q.x+q.w-30,e=dir>0?q.x+q.w-34:q.x+34,rest=M?730:q.x+q.w*.83;
   if(s==3&&f>2.6){x=rest;y=q.y;pose=cyc(WAVE,b+DB);o={face:'joy',turn:.3}}else if(f<.5&&s){const p=this.at(s-1),px=M?(dir>0?34:766):p.x+p.w-34,k=f/.5;x=mix(px,a,k);y=mix(p.y,q.y,k)-Math.sin(k*Math.PI)*62;pose=Q.r1}else{const k=seg(f,s?.5:-1,s==3?2.6:4);x=mix(s?a:M?V.r+60:V.l-60,s==3?rest:e,k);y=q.y+(s?0:0);pose=cyc(RUN,(b+DB)*4)}
   mike(x,y+2,h,pose,{...o,flip:dir<0&&!(s==3&&f>2.6)})}},
-{id:'guangzhou',tab:'home',box:()=>P({x:920,y:44,w:566},{x:90,y:560,w:566}),
+{id:'guangzhou',tab:'home',box:()=>P({x:920,y:44,w:566},{x:116,y:624,w:520}),
  th(b){const q=this.box(),h=q.w*1.408;const T=(u,v)=>[q.x+u*q.w,q.y+v*h];return toFrame(cr([[V.l-60,q.y+h*.915],[q.x-120,q.y+h*.91],T(.2,.905),T(.52,.9),T(.62,.80),T(.60,.6),T(.565,.42),T(.53,.2),T(.50,-.12)],8),frame(q.x+8,q.y+8,q.w-16,h-16,b),E.io(seg(b,9.4,11.6)))},
  text(b){const a=title('I was born in Guangzhou.',b/2,{w:P(720,700)});sub("That's me in the red.",b/2-.6,a)},
  draw(b){const q=this.box(),H=q.w*1.408,k=E.io(seg(b,8.2,10.8)),g=q.y+H*.905,x1=q.x+q.w*.335;
@@ -119,7 +120,7 @@ const PAGES=[
    ctx.save();ctx.globalAlpha=1;baby(x,y,h,p,o);ctx.restore();if(b>3.9&&b<4.8)for(let i=0;i<3;i++)star(x+h*(.1+i*.22),y-h*(.55+.1*Math.sin(b*8+i)),13,C.yel,b)}
   if(k>0){photo('baby',q.x,q.y,q.w,k);const i=art.babyreal,z=E.io(seg(b,11,13.5));if(z>0&&i?.naturalWidth){ctx.save();ctx.beginPath();ctx.rect(q.x+9,q.y+9,q.w-18,H-18);ctx.clip();ctx.globalAlpha=z;ctx.drawImage(i,q.x,q.y,q.w,H);ctx.restore();if(z>.5)still(q.x+16,q.y+16,q.w-32,H-32)}}
   // a red butterfly wanders the empty half of the page
-  if(b>9){const t=b-9,x=P(V.l+190,60)+P(520,560)*(.5-.5*Math.cos(t*.22)),y=P(620,520)+Math.sin(t*.9)*P(70,30)-Math.min(0,0),w=Math.abs(Math.sin(t*5));for(const s of[-1,1])shape(cr([[x,y],[x+s*34*w,y-30],[x+s*40*w,y+2],[x+s*20*w,y+24]],4,true),C.red,{w:2.6});line([[x,y-12],[x,y+18]],{w:4,once:1})}
+  if(b>9){const t=b-9,x=P(V.l+190,570)+P(520,190)*(.5-.5*Math.cos(t*.22)),y=P(620,486)+Math.sin(t*.9)*P(70,24)-Math.min(0,0),w=Math.abs(Math.sin(t*5));for(const s of[-1,1])shape(cr([[x,y],[x+s*34*w,y-30],[x+s*40*w,y+2],[x+s*20*w,y+24]],4,true),C.red,{w:2.6});line([[x,y-12],[x,y+18]],{w:4,once:1})}
   if(b>1&&!M){for(let i=0;i<9;i++){const X=60+i*92;if(b>.6+i*.32)fill(oval(X,g+22+(i%2)*18,11,5,0,TAU,8),C.lil,{a:.5})}}}},
 {id:'toronto',th(){const z=P(1,.86),x=P(610,20),y=P(700,1130);const s=placeSky('tor',x,y,z);return[[V.l-60,y+6],[x-30,y+2],...s,[x+890*z,y+2],[V.r+60,y+4]]},
  text(b){title('I grew up in Toronto.',b/2,{w:P(800,700)})},
@@ -179,7 +180,7 @@ const PAGES=[
    const f=fridgeAt(),H=f.w*1.146,hot=this.L?.some(l=>l.hot),u=E.bounce(seg(b,12.1,13.39)),y=mix(V.t-H,f.y,u),a=b<13.6?0:hot?Math.sin(b*TAU)*.018:Math.max(0,sway(b,8,.25)-.8)*Math.sin(b*9)*.09,s=hot?1.03:1;ctx.save();ctx.translate(f.x,y+H/2);ctx.rotate(a);ctx.scale(s,s);for(const d of[-1,1])shape(rect(d*f.w*.36-16,-4,32,16),C.dark,{w:3});photo('fridge',-f.w/2,-H,f.w,1);ctx.restore();
    for(let i=0;i<24;i++){const t=12.57+i*.125,v=E.io(seg(b,t,t+1));if(v<=0||b>17.4)continue;const p=proj(LANDS[i][1],LANDS[i][2],c,g),X=mix(p[0],f.x+(hash(i)-.5)*f.w*.8,v),Y=mix(p[1],f.y+(hash(i+40)-.35)*H*.72,v)-Math.sin(v*Math.PI)*P(170,120),z=v<1?1:Math.max(0,1.5*(1-seg(b,t+1,t+1.5)));dot(X,Y,12*z,C.white);dot(X,Y,9*z,C.red)}}
   // tallies
-  const tx=this.a?this.a.x:60,ty=P(750,V.b-170),w=P(24,21),h=P(78,66);for(let i=0;i<n;i++){const f=Math.floor(i/5),r=i%5,X=tx+8+f*w*P(6.4,6.6),z=seg(b,i/2,i/2+.4);r<4?line([[X+r*w,ty],[X+r*w+3,ty+h*z]],{c:C.ink,w:7,once:1,s:i}):line([[X-w*.7,ty+h*.86],[X-w*.7+w*4.5*z,ty+h*(.86-.74*z)]],{c:C.ink,w:7,once:1})}},
+  const tx=this.a?this.a.x:60,ty=P(750,V.b-200),w=P(24,21),h=P(78,66);for(let i=0;i<n;i++){const f=Math.floor(i/5),r=i%5,X=tx+8+f*w*P(6.4,6.6),z=seg(b,i/2,i/2+.4);r<4?line([[X+r*w,ty],[X+r*w+3,ty+h*z]],{c:C.ink,w:7,once:1,s:i}):line([[X-w*.7,ty+h*.86],[X-w*.7+w*4.5*z,ty+h*(.86-.74*z)]],{c:C.ink,w:7,once:1})}},
  over(b){// the plane sits on the end of the line, then keeps circling
   const g=globe();let x,y,a;if(b<11.6){const p=this.th(b),t=p[p.length-1],c=globeC(b),q=tripPos(b+.12),u=proj(q[0],q[1],c,{...g,r:g.r*1.02});x=t[0];y=t[1]-14;a=Math.atan2(u[1]-t[1],u[0]-t[0]);if(Math.hypot(u[0]-t[0],u[1]-t[1])<1)a=0}else{const p=this.th(b),t=p[p.length-1],u=p[p.length-3];x=t[0];y=t[1];a=Math.atan2(t[1]-u[1],t[0]-u[0])}
   const s=P(30,32),f=Math.cos(a)<0;ctx.save();ctx.translate(x,y);ctx.rotate(a);if(f)ctx.scale(1,-1);shape(cr([[-1.3,-.18],[.7,-.24],[1.35,.02],[.7,.24],[-1.2,.16]].map(q=>[q[0]*s,q[1]*s]),4,true),C.white,{w:3,a:.9});shape([[-.1,.05],[-.72,.95],[-.42,.95],[.42,.05]].map(q=>[q[0]*s,q[1]*s]),C.red,{w:3});shape([[-1.15,-.1],[-1.5,-.72],[-1.2,-.72],[-.75,-.12]].map(q=>[q[0]*s,q[1]*s]),C.red,{w:3});ctx.restore()}},
@@ -269,9 +270,9 @@ const PAGES=[
  over(b){const p=this.th(b),k=seg(b,2.6,4);if(k<=0)return;const h=p[0],n=p[5],a=Math.atan2(h[1]-n[1],h[0]-n[0]),f=Math.sin((b+DB)*Math.PI),s=P(60,56)*k;for(let i=8;i<58;i+=4){const q=p[i],r=p[i+1],dx=q[0]-r[0],dy=q[1]-r[1],l=Math.hypot(dx,dy)||1,z=16*(1-i/70)*k*(dx>0?-1:1);line([q,[q[0]-dy/l*-z*1.5-dx/l*6,q[1]+dx/l*z*1.5]],{c:C.org,w:7,once:1})}// spikes, wings, head
   const w=p[20],wa=Math.atan2(p[14][1]-p[26][1],p[14][0]-p[26][0]);for(const d of[1,.7]){ctx.save();ctx.translate(w[0]+(d<1?14:0),w[1]);ctx.rotate(wa);if(Math.cos(wa)<0)ctx.scale(1,-1);const L=-(1.2+f*1.3)*s*1.5*d;shape(cr([[s*.5,0],[s*.1,L*.8],[-s*1.1,L*1.25]],5).concat(cr([[-s*1.1,L*1.25],[-s*.9,L*.7],[-s*1.7,L*.62],[-s*1.15,L*.3],[-s*1.3,0]],4)),d<1?C.org:C.red,{w:4,a:.45});ctx.restore()}
   ctx.save();ctx.translate(h[0],h[1]);ctx.rotate(a);if(Math.cos(a)<0)ctx.scale(1,-1);shape(cr([[-.5,-.35],[.1,-.55],[.7,-.3],[1.4,-.12],[1.35,.18],[.6,.3],[-.4,.35]].map(q=>[q[0]*s,q[1]*s]),4,true),C.red,{w:4,a:.7});line(cr([[-.1*s,-.45*s],[-.6*s,-.95*s],[-1.1*s,-.95*s]],4),{w:7,c:C.dark});dot(.38*s,-.2*s,5,C.white);dot(.42*s,-.2*s,3,C.dark);ctx.restore()}},
-{id:'live',th(b){const x=P(1270,400),y=P(300,730),s=P(1,.95),k=1+.01*sway(b,4);return cr([[-92,-92],[-70,-160],[0,-196],[84,-160],[96,-78],[44,-12],[4,40],[0,104]].map(p=>[x+p[0]*s*k,y+p[1]*s*k]),8)},
+{id:'live',th(b){const x=P(1270,400),y=P(300,748),s=P(1,.86),k=1+.01*sway(b,4);return cr([[-92,-92],[-70,-160],[0,-196],[84,-160],[96,-78],[44,-12],[4,40],[0,104]].map(p=>[x+p[0]*s*k,y+p[1]*s*k]),8)},
  text(b){title('I love books that make me question how I want to live.',b/2,{w:P(800,700),sz:P(112,122)})},
- draw(b){const g=G();line(flat(g+4),{c:C.dark,w:5});const x=P(1270,400),y=P(300,730),s=P(1,.95);
+ draw(b){const g=G();line(flat(g+4),{c:C.dark,w:5});const x=P(1270,400),y=P(300,748),s=P(1,.86);
   // a quiet sky, drawn as a constellation
   const p=this.th(b);[0,10,20,30,40,49,56].forEach((i,n)=>{const z=E.back(seg(b,2.4+n*.5,2.9+n*.5));if(z>0&&p[i])star(p[i][0],p[i][1],(15+4*Math.max(0,sway(b,3,n*.17)))*z,C.yel,n)});
   const d=seg(b,5.64,6.64);if(d>0){const Y=mix(V.t-60,y+168*s,E.bounce(d));shape(oval(x,Y,20*s),C.yel,{w:4,a:.9})}

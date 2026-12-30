@@ -11,7 +11,7 @@ const page=c=>c.setTransform(V.s,0,0,V.s,-V.l*V.s,-V.t*V.s);
 // the ground colored in once: two passes of hatching and a few loose ends at the edges
 let bg=null;function ground(){if(bg)return bg;bg=document.createElement('canvas');bg.width=pig.width;bg.height=pig.height;const x=bg.getContext('2d'),old=ctx;ctx=x;page(x);const R=[[V.l-9,V.t-9],[V.r+9,V.t-9],[V.r+9,V.b+9],[V.l-9,V.b+9]];fill(R,C.navy,{a:.9,h:.9});const z=zig([V.l,V.t,V.r,V.b],54);x.lineWidth=z.w*.7;x.lineJoin='round';x.strokeStyle='#3d44a8';x.globalAlpha=.32;trace(z.p,false);x.stroke();x.globalAlpha=1;ctx=old;return bg}
 // where things stand
-const lay=()=>M?{t:[52,Math.max(V.t+253,215)],spots:[[400,728],[215,1311]],swing:[600,1311,250,200]}:{t:[Math.max(70,V.l*.5+80),Math.max(V.t+250,240)],spots:[[925,690],[1368,690]],swing:[330,690,340,290]};
+const lay=()=>M?{t:[52,Math.max(V.t+236,200)],spots:[[400,742],[215,1325]],swing:[600,1325,250,200]}:{t:[Math.max(70,V.l*.5+80),Math.max(V.t+250,240)],spots:[[925,690],[1368,690]],swing:[330,690,340,290]};
 function red(L){// along the ground, up and over the swing, and on
  const[x,g,h,w]=L.swing,G=[...Array(16)].map((_,i)=>[mix(V.l-40,x-w*.62,i/15),g+Math.sin(i*1.4)*3]),A=[[x-w*.62,g],[x-w*.42,g-h],[x+w*.42,g-h-6],[x+w*.62,g+2]],E2=[...Array(20)].map((_,i)=>[mix(x+w*.62,V.r+40,i/19),g+Math.sin(i*1.1+1)*3]);
  return resample([...G,...resample([A[0],A[1]],10),...resample([A[1],A[2]],8),...resample([A[2],A[3]],10),...E2],170)}
@@ -32,9 +32,10 @@ Side.extra=B=>{const b=Side.RED?40:B;page(ctx);const L=lay();
  const T=red(L),k=E.io(seg(b,.2,3.4));
  const fl=P([[70,120],[132,190],[560,150],[1090,190],[1130,110],[1545,170],[1500,110]],[[40,130],[765,170],[720,100],[60,90],[450,120],[765,130]]);
  fl.forEach(([x,h],i)=>{const g=M?i<3?L.spots[0][1]:L.spots[1][1]:L.spots[0][1],q=E.back(seg(b,.8+i*.3,2+i*.3));if(q<=0)return;const X=x+sway(b,5,i*.2)*9;line(cr([[x-8,g],[x+sway(b,5,i*.2)*5,g-h*.5*q],[X,g-h*q]],5),{c:C.mint,w:4.6});dande(X,g-h*q,P(34,32),b,i,q)});
- const wind=PROJECTS[0].b.el.hot||PROJECTS[0].pic.el.hot?2.2:1;seedT+=(b-lastB)*.045*wind;lastB=b;for(let i=0;i<P(20,14);i++){if(b<3)break;const t=(seedT+hash(i))%1,x=mix(V.l-40,V.r+40,t),y=mix(P(630,1240),V.t+60,(t*.55+hash(i+9)*.75)%1)+Math.sin(t*14+i)*26;ctx.globalAlpha=1;seed(x,y,P(17,17),.45+.35*Math.sin(b*.9+i))}
+ const wind=PROJECTS[0].b.el.hot||PROJECTS[0].pic.el.hot?2.2:1;seedT+=(b-lastB)*.045*wind;lastB=b;for(let i=0;i<P(20,14);i++){if(b<3)break;const t=(seedT+hash(i))%1,x=mix(V.l-40,V.r+40,t),y=mix(P(630,1240),V.t+60,(t*.55+hash(i+9)*.75)%1)+Math.sin(t*14+i)*26;{// the seeds fade out where there are words
+  const near=(a,c,d,e)=>Math.hypot(Math.max(a-x,0,x-d),Math.max(c-y,0,y-e)),[tx,ty]=L.t,g=L.spots.map(s=>s[1]);ctx.globalAlpha=clamp(Math.min(near(tx,ty-90,tx+P(600,540),ty+P(92,84)),...g.map(v=>near(V.l,v+P(24,20),V.r,v+P(200,165))))/45-.35)}if(ctx.globalAlpha>.02)seed(x,y,P(17,17),.45+.35*Math.sin(b*.9+i))}
  if(M)line([...Array(20)].map((_,i)=>[mix(V.l-40,V.r+40,i/19),L.spots[0][1]+Math.sin(i*1.3)*3]),{c:'#ff5146',w:8,flat:1,k:E.io(seg(b,.6,3))});
- const[tx,ty]=L.t,z=P(164,176);write('Playground',tx,ty,z,{font:HAND,c:WH,k:E.out(seg(b,.2,2.6))});write('Cool things I built.',tx+P(8,6),ty+P(84,76),P(48,42),{c:WH,k:seg(b,2.2,3.4)});
+ const[tx,ty]=L.t,z=P(164,162);write('Playground',tx,ty,z,{font:HAND,c:WH,k:E.out(seg(b,.2,2.6))});write('Cool things I built.',tx+P(8,6),ty+P(84,76),P(48,42),{c:WH,k:seg(b,2.2,3.4)});
  // everyone else, cut out of paper
  const old=ctx;for(const c of[S1,S2]){c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.clearRect(0,0,pig.width,pig.height)}ctx=S1;page(S1);
  {const[x,g,h,w]=L.swing,q=seg(b,3,4);if(q>0){const a=(b<4?.5*seg(b,3,4):.5)*Math.cos((b-4)/4*TAU),len=h*.72,px=x,py=g-h-3,bh=P(140,118);ctx.save();ctx.translate(px,py);ctx.rotate(a*E.out(q));for(const d of[-1,1])line([[d*w*.13,9],[d*w*.13,len]],{c:C.dark,w:4,flat:1});shape(rect(-w*.19,len-4,w*.38,12),C.yel,{w:3});
