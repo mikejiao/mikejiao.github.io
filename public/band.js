@@ -4,14 +4,13 @@
 // A piece is an opening and then a part that repeats: n beats long, repeating from beat ls. Files are in music/.
 const Band={ac:null,on:true,bufs:{},want:{},cur:null,old:[],base:(document.currentScript?.src||'').replace(/band\.js.*$/,'')+'music/',changed(){},
  init(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;try{this.ac=new A({latencyHint:'interactive'})}catch{return}this.out=this.ac.createGain();this.out.gain.value=.9;this.out.connect(this.ac.destination);this.ac.onstatechange=()=>this.changed();if(this.on)this.ac.resume().catch(()=>{})},
- // call from a tap or a key. iPhones treat page sound like a ringtone, silent when the phone is on silent, unless
- // the page says it plays music (audioSession, iOS 17 on; before that, a silent <audio> on repeat does the same)
- wake(){const a=this.ac;if(!a||!this.on)return;this.session('playback');if(a.state!='running')a.resume().catch(()=>{});if(!this.blip){this.blip=1;try{const s=a.createBufferSource();s.buffer=a.createBuffer(1,1,22050);s.connect(a.destination);s.start(0)}catch{}}},
- // with the music off, hand the speaker back, so other apps can play
- session(t){const n=navigator;if(n.audioSession){try{if(n.audioSession.type!=t)n.audioSession.type=t}catch{}return}
-  if(!/iP(hone|ad|od)/.test(n.userAgent)&&!(/Mac/.test(n.userAgent)&&n.maxTouchPoints>1))return;let e=this.hush;if(t!='playback'){e?.pause();return}
-  if(!e){const u=new Uint8Array(44+4000).fill(128),d=new DataView(u.buffer),w=(o,s)=>[...s].forEach((c,i)=>u[o+i]=c.charCodeAt(0));w(0,'RIFF');d.setUint32(4,4036,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,'data');d.setUint32(40,4000,true);
-   e=this.hush=document.createElement('audio');e.loop=true;e.setAttribute('playsinline','');e.src=URL.createObjectURL(new Blob([u],{type:'audio/wav'}));document.addEventListener('visibilitychange',()=>{if(document.hidden)e.pause()})}
+ // call from a tap or a key. On iPhones, music made by the page itself can be silent even though everything reports
+ // that it plays, unless an ordinary <audio> plays beside it (found on Mike's phone), so a silent one runs with the band
+ wake(){const a=this.ac;if(!a||!this.on)return;this.speaker(true);if(a.state!='running')a.resume().catch(()=>{});if(!this.blip){this.blip=1;try{const s=a.createBufferSource();s.buffer=a.createBuffer(1,1,22050);s.connect(a.destination);s.start(0)}catch{}}},
+ // and with the music off it stops, so other apps can play
+ speaker(on){const n=navigator;if(!/iP(hone|ad|od)/.test(n.userAgent)&&!(/Mac/.test(n.userAgent)&&n.maxTouchPoints>1))return;let e=this.hush;if(!on){e?.pause();return}
+  if(!e){const N=8000,u=new Uint8Array(44+N).fill(128),d=new DataView(u.buffer),w=(o,s)=>[...s].forEach((c,i)=>u[o+i]=c.charCodeAt(0));w(0,'RIFF');d.setUint32(4,36+N,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,'data');d.setUint32(40,N,true);let s='';for(const c of u)s+=String.fromCharCode(c);
+   e=this.hush=document.createElement('audio');e.loop=true;e.setAttribute('playsinline','');e.src='data:audio/wav;base64,'+btoa(s);document.addEventListener('visibilitychange',()=>{if(document.hidden)e.pause();else if(this.on)e.play().catch(()=>{})})}
   if(e.paused)e.play().catch(()=>{})},
  load(id){if(this.want[id]||!this.ac)return this.want[id];return this.want[id]=new Promise(ok=>{this['ok_'+id]=ok;const s=document.createElement('script');s.src=this.base+id+'.js';s.onerror=()=>{delete this.want[id];ok(null)};document.head.append(s)})},
  put(id,n,ls,b64){const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);

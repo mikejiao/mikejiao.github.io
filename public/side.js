@@ -15,7 +15,7 @@ const B=typeof Band=='undefined'?null:Band,m=S.music={key:'',on:!/quiet/.test(lo
  get playing(){return this.on&&(EMB||!!B?.ready)},
  join(){if(!EMB&&B.ready&&!B.cur){const b=beat();if(b>1e3||!this.want)t0=performance.now()+60,B.play(this.key,0,.06);else B.play(this.key,b+.1,.05);this.want=true}},
  wake(){if(!EMB&&this.on)B.wake()},
- toggle(){const on=!this.playing;this.on=on;try{localStorage.music=on?'on':'off'}catch{}if(EMB){up({music:on});if(on)up({band:this.key,at:beat()+.12})}else{B.on=on;if(on){this.wake();this.join()}else{B.stop();B.session('auto')}}place()},
+ toggle(){const on=!this.playing;this.on=on;try{localStorage.music=on?'on':'off'}catch{}if(EMB){up({music:on});if(on)up({band:this.key,at:beat()+.12})}else{B.on=on;if(on){this.wake();this.join()}else{B.stop();B.speaker(false)}}place()},
  // another piece from the next bar on, such as the fridge after dark
  swap(key){if(key==this.key)return;this.key=key;if(!this.on)return;if(EMB)up({band:key,swap:1});else B.load(key).then(()=>B.cur&&this.key==key&&B.swap(key))},
  // a few notes under the visitor's own hand

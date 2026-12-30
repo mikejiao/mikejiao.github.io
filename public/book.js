@@ -30,7 +30,7 @@ const music={
  // come in at the beat the page has already reached
  join(){if(away||frozen!=null||!Band.ready||Band.cur)return;const id=PAGES[cur].id;if(!Band.bufs[id]){Band.load(id);return}const b=(performance.now()-t0)/500;Band.play(id,Math.max(0,b+.1),Math.max(.05,-b*.5))},
  wake(){Band.wake()},
- toggle(){if(this.playing){Band.on=false;Band.stop();Band.session('auto')}else{Band.on=true;this.wake();this.join()}try{localStorage.music=Band.on?'on':'off'}catch{}dirty=1;placeUI()}};
+ toggle(){if(this.playing){Band.on=false;Band.stop();Band.speaker(false)}else{Band.on=true;this.wake();this.join()}try{localStorage.music=Band.on?'on':'off'}catch{}dirty=1;placeUI()}};
 // ---------- buttons: drawn in pencil on the page, with real buttons on top
 const tabs=[];let flipB,musB;const tabAt=()=>{let r=-1;PAGES.forEach((p,i)=>{if(p.tab&&i<=cur)r=i});return r};
 const mk=(label,fn)=>{const e=document.createElement('button');e.textContent=label;e.onclick=v=>{v.stopPropagation();fn()};for(const[a,h]of[['pointerenter',1],['pointerleave',0]])e.addEventListener(a,()=>{e.hot=h;dirty=1});$('#ui').append(e);return e};
@@ -54,7 +54,7 @@ function placeLinks(L){const box=$('#links');while(box.children.length<L.length)
 // ---------- in the private demo the side pages open on top of the book; on the site they are pages of their own
 let away=null,cue='',cue2='',lev=0;function visit(to){Band.stop(.3);const f=away=document.createElement('iframe');f.name='book';f.allow='autoplay; fullscreen';f.title='Mike Jiao';f.src=to+(Band.on?'':'#quiet');f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9;background:'+(/play/.test(to)?'#2a2f78':/fridge/.test(to)?'#fab081':'#1d3f3c');document.body.append(f);f.focus()}
 addEventListener('message',e=>{if(!away||e.source!==away.contentWindow||!e.data)return;const d=e.data;
- if('music'in d){Band.on=!!d.music;try{localStorage.music=Band.on?'on':'off'}catch{}if(!Band.on){Band.stop();Band.session('auto')}else Band.wake()}
+ if('music'in d){Band.on=!!d.music;try{localStorage.music=Band.on?'on':'off'}catch{}if(!Band.on){Band.stop();Band.speaker(false)}else Band.wake()}
  if(d.band){Band.load('ping');Band.load(d.band).then(()=>{if(away&&Band.ready&&(d.swap&&Band.cur?Band.swap(d.band):Band.play(d.band,Math.max(0,+d.at||0),.06)))e.source?.postMessage({clock:performance.timeOrigin+performance.now()+(Band.cur.t0+Band.late-Band.ac.currentTime)*1e3},'*')})}
  if(d.ping)Band.ping(String(d.ping),+d.v||.4);
  if(d.home){Band.stop(.15);away.remove();away=null;PULL=0;focus();const i=PAGES.findIndex(p=>p.tab==d.home);if(i>=0&&i!=cur)go(i);else{music.wake();music.join()}placeUI();dirty=1}});
