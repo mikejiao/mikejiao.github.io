@@ -19,7 +19,6 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outlin
 .rc h2{font:700 1.5em/1.1 "Sometype Mono",monospace;text-align:center;text-transform:uppercase;margin-bottom:.5em}.rc p{display:flex;justify-content:space-between;gap:.6em}.rc p.d{display:block;text-align:center}.rc hr{border:0;border-top:.09em dashed #2b2a26;margin:.55em 0}.rc .say{display:block;margin-top:.2em;font:24px/1.12 "Gochi Hand",cursive;color:#1e4fa3}.rc .me{margin-top:.55em;color:#2b2a26}
 #x{position:absolute;left:20px;top:18px;height:50px;padding:0 20px 0 16px;border-radius:25px;background:#fffdf6;color:#26270f;font-size:23px;display:none;align-items:center;gap:9px}#x.on{display:flex}#x:focus-visible{outline:3px solid #ffdf5a;outline-offset:3px}
 @media(max-width:760px){#rw{right:0;left:0;top:auto;bottom:0;transform:none;max-height:46dvh;display:flex;justify-content:center;align-items:flex-start;font-size:16px;padding-top:8px}.rc{width:min(21em,92vw)}#x{left:12px;top:12px}}
-way-back{color:#2b1fd1}#x.on~way-back{display:none}
 </style></head><body>
 <h1 class="sr">Mike’s fridge: places I’ve been, and what I loved there</h1>
 <div id="sw"><img id="st" alt="" hidden></div>
@@ -31,7 +30,15 @@ way-back{color:#2b1fd1}#x.on~way-back{display:none}
 </script>
 <canvas id="c" aria-hidden="true"></canvas>
 <div id="keys" ></div><button id="x"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 3L5 9l6 6" fill="none" stroke="#26270f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Whole fridge</button><div id="rw" aria-live="polite"></div>
-<way-back><a href="/#trips">Mike Jiao's home page</a></way-back><script src="/play/home.js" defer></script>
+<style>#sideview{position:fixed;left:0;top:0;width:100%;height:112px;pointer-events:none;z-index:40}#side button,#side a{position:fixed;z-index:41;background:none;border:0;padding:0;min-height:0;cursor:pointer;color:transparent;font-size:1px;overflow:hidden;border-radius:12px;text-decoration:none;-webkit-tap-highlight-color:transparent}#side :focus-visible{outline:4px solid #ff5146;outline-offset:2px}</style>
+<script src="../pencil.js"></script><script src="../people.js"></script><script src="../band.js"></script><script src="../side.js"></script>
+<script>{let was=false;const x=document.getElementById('x');
+ // the way back leads to wherever the visitor came from: the playground, or else the trips page in the book
+ let play=/from-play/.test(location.hash);try{const r=new URL(document.referrer);play=play||r.origin===location.origin&&/\/play\/(index\.html)?$/.test(r.pathname)}catch{}
+ Side.over('fridge',play?'':'trips',play?'back to the playground':'back to my trips',()=>{
+ // stepping in to a place or opening a door puts up the fridge's own back button, so ours steps aside
+ const on=x.classList.contains('on');Side.wayHidden=on;if(on!=was){was=on;Side.music.ping(on?'D5 F#5 A5 D6':'A5 F#5 D5',.4)}
+ const h=window.__f?.hour?.();if(h!=null)Side.music.swap(h>19.6||h<5.4?'fnight':'fridge')})}</script>
 <script type="module">
 import * as T from './three.module.min.js';import{hero}from'./heroes.js';import GL from'./letters.js';
 // let the still reach the screen before the heavy work starts
