@@ -196,7 +196,7 @@ const PAGES=[
   if(b<5){const u=E.in(seg(b,-.4,5))*.55+seg(b,0,5)*.45,p=this.path(u);const q=Q.tuck.slice();ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(p[2]);ski(h);person(0,-6,h,q,{...ME,goggles:1,shadow:0});ctx.restore();for(let i=0;i<6;i++)puff(p[0]-30-i*22-hash(i)*10,p[1]-Math.sin(i+b*9)*12-10-(i*5),(7+i*3.4),C.white,{lc:C.sky,w:2.6})}
   else if(kp<1){// off the lip; the page holds its breath
    const u=seg(b,5,7.4),p=this.path(1),z=mix(1,2.7,E.out(u)),x=mix(p[0],X,E.out(u)),y=mix(p[1],Y+190,E.out(u))-Math.sin(u*Math.PI)*60;ctx.save();ctx.globalAlpha=1;ctx.translate(x,y-h*z*.5);ctx.rotate(mix(-.4,-TAU+.12,E.io(seg(b,5,7))));ctx.translate(0,h*z*.5);const st=lp(Q.tuck,Q.star,E.io(seg(b,5,6)));ski(h*z);person(0,0,h*z,st,{...ME,goggles:1,shadow:0,face:'joy',turn:.3});ctx.restore()}
-  if(kp>0){const w=P(610,560),jy=sway(b,8)*7;if(kp<1){ctx.save();ctx.restore()}photo('ski',X-w/2,Y-w*.62+jy,w,kp)}
+  if(kp>0){const w=P(610,690),x=X-w/2,y=Y-w*.62+sway(b,8)*7;photo('ski',x,y,w,kp);if(kp>=1)still(x+w*.53,y+w*.2,w*.18,w*.19)}
   if(b>7&&b<9.4)for(let i=0;i<16;i++){const a=hash(i)*TAU,r=E.out(seg(b,7,9))*P(420,380)*(0.6+.5*hash(i*3));star(X+Math.cos(a)*r,Y+Math.sin(a)*r*.8,15*(1-seg(b,8,9.4)),[C.yel,C.sky,C.red][i%3],b+i)}}},
 {id:'run',tab:'fun',th(b){const g=G(),br=E.out(seg(b,12,14)),x=P(1010,470),y=g-P(230,240);if(b<9)return flat(g+6,2);const k=seg(b,9,10.5),tx=mix(V.r+300,x+90,seg(b,9,12));// the ground line lifts and becomes the finish tape
    if(b<12)return[...Array(24)].map((_,i)=>{const u=i/23;const a=[V.l-60+(V.r-V.l+120)*u,g+6],c=[tx-26+52*u*(1),y+30*Math.sin(u*Math.PI)-u*70+30];return[mix(a[0],c[0],E.io(k)),mix(a[1],c[1],E.io(k))]});
