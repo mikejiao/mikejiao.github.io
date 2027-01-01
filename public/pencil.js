@@ -16,6 +16,24 @@ function tile(c){if(tiles[c])return tiles[c];const z=320,t=document.createElemen
  for(let i=0;i<430;i++){const px=r()*z,py=r()*z,l=40+r()*75,a=-1.02+(r()-.5)*.16,d=(r()-.55)*52,al=.2+r()*.42;x.strokeStyle=`rgba(${clamp(R+d+r()*14,0,255)|0},${clamp(G+d,0,255)|0},${clamp(B+d+r()*20,0,255)|0},${al})`;x.lineWidth=1.6+r()*3.4;
   for(const ox of[-z,0,z])for(const oy of[-z,0,z]){if(px+ox<-110||px+ox>z+110||py+oy<-110||py+oy>z+110)continue;x.beginPath();x.moveTo(px+ox,py+oy);x.lineTo(px+ox+Math.cos(a)*l,py+oy+Math.sin(a)*l);x.stroke()}}
  return tiles[c]=ctx.createPattern(t,'repeat')}
+// ---- the coloring is redrawn with the figure. Each new drawing (redraw(n), in step with the wobble of the lines) colors
+// every shape in afresh, and in between the strokes stay on the thing they color, wherever it moves and turns.
+// So the paper's tooth has to be in the strokes themselves, not in the page behind them: hatch() bakes it in.
+let CALM=0,BOIL=0,ROOM=1e9,GRITTY=1,turnN={};const redraw=(n,room=1)=>{BOIL=n;ROOM=room;turnN={}};
+const HZ=384,baked=new Map();let tooth=null,toothAt='';
+function teeth(){const d=V.s/(V.css||V.s),key=d.toFixed(2);if(toothAt==key)return tooth;toothAt=key;baked.clear();const css=HZ/d/300,lay=[[256,.5,1],[128,.34,2],[60,.16,3]].map(([n,w,sd])=>{n=Math.max(4,Math.round(n*css));return{n,w,q:Float32Array.from({length:n*n},(_,i)=>hash(i*1.37+sd))}});tooth=new Float32Array(HZ*HZ);
+ for(const{n,w,q}of lay)for(let y=0;y<HZ;y++){const v=y*n/HZ,j=Math.floor(v),fy=E.io(v-j),j1=(j+1)%n;for(let x=0;x<HZ;x++){const u=x*n/HZ,i=Math.floor(u),fx=E.io(u-i),i1=(i+1)%n;tooth[y*HZ+x]+=w*mix(mix(q[j*n+i],q[j*n+i1],fx),mix(q[j1*n+i],q[j1*n+i1],fx),fy)}}
+ for(let i=0;i<tooth.length;i++)tooth[i]=clamp((tooth[i]-.5)*1.75+.5);return tooth}
+function bake(c,a,h){const T=teeth(),key=c+a+'/'+h+'/'+V.s.toFixed(2);let e=baked.get(key);if(e){baked.delete(key);baked.set(key,e);return e}if(ROOM--<=0)return null;
+ const t=document.createElement('canvas');t.width=t.height=HZ;const x=t.getContext('2d',{willReadFrequently:true}),z=HZ/V.s;x.scale(V.s,V.s);x.lineCap='round';let s=5;const r=()=>(s=(s*16807)%2147483647)/2147483647,n=parseInt(c.slice(1),16),R=n>>16,G=n>>8&255,B=n&255;
+ if(h>0)for(let i=0,N=Math.round(430*(z/320)**2);i<N;i++){const px=(i*.7548777+r()*.04)%1*z,py=(i*.5698403+r()*.04)%1*z,l=40+r()*75,g=-1.02+(r()-.5)*.16,d=(r()-.55)*52,al=.2+r()*.42,ex=Math.cos(g)*l,ey=Math.sin(g)*l;x.strokeStyle=`rgba(${clamp(R+d+r()*14,0,255)|0},${clamp(G+d,0,255)|0},${clamp(B+d+r()*20,0,255)|0},${al})`;x.lineWidth=1.6+r()*3.4;
+  for(const ox of px+ex>z-4?[0,-z]:px<4?[0,z]:[0])for(const oy of py+ey<4?[0,z]:py>z-4?[0,-z]:[0]){x.beginPath();x.moveTo(px+ox,py+oy);x.lineTo(px+ox+ex,py+oy+ey);x.stroke()}}
+ const I=x.getImageData(0,0,HZ,HZ),D=I.data;for(let i=0,j=0;i<T.length;i++,j+=4){const q=D[j+3]/255*h,u=a*(1-q),A=q+u;if(A<=.004){D[j+3]=0;continue}const g=T[i]*.86*GRITTY,k0=clamp((A-g+.1)/.4),w=1.04-T[i]*.08;D[j]=(D[j]*q+R*u)/A*w;D[j+1]=(D[j+1]*q+G*u)/A*w;D[j+2]=(D[j+2]*q+B*u)/A*w;D[j+3]=255*k0*k0*(3-2*k0)*mix(.72,1,A)}
+ const o=document.createElement('canvas');o.width=o.height=HZ;o.getContext('2d').putImageData(I,0,0);e=ctx.createPattern(o,'repeat');baked.set(key,e);if(baked.size>56)baked.delete(baked.keys().next().value);return e}
+const darker={},shade=(c,k=.38)=>darker[c+k]||=(()=>{const p=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),b=p(C.dark);return'#'+p(c).map((v,i)=>Math.round(mix(v,b[i],k)).toString(16).padStart(2,'0')).join('')})();
+// strokes of color c, a = flat undertone, h = how strong the strokes are, stuck to the point at and turned by rot
+function hatch(c,a,h,at=[0,0],rot=0,slow=0){const p=bake(c,Math.round(clamp(a)*10)/10,Math.round(clamp(h)*10)/10);if(!p)return null;const n=turnN[c]=(turnN[c]||0)+1,m=ctx.getTransform(),s=Math.sqrt(Math.abs(m.a*m.d-m.b*m.c))||1,f=(BOIL>>slow)*7.3+n*3.1;
+ p.setTransform(new DOMMatrix().translate(at[0],at[1]).rotate(rot*180/Math.PI+(hash(f)-.5)*16).scale(1/s).translate(-hash(f+1)*HZ,-hash(f+2)*HZ));return p}
 function trace(p,close=true){ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)ctx.lineTo(p[i][0],p[i][1]);close&&ctx.closePath()}
 const knock=()=>{ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=1;ctx.fillStyle='#000';ctx.fill();ctx.globalCompositeOperation='source-over'};
 function zig(b,n,ang=-1.02){const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,dx=Math.cos(ang),dy=Math.sin(ang),hw=(b[2]-b[0])/2,hh=(b[3]-b[1])/2,T=Math.abs(-dy*hw)+Math.abs(dx*hh),R=Math.abs(dx*hw)+Math.abs(dy*hh),o=[];
@@ -23,7 +41,13 @@ function zig(b,n,ang=-1.02){const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,dx=Math.cos(
 const cut=(p,k)=>{if(k>=1)return p;let L=0;const d=[0];for(let i=1;i<p.length;i++)d.push(L+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));const t=L*k,o=[p[0]];for(let i=1;i<p.length;i++){if(d[i]<=t)o.push(p[i]);else{const q=(t-d[i-1])/(d[i]-d[i-1]||1);o.push([mix(p[i-1][0],p[i][0],q),mix(p[i-1][1],p[i][1],q)]);break}}return o};
 const bbox=p=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const[x,y]of p){if(x<a)a=x;if(x>c)c=x;if(y<b)b=y;if(y>d)d=y}return[a,b,c,d]};
 // color a shape in. k is how much of the scribble is done; o.a the flat undertone
-function fill(p,c,o={}){const k=o.k??1;if(k<=0)return;ctx.save();trace(p);if(o.knock!==false&&k>=.98)knock();
+function fill(p,c,o={}){const k=o.k??1;if(k<=0)return;ctx.save();trace(p);const up=o.knock!==false&&k>=.98;if(up)knock();
+ if((o.h??1)>0){const b=bbox(p),m=ctx.getTransform(),big=(b[2]-b[0])*(b[3]-b[1])*Math.abs(m.a*m.d-m.b*m.c)/(ctx.canvas.width*ctx.canvas.height);
+  // a whole wall or sky is the background drawing: it holds still, as it would in a hand-drawn film
+  // and so does anything with words on it, so they stay easy to read
+  const t=big>.22||CALM?null:hatch(c,o.a??.5,o.h??1,o.at||[(b[0]+b[2])/2,(b[1]+b[3])/2],o.rot,big>.05?1:0);
+  if(t){if(k<1){ctx.clip();const z=zig(b,o.n||Math.max(6,Math.round(((b[2]-b[0])+(b[3]-b[1]))/(o.gap||34))));ctx.lineJoin='round';ctx.lineWidth=z.w*1.5;ctx.strokeStyle=t;ctx.globalAlpha=1;trace(cut(z.p,k),false);ctx.stroke()}
+   else{ctx.globalAlpha=1;if(up){ctx.fillStyle='#fff';ctx.fill()}ctx.fillStyle=t;ctx.fill()}ctx.restore();return}}
  if(k<1){ctx.clip();const b=bbox(p),n=o.n||Math.max(6,Math.round(((b[2]-b[0])+(b[3]-b[1]))/(o.gap||34))),z=zig(b,n),q=cut(z.p,k);ctx.lineJoin='round';ctx.lineWidth=z.w*1.5;trace(q,false);ctx.globalAlpha=o.a??.5;ctx.strokeStyle=c;ctx.stroke();ctx.globalAlpha=o.h??1;ctx.strokeStyle=tile(c);ctx.stroke()}
  else{ctx.globalAlpha=o.a??.5;ctx.fillStyle=c;ctx.fill();ctx.globalAlpha=o.h??1;const t=tile(c);if(o.at)t.setTransform(new DOMMatrix().translate(o.at[0],o.at[1]));ctx.fillStyle=t;ctx.fill();if(o.at)t.setTransform(new DOMMatrix())}
  ctx.restore()}
@@ -53,21 +77,21 @@ function wrapT(t,font,w){ctx.font=font;const o=[];let l='';for(const q of t.spli
 const STILL=[],still=(x,y,w,h)=>{const m=ctx.getTransform(),X=x*m.a+m.e,Y=y*m.d+m.f;STILL.push([X,Y,X+w*m.a,Y+h*m.d])};
 function write(t,x,y,sz,o={}){const f=`${sz}px ${o.font||NOTE},cursive`,c=o.c||C.ink,big=o.font==HAND,ls=o.w?wrapT(t,f,o.w):[t],lh=o.lh||(big?.76:1.12),k=o.k??1;ctx.font=f;ctx.fillStyle=ctx.strokeStyle=c;ctx.textBaseline='alphabetic';ctx.textAlign='left';
  const W=ls.map(l=>ctx.measureText(l).width),T=W.reduce((a,b)=>a+b,0);if(!big&&k>0){const w=Math.max(...W);still((o.al=='center'?x-w/2:o.al=='right'?x-w:x)-6,y-sz,w+12,sz*(1.35+lh*(ls.length-1)))}let done=k*T,yy=y,n=0;ls.forEach((l,i)=>{let xx=o.al=='center'?x-W[i]/2:o.al=='right'?x-W[i]:x;if(done>0){ctx.save();if(done<W[i]){ctx.beginPath();const e=xx+done;ctx.moveTo(xx-40,yy-sz*1.2);ctx.lineTo(e+sz*.12,yy-sz*1.2);ctx.lineTo(e-sz*.1,yy+sz*.6);ctx.lineTo(xx-40,yy+sz*.6);ctx.clip()}
-   for(const w of l.split(' ')){const r=big?(hash(n*3.3+t.length)-.5)*.05:0,dy=big?(hash(n*5.1+t.length)-.5)*sz*.05:0;ctx.save();ctx.translate(xx,yy+dy);ctx.rotate(r);if(big){ctx.lineWidth=sz*.02;ctx.lineJoin='round';ctx.strokeText(w,0,0)}else if(o.bold){ctx.lineWidth=sz*.05;ctx.lineJoin='round';ctx.strokeText(w,0,0)}ctx.fillText(w,0,0);ctx.restore();xx+=ctx.measureText(w+' ').width;n++}ctx.restore()}
+   for(const w of l.split(' ')){const r=big?(hash(n*3.3+t.length)-.5)*.05:0,dy=big?(hash(n*5.1+t.length)-.5)*sz*.05:0;ctx.save();ctx.translate(xx,yy+dy);ctx.rotate(r);if(big){ctx.globalAlpha*=.98;ctx.lineWidth=sz*.02;ctx.lineJoin='round';ctx.strokeText(w,0,0)}else if(o.bold){ctx.lineWidth=sz*.05;ctx.lineJoin='round';ctx.strokeText(w,0,0)}ctx.fillText(w,0,0);ctx.restore();xx+=ctx.measureText(w+' ').width;n++}ctx.restore()}
   done-=W[i];yy+=sz*lh});return{y:yy,w:Math.max(...W),n:ls.length}}
 
 // ---- the paper: WebGL pass
 // grain: R paper tooth, G and B slow noise for the wobble of a redrawn line
 function grain(){const N=512,D=new Uint8Array(N*N*4);const layer=(n,sd)=>{const q=[...Array(n*n)].map((_,i)=>hash(i*1.37+sd));return(x,y)=>{x*=n;y*=n;const i=Math.floor(x),j=Math.floor(y),fx=E.io(x-i),fy=E.io(y-j),h=(a,b)=>q[((b%n+n)%n)*n+(a%n+n)%n];return mix(mix(h(i,j),h(i+1,j),fx),mix(h(i,j+1),h(i+1,j+1),fx),fy)}};
  const a1=layer(256,1),a2=layer(128,2),a3=layer(60,3),w1=layer(22,4),w2=layer(22,5);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const u=x/N,w=y/N,i=(y*N+x)*4;let t=a1(u,w)*.5+a2(u,w)*.34+a3(u,w)*.16;t=clamp((t-.5)*1.75+.5);D[i]=t*255;D[i+1]=w1(u,w)*255;D[i+2]=w2(u,w)*255;D[i+3]=255}return D}
-function Paper(cv,src,grit=1){const gl=cv.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true});if(!gl)return null;
+function Paper(cv,src,grit=1){GRITTY=grit;const gl=cv.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true});if(!gl)return null;
  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.log(gl.getShaderInfoLog(o));return o},p=gl.createProgram();
  gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));
  gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`#define GRIT ${grit.toFixed(2)}
 precision highp float;varying vec2 v;uniform sampler2D t,g;uniform vec2 r;uniform float s,d;uniform vec4 q[32];
  void main(){vec2 px=v*r/d;vec4 n=texture2D(g,px/620.+vec2(fract(s*.37),fract(s*.71)));float st=0.;vec2 P=v*r;for(int i=0;i<32;i++){vec4 b=q[i];vec2 m=min(P-b.xy,b.zw-P);st=max(st,smoothstep(-3.*d,3.*d,min(m.x,m.y)));}vec2 w=(n.yz-.5)*3.4*(1.-st*.92)*d/r;
  vec4 c=texture2D(t,v+w);float tooth=texture2D(g,px/300.).x;float a=c.a;vec3 col=a>.002?c.rgb/a:vec3(1.);
- float k=smoothstep(tooth*.86*GRIT-.1,tooth*.86*GRIT+.3,a)*mix(.72,1.,a);k=mix(min(k,1.),smoothstep(.08,.6,a),st*.7);
+ float k=smoothstep(tooth*.86*GRIT-.1,tooth*.86*GRIT+.3,a)*mix(.72,1.,a);k=mix(min(k,1.),smoothstep(.08,.6,a),st*.7);k=mix(k,1.,smoothstep(.985,1.,a));
  vec3 pap=vec3(1.,.997,.984)-(tooth-.5)*.022;
  gl_FragColor=vec4(pap*mix(vec3(1.),col*(1.04-tooth*.08),k),1.);}`));
  gl.linkProgram(p);gl.useProgram(p);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);

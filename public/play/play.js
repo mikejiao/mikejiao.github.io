@@ -17,7 +17,7 @@ function red(L){// along the ground, up and over the swing, and on
  return resample([...G,...resample([A[0],A[1]],10),...resample([A[1],A[2]],8),...resample([A[2],A[3]],10),...E2],170)}
 function dande(x,y,r,b,i,k){for(let j=0;j<18;j++){const a=j/18*TAU+i,e=[x+Math.cos(a)*r*k,y+Math.sin(a)*r*k];line([[x,y],e],{c:WH,w:2,a:.75,once:1});dot(e[0],e[1],3.2,WH,.9)}dot(x,y,r*.18,C.yel)}
 function seed(x,y,s,a){ctx.save();ctx.translate(x,y);ctx.rotate(a);line([[0,0],[0,s]],{c:WH,w:2.4,once:1});for(let i=-3;i<4;i++)line([[0,0],[i*s*.22,-s*(.62-.05*i*i)]],{c:WH,w:2,once:1});dot(0,s,2.6,C.yel);ctx.restore()}
-function pill(o,x,y,z,al,k){ctx.font=`${z}px ${NOTE}`;const w=ctx.measureText(o.name).width+z*2.5,h=z*1.72,hot=o.b.el.hot||o.pic.el.hot;x-=w/2;const R=Side.pill(x,y,w,h);if(k<=0)return;ctx.save();ctx.translate(x+w/2,y+h/2);ctx.scale(k,k);ctx.translate(-x-w/2,-y-h/2);ctx.save();ctx.translate(3,7);fill(R,C.dark,{a:.8,h:.6});ctx.restore();trace(R);knock();fill(R,C.green,{a:1,h:.5,knock:false});line(R,{c:WH,w:hot?5.5:3.6,flat:1});const Y=y+h/2;write(o.name,x+z*.72,Y+z*.33,z,{c:WH});const ax=x+w-z*(hot?1.12:1.28);line([[ax,Y],[ax+z*.72,Y]],{c:WH,w:4,flat:1});line([[ax+z*.42,Y-z*.28],[ax+z*.76,Y],[ax+z*.42,Y+z*.28]],{c:WH,w:4,flat:1});ctx.restore();
+function pill(o,x,y,z,al,k){ctx.font=`${z}px ${NOTE}`;const w=ctx.measureText(o.name).width+z*2.5,h=z*1.72,hot=o.b.el.hot||o.pic.el.hot;x-=w/2;const R=Side.pill(x,y,w,h);if(k<=0)return;ctx.save();ctx.translate(x+w/2,y+h/2);ctx.scale(k,k);ctx.translate(-x-w/2,-y-h/2);ctx.save();ctx.translate(3,7);fill(R,C.dark,{a:.8,h:.6});ctx.restore();trace(R);knock();CALM=1;fill(R,C.green,{a:1,h:.5,knock:false});CALM=0;line(R,{c:WH,w:hot?5.5:3.6,flat:1});const Y=y+h/2;write(o.name,x+z*.72,Y+z*.33,z,{c:WH});const ax=x+w-z*(hot?1.12:1.28);line([[ax,Y],[ax+z*.72,Y]],{c:WH,w:4,flat:1});line([[ax+z*.42,Y-z*.28],[ax+z*.76,Y],[ax+z*.42,Y+z*.28]],{c:WH,w:4,flat:1});ctx.restore();
  Side.at(o.b,(x-V.l)*V.css,(y-V.t)*V.css,w*V.css,h*V.css)}
 function carry(o,i,L,b){const[x0,g]=L.spots[i],w=o.w[+M],im=art[o.art],r=im?.naturalWidth?im.naturalHeight/im.naturalWidth:1,h=P(o.heavy?216:228,o.heavy?160:166),t0=1.4+i*2,u=E.io(seg(b,t0,t0+3.6)),go=u>0&&u<1,x=mix(V.r+w*.7,x0,u),hot=o.b.el.hot||o.pic.el.hot,st=b*2+i;
  if(u<=0){Side.at(o.pic,0,0,0,0,false);return}
@@ -49,7 +49,7 @@ Side.extra=B=>{const b=Side.RED?40:B;page(ctx);const L=lay();
  ctx.setTransform(Side.dpr,0,0,Side.dpr,0,0)};
 let seedT=0,lastB=0,lt=0,fr=0,slow=0,frozen=null;
 const render=b=>{ctx=pig.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='copy';ctx.drawImage(ground(),0,0);Side.draw(b,true)};
-function loop(t){requestAnimationFrame(loop);if(document.hidden||t-lt<39||frozen!==null)return;lt=t;fr++;const s=performance.now();render(Side.beat());press?.(Side.RED?0:Math.floor(fr/3),Side.dpr);slow=slow*.95+(performance.now()-s)*.05;if(slow>34&&Side.maxD>1&&fr>40){Side.maxD=1;slow=0;Side.size();size()}}
+function loop(t){requestAnimationFrame(loop);if(document.hidden||t-lt<39||frozen!==null)return;lt=t;fr++;const s=performance.now();const n=Side.RED?0:Math.floor(fr/3);redraw(n);render(Side.beat());press?.(n,Side.dpr);slow=slow*.95+(performance.now()-s)*.05;if(slow>34&&Side.maxD>1&&fr>40){Side.maxD=1;slow=0;Side.size();size()}}
 size();addEventListener('resize',size);
 Promise.all(['Reenie Beanie','Gochi Hand'].map(n=>document.fonts.load(`40px "${n}"`))).finally(()=>requestAnimationFrame(loop));
-window.__f={at(b){frozen=b;render(b);press?.(Math.floor(b*4),Side.dpr)},get slow(){return slow}}}
+window.__f={at(b){frozen=b;redraw(Math.floor(b*4),1e9);render(b);press?.(Math.floor(b*4),Side.dpr)},get slow(){return slow}}}
