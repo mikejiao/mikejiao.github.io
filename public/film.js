@@ -79,8 +79,16 @@ function brooklyn(X,Y,k){if(k<=0)return;const T=M?[806]:[712,962],top=214,dk=66,
   for(const d of[-13,13]){const a=[[d-8,dk+3],[d-8,142],[d-5,160],[d,172],[d+5,160],[d+8,142],[d+8,dk+3]].map(q=>[X(t+q[0]),y(q[1])]);shape(a,'#d9c8f2',{w:3,a:.9})}}}
 
 const table=()=>P({x:660,y:80,w:860},{x:20,y:592,w:760});
-const book=(x,y,w,h,c,t,k)=>{if(k<=0)return;ctx.save();const d=(1-E.bounce(k))*-600;ctx.translate(0,d);CALM=1;shape(cr([[x,y],[x-h*.16,y-h*.5],[x,y-h]],5).concat([[x+w,y-h],[x+w,y]]),c,{w:4,a:.6});CALM=0;shape([[x+w*.9,y-h*.88],[x+w+6,y-h*.88],[x+w+6,y-h*.12],[x+w*.9,y-h*.12]],C.cream,{w:3,a:.3,h:.5});for(let i=1;i<4;i++)line([[x+w*.91,y-h*(.12+i*.19)],[x+w+3,y-h*(.12+i*.19)]],{c:C.brown,w:2,once:1});for(const q of[.035,.06])line([[x+w*q,y-h*.98],[x+w*q,y-h*.02]],{c:C.white,w:4,once:1});let z=h*.56;ctx.font=`${z}px ${NOTE}`;const m=ctx.measureText(t).width;if(m>w*.76)z*=w*.76/m;write(t,x+w*.48,y-h*.5+z*.33,z,{al:'center',c:C.white,bold:1});ctx.restore()};
-function stack(a,b,c1,c2,B){const x=P(800,70),w=P(640,640),h=P(118,122),g=G();book(x-10,g,w,h,c2,b,seg(B,.64,1.64));book(x+24,g-h,w-50,h,c1,a,seg(B,1.14,2.14));return{x:x+w*.44,y:g-h*2,w,h}}
+// Mike's books, top of the pile first: title, color, Goodreads page. A pile holds two or three
+const GR='https://www.goodreads.com/book/show/',BOOKS={
+ lost:[['The Name of the Wind',C.green,GR+'186074.The_Name_of_the_Wind'],['The Legend of Drizzt',C.vio,GR+'50027.Homeland']],
+ live:[['The Courage to Be Disliked',C.blue,GR+'43306206-the-courage-to-be-disliked'],['The Anthropocene Reviewed',C.green,GR+'55145261-the-anthropocene-reviewed'],['This Could Be Our Future',C.org,GR+'44525559-this-could-be-our-future']],
+ now:[['East of Eden',C.leaf,GR+'4406.East_of_Eden'],['Dune',C.org,GR+'234225.Dune']]};
+// the title is underlined, like every link in here, and the book slides out a little under a visitor's hand
+const book=(x,y,w,h,c,t,k,hot)=>{if(k<=0)return;ctx.save();if(hot)x-=24;const d=(1-E.bounce(k))*-600;ctx.translate(0,d);CALM=1;shape(cr([[x,y],[x-h*.16,y-h*.5],[x,y-h]],5).concat([[x+w,y-h],[x+w,y]]),c,{w:4,a:.6});CALM=0;shape([[x+w*.9,y-h*.88],[x+w+6,y-h*.88],[x+w+6,y-h*.12],[x+w*.9,y-h*.12]],C.cream,{w:3,a:.3,h:.5});for(let i=1;i<4;i++)line([[x+w*.91,y-h*(.12+i*.19)],[x+w+3,y-h*(.12+i*.19)]],{c:C.brown,w:2,once:1});for(const q of[.035,.06])line([[x+w*q,y-h*.98],[x+w*q,y-h*.02]],{c:C.white,w:4,once:1});let z=h*.56;ctx.font=`${z}px ${NOTE}`;const m=ctx.measureText(t).width;if(m>w*.76)z*=w*.76/m;write(t,x+w*.48,y-h*.5+z*.27,z,{al:'center',c:C.white,bold:1});{const u=Math.min(m,w*.76)/2,X=x+w*.48,Y=y-h*.5+z*.52;line(cr([[X-u,Y],[X,Y+3],[X+u,Y-1]],6),{c:hot?C.yel:C.white,w:hot?7:4.6,flat:1,once:1})}ctx.restore()};
+function stack(pg,B){const L=BOOKS[pg.id],n=L.length,x=P(800,70),w=P(640,640),h=n>2?P(94,97):P(118,122),g=G(),links=[];for(let i=n-1;i>=0;i--){const[t,c,href]=L[i],d=i==n-1?[-10,0]:i?[16,-40]:n>2?[2,-64]:[24,-50],y=g-h*(n-1-i),X=x+d[0],W=w+d[1],s=i?.64:1.14;book(X,y,W,h,c,t,seg(B,s,s+1),pg.L?.[i]?.hot);links[i]={href,label:t+' on Goodreads',x:X-16,y:y-h,w:W+22,h,draw(){}}}
+ pg.L=links;return{x:x+w*.44,y:g-h*n,w,h}}
+const bookLinks=(pg,b)=>b>2.2&&pg.L||[];
 
 // ---------- the pages
 const PAGES=[
@@ -257,28 +265,28 @@ const PAGES=[
   const c=[q.x+q.w*.55,q.y+h*.5];[[-.06,.30,C.vio,.36,.36],[1.05,.10,C.yel,.80,.22],[1.06,.72,C.leaf,.82,.60],[.16,1.08,C.sky,.34,.80],[.78,1.08,C.pink,.70,.78]].forEach((p,i)=>{if(M&&i==3)return;const t=E.back(seg(b,2.7+i*.5,3.4+i*.5)),r=t*(.84+.16*Math.max(0,sway(b,4,i*.23)));if(t<=0)return;const A=[q.x+p[0]*q.w,q.y+p[1]*h],B=[q.x+p[3]*q.w,q.y+p[4]*h],e=[mix(A[0],B[0],r*.62),mix(A[1],B[1],r*.62)],f=[mix(A[0],B[0],r),mix(A[1],B[1],r)],an=Math.atan2(B[1]-A[1],B[0]-A[0]);for(const d of[-6,7])line([[e[0]-Math.sin(an)*d,e[1]+Math.cos(an)*d],[f[0]-Math.sin(an)*d*(.4+.5*Math.abs(sway(b,2,i*.2))),f[1]+Math.cos(an)*d*(.4+.5*Math.abs(sway(b,2,i*.2)))]],{c:C.brown,w:7});const s=[mix(A[0],e[0],.8),mix(A[1],e[1],.8)];tube(A,[(A[0]+s[0])/2,(A[1]+s[1])/2],s,66,58,46,p[2],{w:4});shape(oval(e[0],e[1],30,25,0,TAU,16,an),[C.skin,C.brown,C.cream][i%3],{w:4})});
   // and at the side, a toast
   if(!M){const g=G()+6,cl=E.io(seg(b,5.2,6)),tp=(o,x)=>{const p=lp(Q.stand,Q.toast,cl);p[5]+=6*sway(b,2,o);return p};const x=300;const h2=person(x+150,g,330,tp(.2),{flip:1,hair:'bob',top:C.leaf,pants:C.dark,face:b>6?'joy':'smile',id:4});const h1=mike(x-110,g,340,tp(0),{face:b>6?'joy':'smile'});if(cl>.6){for(const[X,Y0,cc]of[[x-110+h1.front[0],g+h1.front[1],C.red],[x+150-h2.front[0],g+h2.front[1],C.yel]]){const Y=Y0-16;shape([[X-14,Y-34],[X+14,Y-34],[X+9,Y],[X-9,Y]],cc,{w:3.4,a:.4});line([[X,Y],[X,Y+20]],{w:4})}if(b>6&&b<8)for(let i=0;i<7;i++){const a=-Math.PI*(i/6),r=30+60*E.out(seg(b,6,7));line([[x+18+Math.cos(a)*r,g-400+Math.sin(a)*r],[x+18+Math.cos(a)*(r+22),g-400+Math.sin(a)*(r+22)]],{c:C.yel,w:7,a:1-seg(b,6.8,8),once:1})}}}}},
-{id:'lost',th(b){// the line flies out of the book as something with wings
+{id:'lost',links(b){return bookLinks(this,b)},th(b){// the line flies out of the book as something with wings
    const s=P(1,.92),o=[],t=b*.42,cx=P(1150,420),cy=P(235,690),k=E.out(seg(b,2.4,5)),st=[P(1120,390),P(480,960)];for(let i=0;i<70;i++){const u=t-i*.024,x=cx+Math.cos(u*1.3)*P(300,270)+Math.sin(u*2.9)*30,y=cy+Math.sin(u*2.1)*P(105,100)+Math.cos(u*3.1)*16;o.push([mix(st[0]+i*.8,x,clamp(k*1.6-i*.008)),mix(st[1]-i*.6,y,clamp(k*1.6-i*.008))])}return o},w:30,taper:t=>(1-t)*(.55+.9*Math.sin(Math.min(1,t*2.2)*Math.PI*.5))+.06,
  text(b){title('I love books that make me forget to eat and sleep.',b/2,{w:P(690,700),sz:P(112,122)})},
  draw(b){const g=G();line(flat(g+4),{c:C.dark,w:5});const day=b*.5;// sun, moon, sun, moon
   const cx=P(1130,400),cy=P(640,1010),R=P(480,360);if(b>2){for(const m of[0,1]){const a=Math.PI+((day*.5+m)%2)*Math.PI*.98;if(a>TAU)continue;const x=cx+Math.cos(a)*R*P(1,.95),y=cy+Math.sin(a)*R*P(1.06,1.15);if(!M&&x<760&&y<430)continue;if(m){shape(oval(x,y,42),'#fbe9a6',{w:3.4,a:.9});fill(oval(x+20,y-8,32),PAPER,{a:1,h:0});}else{shape(oval(x,y,44),C.yel,{w:3.4,a:.9});for(let i=0;i<9;i++){const q=i/9*TAU+b*.2;line([[x+Math.cos(q)*56,y+Math.sin(q)*56],[x+Math.cos(q)*76,y+Math.sin(q)*76]],{c:C.org,w:6,once:1})}}}}
   for(let i=0;i<14;i++)if(b>3+i*.2&&hash(i+Math.floor(b*.7))>.25){const x=P(860+hash(i)*620,40+hash(i)*720),y=P(70+hash(i*3)*330,520+hash(i*3)*300);star(x,y,7+hash(i*5)*6,C.yel,i)}
-  const s=stack('The Name of the Wind','The Legend of Drizzt',C.green,C.vio,b);
+  const s=stack(this,b);
   if(b>1.6)reader(s.x+P(-30,-20),s.y-(1-E.bounce(seg(b,1.71,2.51)))*300,P(330,330),b,{face:b>6?'wow':'smile'});
   // dinner, going cold
   const bx=P(1390,664),by=s.y;if(b>2){const z=E.back(seg(b,2,2.6));ctx.save();ctx.translate(bx,by);ctx.scale(z,z);shape(cr([[-58,-52],[-40,-10],[-16,0],[16,0],[40,-10],[58,-52]],4),C.blue,{w:4});for(let i=0;i<4;i++)line(cr([[-46+i*22,-52],[-36+i*22,-70],[-22+i*20,-52]],4),{c:C.yel,w:7,once:1});line([[14,-56],[70,-120]],{c:C.brown,w:6});line([[24,-56],[84,-112]],{c:C.brown,w:6});ctx.restore();steam(bx-10,by-70,100,b*.5,1-seg(b,5,8))}},
  over(b){const p=this.th(b),k=seg(b,2.6,4);if(k<=0)return;const h=p[0],n=p[5],a=Math.atan2(h[1]-n[1],h[0]-n[0]),f=Math.sin((b+DB)*Math.PI),s=P(60,56)*k;for(let i=8;i<58;i+=4){const q=p[i],r=p[i+1],dx=q[0]-r[0],dy=q[1]-r[1],l=Math.hypot(dx,dy)||1,z=16*(1-i/70)*k*(dx>0?-1:1);line([q,[q[0]-dy/l*-z*1.5-dx/l*6,q[1]+dx/l*z*1.5]],{c:C.org,w:7,once:1})}// spikes, wings, head
   const w=p[20],wa=Math.atan2(p[14][1]-p[26][1],p[14][0]-p[26][0]);for(const d of[1,.7]){ctx.save();ctx.translate(w[0]+(d<1?14:0),w[1]);ctx.rotate(wa);if(Math.cos(wa)<0)ctx.scale(1,-1);const L=-(1.2+f*1.3)*s*1.5*d;shape(cr([[s*.5,0],[s*.1,L*.8],[-s*1.1,L*1.25]],5).concat(cr([[-s*1.1,L*1.25],[-s*.9,L*.7],[-s*1.7,L*.62],[-s*1.15,L*.3],[-s*1.3,0]],4)),d<1?C.org:C.red,{w:4,a:.45});ctx.restore()}
   ctx.save();ctx.translate(h[0],h[1]);ctx.rotate(a);if(Math.cos(a)<0)ctx.scale(1,-1);shape(cr([[-.5,-.35],[.1,-.55],[.7,-.3],[1.4,-.12],[1.35,.18],[.6,.3],[-.4,.35]].map(q=>[q[0]*s,q[1]*s]),4,true),C.red,{w:4,a:.7});line(cr([[-.1*s,-.45*s],[-.6*s,-.95*s],[-1.1*s,-.95*s]],4),{w:7,c:C.dark});dot(.38*s,-.2*s,5,C.white);dot(.42*s,-.2*s,3,C.dark);ctx.restore()}},
-{id:'live',th(b){const x=P(1270,400),y=P(300,748),s=P(1,.86),k=1+.01*sway(b,4);return cr([[-92,-92],[-70,-160],[0,-196],[84,-160],[96,-78],[44,-12],[4,40],[0,104]].map(p=>[x+p[0]*s*k,y+p[1]*s*k]),8)},
+{id:'live',links(b){return bookLinks(this,b)},th(b){const x=P(1270,400),y=P(262,735),s=P(1,.8),k=1+.01*sway(b,4);return cr([[-92,-92],[-70,-160],[0,-196],[84,-160],[96,-78],[44,-12],[4,40],[0,104]].map(p=>[x+p[0]*s*k,y+p[1]*s*k]),8)},
  text(b){title('I love books that make me question how I want to live.',b/2,{w:P(800,700),sz:P(112,122)})},
- draw(b){const g=G();line(flat(g+4),{c:C.dark,w:5});const x=P(1270,400),y=P(300,748),s=P(1,.86);
+ draw(b){const g=G();line(flat(g+4),{c:C.dark,w:5});const x=P(1270,400),y=P(262,735),s=P(1,.8);
   // a quiet sky, drawn as a constellation
   const p=this.th(b);[0,10,20,30,40,49,56].forEach((i,n)=>{const z=E.back(seg(b,2.4+n*.5,2.9+n*.5));if(z>0&&p[i])star(p[i][0],p[i][1],(15+4*Math.max(0,sway(b,3,n*.17)))*z,C.yel,n)});
   const d=seg(b,5.64,6.64);if(d>0){const Y=mix(V.t-60,y+168*s,E.bounce(d));shape(oval(x,Y,20*s),C.yel,{w:4,a:.9})}
   for(let i=0;i<20;i++){const X=P(780+hash(i)*720,30+hash(i)*740),Y=P(60+hash(i*3)*400,540+hash(i*3)*380);if(b>1+i*.12)dot(X,Y,3+1.6*Math.max(0,sway(b,3,hash(i))),C.vio,.8)}
-  const q=stack('The Courage to Be Disliked','This Could Be Our Future',C.blue,C.org,b);if(b>1.6){const h=P(330,330),pz=lp(Q.read,Q.knees,E.io(seg(b,3.4,4.6)));mike(q.x+P(-80,-40),q.y-(1-E.bounce(seg(b,1.71,2.51)))*300+2,h,pz,{seat:1,shadow:0,face:'smile',blink:undefined});if(0){const X=q.x+P(170,190),Y=q.y;ctx.save();ctx.translate(X,Y);shape([[-52,0],[0,-34],[52,0],[0,-8]],C.blue,{w:3.4});ctx.restore()}}}},
-{id:'now',th(b){// dunes, with something moving under them
+  const q=stack(this,b);if(b>1.6){const h=P(330,330),pz=lp(Q.read,Q.knees,E.io(seg(b,3.4,4.6)));mike(q.x+P(-80,-78),q.y-(1-E.bounce(seg(b,1.71,2.51)))*300+2,h,pz,{seat:1,shadow:0,face:'smile',blink:undefined});if(0){const X=q.x+P(170,190),Y=q.y;ctx.save();ctx.translate(X,Y);shape([[-52,0],[0,-34],[52,0],[0,-8]],C.blue,{w:3.4});ctx.restore()}}}},
+{id:'now',links(b){return bookLinks(this,b)},th(b){// dunes, with something moving under them
    const y=P(560,800),w=((b-3.31)%8)/2.6;return[...Array(90)].map((_,i)=>{const u=i/89,x=mix(P(690,V.l-60),V.r+60,u);const bump=w>-.2&&w<1.3?Math.exp(-(((u-w)*11)**2))*P(62,54):0;return[x,y+Math.sin(u*5.2+.6)*P(46,34)+Math.sin(u*11)*P(14,10)-bump]})},
  text(b){title("I'm in the middle of reading these two.",b/2,{w:P(800,700),sz:P(112,122)})},
  draw(b,T){const g=G(),p=this.th(b),k=E.io(seg(b,.6,2.6));const sy=P(300,640),sx=P(1240,560);shape(oval(sx,sy,P(92,84)),C.yel,{k:seg(b,.6,2),a:.8});
@@ -286,7 +294,7 @@ const PAGES=[
   // a green valley on the near side: East of Eden
   if(!M){fill(cr([[560,g],[700,g-86],[860,g-120],[1000,g-60],[1130,g]],6),C.leaf,{k:seg(b,1.2,2.8),a:.3,h:.8});}
   T();line(flat(g+4),{c:C.dark,w:5});
-  const w=((b-3.31)%8)/2.6,hit=b>4&&w>.3&&w<1?Math.sin((w-.3)/.7*Math.PI):0;ctx.save();ctx.translate(0,-hit*26);const s=stack('East of Eden','Dune',C.leaf,C.org,b);if(b>1.6)reader(s.x-20,s.y-(1-E.bounce(seg(b,1.71,2.51)))*300-hit*46,P(330,330),b,{face:hit>.3?'wow':'smile'});
+  const w=((b-3.31)%8)/2.6,hit=b>4&&w>.3&&w<1?Math.sin((w-.3)/.7*Math.PI):0;ctx.save();ctx.translate(0,-hit*26);const s=stack(this,b);if(b>1.6)reader(s.x-20,s.y-(1-E.bounce(seg(b,1.71,2.51)))*300-hit*46,P(330,330),b,{face:hit>.3?'wow':'smile'});
   // bookmark halfway through
   const bx=s.x+s.w*.40;line(cr([[bx,s.y+8],[bx+4,s.y+46],[bx-3+4*sway(b,3),s.y+84]],5),{c:C.red,w:13,flat:1});ctx.restore()}},
 {id:'play',tab:'play',k(b){return E.io(seg(b,3,6))},geo(b){const u=this.k(b)*(1+(b>6?.02*sway(b,3):0))+PULL*1.8;return{A:[V.l,V.b-(V.b-V.t)*P(.56,.47)*u],B:[V.l+(V.r-V.l)*P(.47,.66)*u,V.b],P:[P(150,90)+P(700,520)*u,G()-P(150,170)-PULL*400]}},
