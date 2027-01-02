@@ -34,6 +34,20 @@ const darker={},shade=(c,k=.38)=>darker[c+k]||=(()=>{const p=h=>[1,3,5].map(i=>p
 // strokes of color c, a = flat undertone, h = how strong the strokes are, stuck to the point at and turned by rot
 function hatch(c,a,h,at=[0,0],rot=0,slow=0){const p=bake(c,Math.round(clamp(a)*10)/10,Math.round(clamp(h)*10)/10);if(!p)return null;const n=turnN[c]=(turnN[c]||0)+1,m=ctx.getTransform(),s=Math.sqrt(Math.abs(m.a*m.d-m.b*m.c))||1,f=(BOIL>>slow)*7.3+n*3.1;
  p.setTransform(new DOMMatrix().translate(at[0],at[1]).rotate(rot*180/Math.PI+(hash(f)-.5)*16).scale(1/s).translate(-hash(f+1)*HZ,-hash(f+2)*HZ));return p}
+// ---- LOOK 1: colored in with real strokes, back and forth across the shape, each one wide enough to see. They start and
+// stop near the outline, never quite on it, and paper shows between them. LOOK 2 has heavier outlines as well
+let LOOK=+(/look=(\d)/.exec(location.hash+location.search)||[0,0])[1];
+const deeper={},deep=c=>deeper[c]||=(()=>'#'+[1,3,5].map(i=>{const v=parseInt(c.substr(i,2),16);return Math.round(mix(v,v*v/255,.42)*.97).toString(16).padStart(2,'0')}).join(''))();
+function scrib(p,c,o={}){const k=o.k??1,m=ctx.getTransform(),s=Math.sqrt(Math.abs(m.a*m.d-m.b*m.c))||1,U=V.s/s,b=bbox(p),thick=(()=>{let a=0,l=0;for(let i=0;i<p.length;i++){const u=p[i],v=p[(i+1)%p.length];a+=u[0]*v[1]-v[0]*u[1];l+=Math.hypot(v[0]-u[0],v[1]-u[1])}return Math.abs(a)/(l||1)})()/U,W=Math.min(Math.max(4,thick*.46),clamp(Math.sqrt((b[2]-b[0])*(b[3]-b[1]))/U*.14,6.5,21)*(o.wide||1))*U,n=turnN['s'+c]=(turnN['s'+c]||0)+1,f=o.held?n*3.1:(BOIL>>(o.slow||0))*7.3+n*3.1,R=i=>hash(f+i*1.618)-.5,
+  an=-1.02+(o.rot||0)+R(1)*.2,C0=Math.cos(an),S0=Math.sin(an),q=p.map(([x,y])=>[x*C0+y*S0,y*C0-x*S0]),N=q.length,A=o.A??.9;let v0=1e9,v1=-1e9;for(const e of q){if(e[1]<v0)v0=e[1];if(e[1]>v1)v1=e[1]}
+ if(o.up){ctx.globalAlpha=1;ctx.fillStyle='#fff';trace(p);ctx.fill()}if(o.under!==0&&k>=.98){ctx.globalAlpha=o.under??.2;ctx.fillStyle=c;trace(p);ctx.fill()}
+ const cnt=Math.max(1,Math.round((v1-v0)/(W*(o.gap||(thick<15?.95:1.2))))),st=(v1-v0)/cnt,L=[];for(let i=0;i<cnt;i++){const v=v0+st*(i+.5),X=[];for(let j=0;j<N;j++){const a=q[j],e=q[(j+1)%N];if((a[1]>v)!=(e[1]>v))X.push(a[0]+(v-a[1])/(e[1]-a[1])*(e[0]-a[0]))}X.sort((a,e)=>a-e);
+  for(let j=0;j+1<X.length;j+=2){let a=X[j]+W*(.5+R(i*5+j)*.55),e=X[j+1]-W*(.5+R(i*5+j+2)*.55);if(e<a)a=e=(a+e)/2;const d=st*.5;L.push([a,v+R(i*3+7)*d,e,v+R(i*3+8)*d,X.length==2])}}
+ const xy=(u,v)=>[u*C0-v*S0,u*S0+v*C0],last=Math.ceil(L.length*clamp(k)),go=(i,fl,pen)=>{const[a,va,e,ve]=L[i],P0=fl?xy(e,ve):xy(a,va),P1=fl?xy(a,va):xy(e,ve),B=xy((a+e)/2,(va+ve)/2+R(i+40)*Math.min(W*.5,(e-a)*.06));pen?ctx.lineTo(...P0):ctx.moveTo(...P0);ctx.quadraticCurveTo(...B,P1[0]+.01,P1[1])};
+ ctx.globalAlpha=1;ctx.lineCap=ctx.lineJoin='round';const at=o.at||[(b[0]+b[2])/2,(b[1]+b[3])/2],ink=(col,a)=>{const t=hatch(col,a,0,at,o.rot);if(!t)ctx.globalAlpha=a;ctx.strokeStyle=t||col};
+ ctx.lineWidth=W;ink(c,A);ctx.beginPath();for(let i=0;i<last;i++)go(i,i%2,i>0&&L[i][4]&&L[i-1][4]);ctx.stroke();
+ // some strokes pressed harder, some gone over again
+ ctx.globalAlpha=1;ctx.lineWidth=W*.5;ink(deep(c),A*.85);ctx.beginPath();for(let i=0;i<last;i++)if(R(i+70)>.12)go(i,i%2,0);ctx.stroke();ctx.globalAlpha=1}
 function trace(p,close=true){ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)ctx.lineTo(p[i][0],p[i][1]);close&&ctx.closePath()}
 const knock=()=>{ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=1;ctx.fillStyle='#000';ctx.fill();ctx.globalCompositeOperation='source-over'};
 function zig(b,n,ang=-1.02){const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,dx=Math.cos(ang),dy=Math.sin(ang),hw=(b[2]-b[0])/2,hh=(b[3]-b[1])/2,T=Math.abs(-dy*hw)+Math.abs(dx*hh),R=Math.abs(dx*hw)+Math.abs(dy*hh),o=[];
@@ -42,6 +56,8 @@ const cut=(p,k)=>{if(k>=1)return p;let L=0;const d=[0];for(let i=1;i<p.length;i+
 const bbox=p=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const[x,y]of p){if(x<a)a=x;if(x>c)c=x;if(y<b)b=y;if(y>d)d=y}return[a,b,c,d]};
 // color a shape in. k is how much of the scribble is done; o.a the flat undertone
 function fill(p,c,o={}){const k=o.k??1;if(k<=0)return;ctx.save();trace(p);const up=o.knock!==false&&k>=.98;if(up)knock();
+ if(LOOK&&(o.h??1)>.04){const b=bbox(p),m=ctx.getTransform(),big=(b[2]-b[0])*(b[3]-b[1])*Math.abs(m.a*m.d-m.b*m.c)/(ctx.canvas.width*ctx.canvas.height),h=o.h??1;
+  scrib(p,c,{k,up,at:o.at,rot:o.rot,held:CALM||big>.22,slow:big>.05?1:0,A:h>=.95&&(o.a??.5)>=.4?.9:.2+.45*h+.3*(o.a??.5),under:CALM?.72:!up?0:big>.22?.62:.2,gap:big>.22?1.04:0});ctx.restore();return}
  if((o.h??1)>0){const b=bbox(p),m=ctx.getTransform(),big=(b[2]-b[0])*(b[3]-b[1])*Math.abs(m.a*m.d-m.b*m.c)/(ctx.canvas.width*ctx.canvas.height);
   // a whole wall or sky is the background drawing: it holds still, as it would in a hand-drawn film
   // and so does anything with words on it, so they stay easy to read
@@ -52,7 +68,7 @@ function fill(p,c,o={}){const k=o.k??1;if(k<=0)return;ctx.save();trace(p);const 
  else{ctx.globalAlpha=o.a??.5;ctx.fillStyle=c;ctx.fill();ctx.globalAlpha=o.h??1;const t=tile(c);if(o.at)t.setTransform(new DOMMatrix().translate(o.at[0],o.at[1]));ctx.fillStyle=t;ctx.fill();if(o.at)t.setTransform(new DOMMatrix())}
  ctx.restore()}
 // a pencil line: a ribbon that swells and thins, gone over once more, lighter
-function line(p,o={}){if(!p||p.length<2)return;const c=o.c||C.dark,w=o.w||4,q0=o.k!=null&&o.k<1?(o.k<=0?null:cut(p,o.k)):p;if(!q0||q0.length<2)return;const n=q0.length,s=o.s||1;ctx.fillStyle=c;
+function line(p,o={}){if(!p||p.length<2)return;const c=o.c||C.dark,w=(o.w||4)*(LOOK==2&&c==C.dark&&(!o.once||o.flat)?1.5:1),q0=o.k!=null&&o.k<1?(o.k<=0?null:cut(p,o.k)):p;if(!q0||q0.length<2)return;const n=q0.length,s=o.s||1;ctx.fillStyle=c;
  for(let r=0;r<(o.once?1:2);r++){const L=[],R=[],ja=r?w*.42:0;for(let i=0;i<n;i++){const a=q0[Math.max(0,i-1)],b=q0[Math.min(n-1,i+1)];let dx=b[0]-a[0],dy=b[1]-a[1];const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;const e=n<4?1:Math.min(1,.35+Math.min(i,n-1-i)/Math.max(2,n*.12)*.65);const h=w*.5*(o.taper?o.taper(i/(n-1)):o.flat?1:e)*(.8+.4*hash(i*.7+s+r*9))*(r?.6:1),ox=q0[i][0]+(r?(hash(i*.31+s)-.5)*ja*2+ja*.5:0),oy=q0[i][1]+(r?(hash(i*.37+s+3)-.5)*ja*2:0);L.push([ox-dy*h,oy+dx*h]);R.push([ox+dy*h,oy-dx*h])}
   ctx.globalAlpha=(o.a??.95)*(r?.5:1);trace(L.concat(R.reverse()));ctx.fill()}ctx.globalAlpha=1}
 // smooth curve through points
