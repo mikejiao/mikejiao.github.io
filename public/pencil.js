@@ -37,8 +37,37 @@ function hatch(c,a,h,at=[0,0],rot=0,slow=0){const p=bake(c,Math.round(clamp(a)*1
 // ---- LOOK 1: colored in with real strokes, back and forth across the shape, each one wide enough to see. They start and
 // stop near the outline, never quite on it, and paper shows between them. LOOK 2 has heavier outlines as well
 let LOOK=+(/look=(\d)/.exec(location.hash+location.search)||[0,0])[1];
+// LOOK 3, ink and crayon: a thin blue pen line that wobbles, lifts and gets gone over, and wide chalky crayon laid down
+// loosely under it, off to one side, with a lot of paper left. New drawings come on twos, 12 a second
+const C1={dark:C.dark,ink:C.ink,navy:C.navy,hair:C.hair};
+function setLook(n){LOOK=n;Object.assign(C,n==3?{dark:'#26327f',ink:'#27329a',navy:'#33458f',hair:'#26327f'}:C1)}setLook(LOOK);
+const plen=p=>{let L=0;for(let i=1;i<p.length;i++)L+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return L};
+// slow noise along a line
+const drift=(x,f)=>{const i=Math.floor(x),k=E.io(x-i);return mix(hash(i+f),hash(i+1+f),k)-.5};
+function pen(p,c,w,o={}){const L=plen(p);if(L<w*.5)return;const n=clamp(Math.round(L/(w*2.6)),3,110),q=resample(p,n),f=(BOIL%64)*5.3+(o.s||1)*3+Math.round(L/(w*40))*17,cl=Math.hypot(p[0][0]-p[p.length-1][0],p[0][1]-p[p.length-1][1])<w;ctx.fillStyle=c;
+ for(let r=0;r<(o.once||L<w*14?1:2);r++){const i0=r?Math.floor(hash(f+3)*n*.6):0,i1=r?Math.min(n,i0+Math.ceil(n*(.22+hash(f+4)*.25))):n-(cl&&n>14?Math.round(hash(f+5)*n*.035):0);if(i1-i0<3)continue;const A=[],B=[],am=r?w*1.5:w*.62,ph=r*50+f,lift=hash(f+6)*n;
+  for(let i=i0;i<i1;i++){const a=q[Math.max(0,i-1)],b=q[Math.min(n-1,i+1)];let dx=b[0]-a[0],dy=b[1]-a[1];const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;const e=Math.min(1,.45+Math.min(i-i0,i1-1-i)*.3),h=w*.5*e*(.78+drift(i*.31,ph+9)*.75)*(r?.62:1)*(n>24&&Math.abs(i-lift)<1.2?.25:1),j=drift(i*.19,ph)*am*2*(n<6?.3:1)+(r?w*.5:0),x=q[i][0]-dy*j,y=q[i][1]+dx*j;A.push([x-dy*h,y+dx*h]);B.push([x+dy*h,y-dx*h])}
+  ctx.globalAlpha=(o.a??1)*(r?.5:.97);trace(A.concat(B.reverse()));ctx.fill()}ctx.globalAlpha=1}
+// one sweep of the crayon; its ends are a bit narrower, where it lands and lifts
+function sweep(q,c,W,A,at,slow=1){const t=hatch(c,A,0,at,0,slow),n=q.length;if(n<2)return;ctx.save();ctx.globalAlpha=t?1:A;ctx.strokeStyle=t||c;ctx.lineCap='butt';ctx.lineJoin='round';ctx.lineWidth=W;trace(q,false);ctx.stroke();
+ const out=(a,b)=>{const l=Math.hypot(a[0]-b[0],a[1]-b[1])||1;return[a[0]+(a[0]-b[0])/l*W*.16,a[1]+(a[1]-b[1])/l*W*.16]};ctx.lineWidth=W*.66;trace([out(q[0],q[1]),q[0]],false);ctx.stroke();trace([q[n-1],out(q[n-1],q[n-2])],false);ctx.stroke();ctx.restore()}
+function crayon(p,c,o){const m=ctx.getTransform(),s=Math.sqrt(Math.abs(m.a*m.d-m.b*m.c))||1,U=V.s/s,b=bbox(p),bw=b[2]-b[0],bh=b[3]-b[1],cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,at=o.at||[cx,cy],n=turnN['s'+c]=(turnN['s'+c]||0)+1,g=n*3.1,f=o.held?g:(BOIL>>(1+(o.slow||0)))*7.3+g,R=i=>hash(f+i*1.618)-.5,K=clamp(o.k??1);
+ let ar=0,l=0,xx=0,yy=0,xy=0;for(let i=0;i<p.length;i++){const u=p[i],v=p[(i+1)%p.length],d=Math.hypot(v[0]-u[0],v[1]-u[1]),X=(u[0]+v[0])/2-cx,Y=(u[1]+v[1])/2-cy;ar+=u[0]*v[1]-v[0]*u[1];l+=d;xx+=X*X*d;yy+=Y*Y*d;xy+=X*Y*d}ar=Math.abs(ar)/2;const th=ar*2/(l||1),sz=Math.sqrt(ar),dark=c==C.dark||c==C.hair,A=o.A??.66;
+ if(o.up){ctx.globalAlpha=1;ctx.fillStyle='#fff';trace(p);ctx.fill()}if(o.under){ctx.globalAlpha=o.under;ctx.fillStyle=c;trace(p);ctx.fill();ctx.globalAlpha=1}if(c==C.white||c=='#ffffff')return;
+ if(dark&&sz/U<13||c==C.ink&&sz/U<30){ctx.globalAlpha=.95*Math.min(1,A+.3);ctx.fillStyle=c;trace(p);ctx.fill();ctx.globalAlpha=1;return}
+ const round=p.length>10&&bw/bh>.75&&bw/bh<1.33&&ar/(bw*bh)>.74&&ar/(bw*bh)<.82;
+ // the color never sits quite where the line says
+ const off=o.held||o.snug?0:sz*.06,ox=(hash(g+1)-.35)*off,oy=(hash(g+2)-.3)*off;
+ if(round&&sz/U>24&&!o.held){const r=Math.min(bw,bh)/2,W=Math.max(r*.24,5*U),q=[],N=90,tn=Math.max(2,(r*.88)/(W*.86)),a0=hash(g+3)*6+R(3)*.3;for(let i=0;i<=N*K;i++){const k=i/N,rr=(r*.9-W*.4)*Math.sqrt(k)*(1+drift(i*.11,g)*.1),a=a0+k**.62*tn*TAU;q.push([cx+ox+Math.cos(a)*rr,cy+oy+Math.sin(a)*rr])}if(q.length>2)sweep(q,c,W,A,at);return}
+ let an=.5*Math.atan2(2*xy,xx-yy);const D=Math.hypot(xx-yy,2*xy)/(xx+yy||1);if(D<.3)an=-.62+(o.rot||0);if(o.held)an=-.34;an+=(hash(g+1)-.5)*.14+R(1)*.04;
+ const C0=Math.cos(an),S0=Math.sin(an),q=p.map(([x,y])=>[x*C0+y*S0,y*C0-x*S0]),N=q.length;let v0=1e9,v1=-1e9;for(const e of q){if(e[1]<v0)v0=e[1];if(e[1]>v1)v1=e[1]}
+ const T=v1-v0,W=o.held?clamp(sz*.07,16*U,54*U):Math.max(Math.min(sz*.24,th*.62,44*U),3.4*U),lo=v0+T*(o.held||o.snug||dark?.02:.13),hi=v1-T*.03,cnt=Math.max(1,Math.round((hi-lo)/(W*(o.held?.8:dark?.82:1.02)))),st=(hi-lo)/cnt,last=Math.ceil(cnt*K);
+ // where each stroke goes stays put from drawing to drawing, give or take the hand; neighbours are joined, back and forth
+ const S=i=>hash(g+i*1.618),J=i=>R(i)*.3;let run=[];const flush=()=>{if(run.length>1)sweep(run,c,W*(.94+R(90)*.1),A,at,o.slow?2:1);run=[]};
+ for(let i=0;i<last;i++){const v=lo+st*(i+.5)+(S(i*3+7)-.5+J(i+20))*st*.26,X=[];for(let j=0;j<N;j++){const a=q[j],e=q[(j+1)%N];if((a[1]>v)!=(e[1]>v))X.push(a[0]+(v-a[1])/(e[1]-a[1])*(e[0]-a[0]))}X.sort((a,e)=>a-e);if(X.length!=2)flush();
+  for(let j=0;j+1<X.length;j+=2){const ln=X[j+1]-X[j],z=o.held?-.25:.22;let a=X[j]+Math.min(ln*.3,W*(z+(S(i*5+j)+J(i+30))*.7)),e=X[j+1]-Math.min(ln*.3,W*(z+(S(i*5+j+2)+J(i+40))*.7));if(e-a<W*.25)continue;const L=[],M=Math.max(3,Math.round((e-a)/(W*.8)));for(let u=0;u<=M;u++){const k=u/M,x=mix(a,e,k),y=v+(drift(k*2.2,g+i*9)+drift(k*3,f+i*9)*.3)*st*.5+(o.held?0:Math.sin(k*Math.PI)*W*.26);L.push([x*C0-y*S0+ox,x*S0+y*C0+oy])}if(i%2)L.reverse();run.push(...L);if(X.length!=2||o.held||S(i+70)>.8)flush()}}flush()}
 const deeper={},deep=c=>deeper[c]||=(()=>'#'+[1,3,5].map(i=>{const v=parseInt(c.substr(i,2),16);return Math.round(mix(v,v*v/255,.42)*.97).toString(16).padStart(2,'0')}).join(''))();
-function scrib(p,c,o={}){const k=o.k??1,m=ctx.getTransform(),s=Math.sqrt(Math.abs(m.a*m.d-m.b*m.c))||1,U=V.s/s,b=bbox(p),thick=(()=>{let a=0,l=0;for(let i=0;i<p.length;i++){const u=p[i],v=p[(i+1)%p.length];a+=u[0]*v[1]-v[0]*u[1];l+=Math.hypot(v[0]-u[0],v[1]-u[1])}return Math.abs(a)/(l||1)})()/U,W=Math.min(Math.max(4,thick*.46),clamp(Math.sqrt((b[2]-b[0])*(b[3]-b[1]))/U*.14,6.5,21)*(o.wide||1))*U,n=turnN['s'+c]=(turnN['s'+c]||0)+1,f=o.held?n*3.1:(BOIL>>(o.slow||0))*7.3+n*3.1,R=i=>hash(f+i*1.618)-.5,
+function scrib(p,c,o={}){if(LOOK==3)return crayon(p,c,o);const k=o.k??1,m=ctx.getTransform(),s=Math.sqrt(Math.abs(m.a*m.d-m.b*m.c))||1,U=V.s/s,b=bbox(p),thick=(()=>{let a=0,l=0;for(let i=0;i<p.length;i++){const u=p[i],v=p[(i+1)%p.length];a+=u[0]*v[1]-v[0]*u[1];l+=Math.hypot(v[0]-u[0],v[1]-u[1])}return Math.abs(a)/(l||1)})()/U,W=Math.min(Math.max(4,thick*.46),clamp(Math.sqrt((b[2]-b[0])*(b[3]-b[1]))/U*.14,6.5,21)*(o.wide||1))*U,n=turnN['s'+c]=(turnN['s'+c]||0)+1,f=o.held?n*3.1:(BOIL>>(o.slow||0))*7.3+n*3.1,R=i=>hash(f+i*1.618)-.5,
   an=-1.02+(o.rot||0)+R(1)*.2,C0=Math.cos(an),S0=Math.sin(an),q=p.map(([x,y])=>[x*C0+y*S0,y*C0-x*S0]),N=q.length,A=o.A??.9;let v0=1e9,v1=-1e9;for(const e of q){if(e[1]<v0)v0=e[1];if(e[1]>v1)v1=e[1]}
  if(o.up){ctx.globalAlpha=1;ctx.fillStyle='#fff';trace(p);ctx.fill()}if(o.under!==0&&k>=.98){ctx.globalAlpha=o.under??.2;ctx.fillStyle=c;trace(p);ctx.fill()}
  const cnt=Math.max(1,Math.round((v1-v0)/(W*(o.gap||(thick<15?.95:1.2))))),st=(v1-v0)/cnt,L=[];for(let i=0;i<cnt;i++){const v=v0+st*(i+.5),X=[];for(let j=0;j<N;j++){const a=q[j],e=q[(j+1)%N];if((a[1]>v)!=(e[1]>v))X.push(a[0]+(v-a[1])/(e[1]-a[1])*(e[0]-a[0]))}X.sort((a,e)=>a-e);
@@ -57,7 +86,7 @@ const bbox=p=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const[x,y]of p){if(x<a)a=x;if(x
 // color a shape in. k is how much of the scribble is done; o.a the flat undertone
 function fill(p,c,o={}){const k=o.k??1;if(k<=0)return;ctx.save();trace(p);const up=o.knock!==false&&k>=.98;if(up)knock();
  if(LOOK&&(o.h??1)>.04){const b=bbox(p),m=ctx.getTransform(),big=(b[2]-b[0])*(b[3]-b[1])*Math.abs(m.a*m.d-m.b*m.c)/(ctx.canvas.width*ctx.canvas.height),h=o.h??1;
-  scrib(p,c,{k,up,at:o.at,rot:o.rot,held:CALM||big>.22,slow:big>.05?1:0,A:h>=.95&&(o.a??.5)>=.4?.9:.2+.45*h+.3*(o.a??.5),under:CALM?.72:!up?0:big>.22?.62:.2,gap:big>.22?1.04:0});ctx.restore();return}
+  scrib(p,c,{k,up,at:o.at,rot:o.rot,held:CALM||big>.22,slow:big>.05?1:0,A:LOOK==3?(CALM?.9:big>.22?.76:h>=.95&&(o.a??.5)>=.4?.7:.16+.3*h+.3*(o.a??.5)):h>=.95&&(o.a??.5)>=.4?.9:.2+.45*h+.3*(o.a??.5),snug:CALM,under:LOOK==3?(CALM?.62:!up?0:big>.22?(c==C.navy?.7:.3):0):CALM?.72:!up?0:big>.22?.62:.2,gap:big>.22?1.04:0});ctx.restore();return}
  if((o.h??1)>0){const b=bbox(p),m=ctx.getTransform(),big=(b[2]-b[0])*(b[3]-b[1])*Math.abs(m.a*m.d-m.b*m.c)/(ctx.canvas.width*ctx.canvas.height);
   // a whole wall or sky is the background drawing: it holds still, as it would in a hand-drawn film
   // and so does anything with words on it, so they stay easy to read
@@ -68,7 +97,7 @@ function fill(p,c,o={}){const k=o.k??1;if(k<=0)return;ctx.save();trace(p);const 
  else{ctx.globalAlpha=o.a??.5;ctx.fillStyle=c;ctx.fill();ctx.globalAlpha=o.h??1;const t=tile(c);if(o.at)t.setTransform(new DOMMatrix().translate(o.at[0],o.at[1]));ctx.fillStyle=t;ctx.fill();if(o.at)t.setTransform(new DOMMatrix())}
  ctx.restore()}
 // a pencil line: a ribbon that swells and thins, gone over once more, lighter
-function line(p,o={}){if(!p||p.length<2)return;const c=o.c||C.dark,w=(o.w||4)*(LOOK==2&&c==C.dark&&(!o.once||o.flat)?1.5:1),q0=o.k!=null&&o.k<1?(o.k<=0?null:cut(p,o.k)):p;if(!q0||q0.length<2)return;const n=q0.length,s=o.s||1;ctx.fillStyle=c;
+function line(p,o={}){if(!p||p.length<2)return;const c=o.c||C.dark,w=(o.w||4)*(LOOK==2&&c==C.dark&&(!o.once||o.flat)?1.5:1),q0=o.k!=null&&o.k<1?(o.k<=0?null:cut(p,o.k)):p;if(!q0||q0.length<2)return;if(LOOK==3&&(c==C.dark||c==C.ink))return pen(q0,c,w*.66,o);const n=q0.length,s=o.s||1;ctx.fillStyle=c;
  for(let r=0;r<(o.once?1:2);r++){const L=[],R=[],ja=r?w*.42:0;for(let i=0;i<n;i++){const a=q0[Math.max(0,i-1)],b=q0[Math.min(n-1,i+1)];let dx=b[0]-a[0],dy=b[1]-a[1];const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;const e=n<4?1:Math.min(1,.35+Math.min(i,n-1-i)/Math.max(2,n*.12)*.65);const h=w*.5*(o.taper?o.taper(i/(n-1)):o.flat?1:e)*(.8+.4*hash(i*.7+s+r*9))*(r?.6:1),ox=q0[i][0]+(r?(hash(i*.31+s)-.5)*ja*2+ja*.5:0),oy=q0[i][1]+(r?(hash(i*.37+s+3)-.5)*ja*2:0);L.push([ox-dy*h,oy+dx*h]);R.push([ox+dy*h,oy-dx*h])}
   ctx.globalAlpha=(o.a??.95)*(r?.5:1);trace(L.concat(R.reverse()));ctx.fill()}ctx.globalAlpha=1}
 // smooth curve through points
@@ -108,8 +137,8 @@ precision highp float;varying vec2 v;uniform sampler2D t,g;uniform vec2 r;unifor
  void main(){vec2 px=v*r/d;vec4 n=texture2D(g,px/620.+vec2(fract(s*.37),fract(s*.71)));float st=0.;vec2 P=v*r;for(int i=0;i<32;i++){vec4 b=q[i];vec2 m=min(P-b.xy,b.zw-P);st=max(st,smoothstep(-3.*d,3.*d,min(m.x,m.y)));}vec2 w=(n.yz-.5)*3.4*(1.-st*.92)*d/r;
  vec4 c=texture2D(t,v+w);float tooth=texture2D(g,px/300.).x;float a=c.a;vec3 col=a>.002?c.rgb/a:vec3(1.);
  float k=smoothstep(tooth*.86*GRIT-.1,tooth*.86*GRIT+.3,a)*mix(.72,1.,a);k=mix(min(k,1.),smoothstep(.08,.6,a),st*.7);k=mix(k,1.,smoothstep(.985,1.,a));
- vec3 pap=vec3(1.,.997,.984)-(tooth-.5)*.022;
- gl_FragColor=vec4(pap*mix(vec3(1.),col*(1.04-tooth*.08),k),1.);}`));
+ vec3 pap=${LOOK==3?'vec3(.962,.938,.886)':'vec3(1.,.997,.984)'}-(tooth-.5)*.022;
+ gl_FragColor=vec4(pap*mix(vec3(1.),col*${LOOK==3?'(1.-tooth*.05)':'(1.04-tooth*.08)'},k),1.);}`));
  gl.linkProgram(p);gl.useProgram(p);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
  const tx=u=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t);return t};tx(1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,512,512,0,gl.RGBA,gl.UNSIGNED_BYTE,grain());for(const[a,v]of[[gl.TEXTURE_WRAP_S,gl.REPEAT],[gl.TEXTURE_WRAP_T,gl.REPEAT],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,v);
  tx(0);for(const[a,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,v);
